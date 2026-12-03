@@ -258,7 +258,7 @@ input.f{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .ph{aspect-ratio:4/5;border-radius:26px;background:var(--y);display:grid;place-items:center;overflow:hidden;position:relative}
-.ph::after{content:"";position:absolute;inset:auto -30% -40% auto;width:80%;aspect-ratio:1;border-radius:50%;background:#111;opacity:.08}
+.ph{box-shadow:0 0 0 6px var(--y),12px 12px 0 6px var(--pink)}
 .ph span{font:800 72px var(--fd);color:#111}.ph img{width:100%;height:100%;object-fit:cover}
 .lead{font-size:17px;color:var(--mute);max-width:36em}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.facts span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
@@ -409,7 +409,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
 
 <section class="band" id="about">
   <div class="wrap about">
-    <div class="ph" id="photo" aria-label="Photo of Niraj Yadav"><span>NY</span></div>
+    <div class="ph" id="photo"><img src="niraj.jpg" alt="Niraj Yadav, founder of Your Social Dost" width="800" height="1000" loading="lazy"></div>
     <div>
       <div class="eyebrow">The dost behind the brand</div>
       <h2 style="font-size:clamp(28px,3.4vw,40px)">Hi, I'm Niraj Yadav</h2>
