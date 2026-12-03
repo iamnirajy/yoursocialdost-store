@@ -19,11 +19,11 @@
    COLOUR and TYPE: dost. brand kit: chai-black #0D0D0B ground, acid-lime #CCFF00 hero, rani-pink #FF3D9A personality, chalk text; New York display + SF Pro text
    LAYOUT: deal bar, floating pill nav, hero + marquee, catalog toolbar, cards, steps, FAQ, footer, overlays */
 :root{color-scheme:dark;
---bg:light-dark(#F5F2EA,#0D0D0B);--ink:light-dark(#0D0D0B,#F5F2EA);--mute:light-dark(#55554F,#A3A39A);
---line:light-dark(#d9d5ca,#33332E);--card:light-dark(#ffffff,#1A1A17);--soft:light-dark(#ece8dd,#141412);
---y:#CCFF00;--pink:#FF3D9A;--onY:#0D0D0B;--dark:#0D0D0B;--wa:#1faa59;--pri:light-dark(#0D0D0B,#CCFF00);--onPri:light-dark(#F5F2EA,#0D0D0B);
+--bg:#0D0D0B;--ink:#F5F2EA;--mute:#A3A39A;
+--line:#33332E;--card:#1A1A17;--soft:#141412;
+--y:#CCFF00;--pink:#FF3D9A;--onY:#0D0D0B;--dark:#0D0D0B;--wa:#1faa59;--pri:#CCFF00;--onPri:#0D0D0B;
 --fd:"New York",ui-serif,"Source Serif 4",Georgia,serif;--ft:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:110px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -44,7 +44,6 @@ header{position:sticky;top:10px;z-index:30;padding:0 max(3vw,10px);margin-top:10
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
 .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;font:600 14px var(--ft);color:var(--mute)}
 .logo b{font:800 28px/1 var(--fd);letter-spacing:-.04em;color:var(--y);padding-left:6px}.logo b::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--pink);margin-left:.04em}
-:root[data-theme=light] .logo b{color:var(--ink)}
 nav{display:flex;gap:18px;margin-left:auto;font-size:15px}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .icons{display:flex;gap:6px;align-items:center;margin-left:auto}
