@@ -51,7 +51,9 @@ nav+.icons{margin-left:18px}
 @media(max-width:860px){nav+.icons{margin-left:auto}}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
 .ib svg,.cartbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cur{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px}
+.cur{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:600 14px var(--ft);color-scheme:dark;cursor:pointer}
+.cur:hover,select.sort:hover{border-color:var(--y)}
+select option{background:#1A1A17;color:#F5F2EA}
 .cartbtn{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--pri);color:var(--onPri);font-weight:600}
 .cartbtn span{background:var(--pink);color:#0D0D0B;border-radius:999px;min-width:20px;padding:0 5px;font-size:12px;text-align:center}
 .bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.15)}}
@@ -94,7 +96,7 @@ nav+.icons{margin-left:18px}
 .seg button{width:42px;height:42px;border:0;background:var(--card);display:grid;place-items:center}
 .seg button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
 .seg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-select.sort{height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:15px}
+select.sort{height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:15px;color-scheme:dark;cursor:pointer}
 .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:20px}
 .cats button{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
 .cats button[aria-pressed=true]{background:var(--pri);border-color:transparent;color:var(--onPri)}
@@ -228,6 +230,31 @@ input.f{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px 
 .stat.done{background:#e3f6ea;color:#1b7f4b}.stat.prog{background:#e4efff;color:#1f4fae}
 .hint{font-size:14px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px}
 .hint button{border:0;background:none;color:var(--ink);font-weight:700;text-decoration:underline;padding:0}
+/* package illustrations in motion */
+.ill .ag,.ill .ap,.ill .as,.ill .asr,.ill .aw,.ill .aflick,.ill .aeq,.ill .atw{transform-box:fill-box;transform-origin:center}
+.ill .abg{animation:drift 9s ease-in-out infinite}.ill .abg2{animation:drift 11s ease-in-out -3s infinite reverse}
+@keyframes drift{50%{transform:translate(-12px,-8px)}}
+.ill .af{animation:yf 3.2s ease-in-out infinite}.ill .af2{animation:yf 3.8s ease-in-out -1.4s infinite}
+@keyframes yf{50%{transform:translateY(-5px)}}
+.ill .ag{transform-origin:bottom;animation:grow 2.6s ease-in-out infinite}
+@keyframes grow{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+.ill .ad{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 4s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:240;opacity:1}50%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.ill .ap{animation:pulse 2.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.1)}}
+.ill .as{animation:spin 12s linear infinite}.ill .asr{animation:spin 16s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.ill .aw{animation:wig 3.4s ease-in-out infinite}@keyframes wig{50%{transform:rotate(-5deg) translateY(-3px)}}
+.ill .abounce{animation:bnc 2.4s ease-in-out infinite}@keyframes bnc{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-9px)}40%{transform:translateY(-2px)}}
+.ill .apop{animation:pop 5s ease-out infinite both}@keyframes pop{0%{opacity:0;transform:translateY(7px)}12%,86%{opacity:1;transform:none}100%{opacity:0}}
+.ill .ab{animation:blink 1.8s ease-in-out infinite}@keyframes blink{50%{opacity:.2}}
+.ill .ablink{animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+.ill .aflick{transform-origin:bottom;animation:flk .8s ease-in-out infinite alternate}@keyframes flk{to{transform:scale(.88,1.14) skewX(3deg)}}
+.ill .aslide{animation:sl 4s linear infinite}@keyframes sl{from{transform:translateX(-80px)}to{transform:translateX(118px)}}
+.ill .aeq{animation:eq 1s ease-in-out infinite alternate}@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1.1)}}
+.ill .adash{animation:dash .8s linear infinite}@keyframes dash{to{stroke-dashoffset:-9}}
+.ill .afill{transform-box:fill-box;transform-origin:left;animation:fill 4s ease-out infinite both}@keyframes fill{0%{transform:scaleX(0)}25%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.ill .atw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{transform:scale(.55) rotate(45deg);opacity:.6}}
+.mini .ill *,.pt .ill *{animation:none!important}
+.card:not(:hover) .ill .ad{animation-duration:5s}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .ph{aspect-ratio:4/5;border-radius:26px;background:var(--y);display:grid;place-items:center;overflow:hidden;position:relative}
@@ -517,92 +544,92 @@ const ICON = {
 };
 const svg = c => `<svg viewBox="0 0 48 48">${ICON[c]}</svg>`;
 const Y="#CCFF00",W="#F5F2EA",D="#0D0D0B",G2="#2a2a26",G3="#3b3b36",GR="#1faa59",T=`font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif'`;
-const bg=(extra="")=>`<rect width="240" height="150" fill="#161618"/><circle cx="205" cy="128" r="70" fill="${Y}" opacity=".10"/><circle cx="20" cy="10" r="40" fill="${Y}" opacity=".06"/>${extra}`;
+const bg=(extra="")=>`<rect width="240" height="150" fill="#161618"/><circle class="abg" cx="205" cy="128" r="70" fill="${Y}" opacity=".10"/><circle class="abg2" cx="20" cy="10" r="40" fill="${Y}" opacity=".06"/>${extra}`;
 const wrapS=b=>`<svg class="ill" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg()}${b}</svg>`;
-const bars=(x,y,hs,w=8,gap=5,c=Y)=>hs.map((h,i)=>`<rect x="${x+i*(w+gap)}" y="${y-h}" width="${w}" height="${h}" rx="2" fill="${c}"/>`).join("");
+const bars=(x,y,hs,w=8,gap=5,c=Y)=>hs.map((h,i)=>`<rect class="ag" style="animation-delay:${i*.18}s" x="${x+i*(w+gap)}" y="${y-h}" width="${w}" height="${h}" rx="2" fill="${c}"/>`).join("");
 const lines=(x,y,ws,c=G3,h=5,gap=9)=>ws.map((w,i)=>`<rect x="${x}" y="${y+i*gap}" width="${w}" height="${h}" rx="2.5" fill="${c}"/>`).join("");
 const browser=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${W}"/><rect x="${x}" y="${y}" width="${w}" height="14" rx="8" fill="#e9e9e4"/><rect x="${x}" y="${y+8}" width="${w}" height="6" fill="#e9e9e4"/><circle cx="${x+8}" cy="${y+7}" r="2.2" fill="#ff5f57"/><circle cx="${x+15}" cy="${y+7}" r="2.2" fill="${Y}"/><circle cx="${x+22}" cy="${y+7}" r="2.2" fill="${GR}"/><rect x="${x+30}" y="${y+4}" width="${w-40}" height="6" rx="3" fill="${W}"/>`;
 const ART={
-meta:wrapS(`<g transform="rotate(-6 92 78)"><rect x="62" y="14" width="64" height="122" rx="12" fill="${D}" stroke="${G3}" stroke-width="2"/><rect x="67" y="22" width="54" height="106" rx="7" fill="${W}"/>
+meta:wrapS(`<g class="af"><g transform="rotate(-6 92 78)"><rect x="62" y="14" width="64" height="122" rx="12" fill="${D}" stroke="${G3}" stroke-width="2"/><rect x="67" y="22" width="54" height="106" rx="7" fill="${W}"/>
 <circle cx="74" cy="30" r="4" fill="${Y}"/><rect x="81" y="27" width="26" height="3.5" rx="1.7" fill="#333"/><rect x="81" y="32.5" width="16" height="2.5" rx="1.2" fill="#aaa"/>
 <rect x="67" y="40" width="54" height="46" fill="${Y}"/><text x="94" y="62" text-anchor="middle" ${T} font-size="13" font-weight="800" fill="${D}">50% OFF</text><text x="94" y="74" text-anchor="middle" ${T} font-size="6.5" fill="${D}">this weekend</text>
-<rect x="71" y="92" width="46" height="11" rx="5.5" fill="${D}"/><text x="94" y="99.5" text-anchor="middle" ${T} font-size="6" font-weight="600" fill="${W}">Get offer</text>${lines(71,108,[40,30],"#ddd",3,6)}</g>
-<rect x="142" y="40" width="80" height="72" rx="12" fill="${G2}"/>${bars(152,100,[14,22,30,44],10,6)}<path d="M150 70l18-8 16 4 26-20" fill="none" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/><path d="M204 44l8 1-1 8" fill="none" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="40" cy="104" r="20" fill="none" stroke="${Y}" stroke-width="3"/><circle cx="40" cy="104" r="11" fill="none" stroke="${Y}" stroke-width="3"/><circle cx="40" cy="104" r="3.5" fill="${Y}"/><path d="M40 104l18-18m0 0v7m0-7h-7" stroke="${W}" stroke-width="2.5" stroke-linecap="round" fill="none"/>`),
+<rect x="71" y="92" width="46" height="11" rx="5.5" fill="${D}"/><text x="94" y="99.5" text-anchor="middle" ${T} font-size="6" font-weight="600" fill="${W}">Get offer</text>${lines(71,108,[40,30],"#ddd",3,6)}</g></g>
+<rect x="142" y="40" width="80" height="72" rx="12" fill="${G2}"/>${bars(152,100,[14,22,30,44],10,6)}<path class="ad" d="M150 70l18-8 16 4 26-20" fill="none" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/><path d="M204 44l8 1-1 8" fill="none" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/>
+<g class="ap"><circle cx="40" cy="104" r="20" fill="none" stroke="${Y}" stroke-width="3"/><circle cx="40" cy="104" r="11" fill="none" stroke="${Y}" stroke-width="3"/><circle cx="40" cy="104" r="3.5" fill="${Y}"/><path d="M40 104l18-18m0 0v7m0-7h-7" stroke="${W}" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>`),
 google:wrapS(`<rect x="22" y="18" width="196" height="26" rx="13" fill="${W}"/><circle cx="38" cy="31" r="5.5" fill="none" stroke="#666" stroke-width="2"/><path d="M42 35l4 4" stroke="#666" stroke-width="2" stroke-linecap="round"/>
-<text x="52" y="34.5" ${T} font-size="10" fill="#333">bakery near me</text><rect x="196" y="24" width="14" height="14" rx="7" fill="${Y}"/>
-<rect x="22" y="52" width="196" height="40" rx="10" fill="${Y}"/><rect x="31" y="60" width="16" height="9" rx="2" fill="${D}"/><text x="39" y="67" text-anchor="middle" ${T} font-size="6" font-weight="700" fill="${Y}">Ad</text>
-<text x="52" y="67.5" ${T} font-size="9.5" font-weight="700" fill="${D}">Your Business · Open now</text>${lines(31,75,[150,110],"rgba(17,17,17,.35)",4,7)}
+<text x="52" y="34.5" ${T} font-size="10" fill="#333">bakery near me</text><rect class="ablink" x="123" y="25" width="1.5" height="12" fill="#333"/><rect x="196" y="24" width="14" height="14" rx="7" fill="${Y}"/>
+<g class="af"><rect x="22" y="52" width="196" height="40" rx="10" fill="${Y}"/><rect x="31" y="60" width="16" height="9" rx="2" fill="${D}"/><text x="39" y="67" text-anchor="middle" ${T} font-size="6" font-weight="700" fill="${Y}">Ad</text>
+<text x="52" y="67.5" ${T} font-size="9.5" font-weight="700" fill="${D}">Your Business · Open now</text>${lines(31,75,[150,110],"rgba(17,17,17,.35)",4,7)}</g>
 <rect x="22" y="100" width="196" height="38" rx="10" fill="${G2}"/>${lines(31,108,[120,160,90],G3,4,8)}
-<path d="M196 98c-8 0-13 6-13 12 0 9 13 22 13 22s13-13 13-22c0-6-5-12-13-12z" fill="${Y}" stroke="${D}" stroke-width="2.5"/><circle cx="196" cy="110" r="4.5" fill="${D}"/>`),
+<g class="abounce"><path d="M196 98c-8 0-13 6-13 12 0 9 13 22 13 22s13-13 13-22c0-6-5-12-13-12z" fill="${Y}" stroke="${D}" stroke-width="2.5"/><circle cx="196" cy="110" r="4.5" fill="${D}"/></g>`),
 gtm:wrapS(`<rect x="18" y="16" width="150" height="118" rx="12" fill="${G2}"/>${lines(30,28,[60,36],G3,5,9)}
-<path d="M30 112l24-18 22 8 26-30 22 10 32-34" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${[[54,94],[76,102],[102,72],[124,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${D}" stroke="${Y}" stroke-width="2.5"/>`).join("")}
+<path class="ad" d="M30 112l24-18 22 8 26-30 22 10 32-34" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${[[54,94],[76,102],[102,72],[124,82]].map(([x,y],i)=>`<circle class="ap" style="animation-delay:${i*.3}s" cx="${x}" cy="${y}" r="4" fill="${D}" stroke="${Y}" stroke-width="2.5"/>`).join("")}
 <rect x="30" y="118" width="126" height="1.5" fill="${G3}"/>
-<g transform="translate(176 30) rotate(18)"><path d="M0 8a8 8 0 0 1 8-8h30l16 20-16 20H8a8 8 0 0 1-8-8z" fill="${Y}"/><circle cx="40" cy="20" r="4" fill="${D}"/><text x="18" y="24" text-anchor="middle" ${T} font-size="10" font-weight="800" fill="${D}">&lt;/&gt;</text></g>
-<rect x="178" y="86" width="46" height="46" rx="12" fill="${W}"/><path d="M190 110l7 7 14-16" fill="none" stroke="${GR}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+<g class="aw"><g transform="translate(176 30) rotate(18)"><path d="M0 8a8 8 0 0 1 8-8h30l16 20-16 20H8a8 8 0 0 1-8-8z" fill="${Y}"/><circle cx="40" cy="20" r="4" fill="${D}"/><text x="18" y="24" text-anchor="middle" ${T} font-size="10" font-weight="800" fill="${D}">&lt;/&gt;</text></g></g>
+<rect x="178" y="86" width="46" height="46" rx="12" fill="${W}"/><path class="ad" d="M190 110l7 7 14-16" fill="none" stroke="${GR}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
 wafunnel:wrapS(`<rect x="20" y="12" width="128" height="128" rx="14" fill="#efe7dd"/><rect x="20" y="12" width="128" height="26" rx="14" fill="#1f6f54"/><rect x="20" y="28" width="128" height="10" fill="#1f6f54"/>
 <circle cx="35" cy="25" r="7" fill="${Y}"/><rect x="47" y="20" width="44" height="4.5" rx="2" fill="${W}"/><rect x="47" y="27" width="26" height="3.5" rx="1.7" fill="#b9e0cf"/>
-<rect x="28" y="46" width="66" height="18" rx="7" fill="${W}"/><text x="35" y="58" ${T} font-size="8" fill="#222">Hi, price kya hai?</text>
-<rect x="64" y="70" width="76" height="34" rx="7" fill="#d9fdd3"/><text x="70" y="81" ${T} font-size="7.5" fill="#222">Welcome! Choose one:</text>
+<g class="apop"><rect x="28" y="46" width="66" height="18" rx="7" fill="${W}"/><text x="35" y="58" ${T} font-size="8" fill="#222">Hi, price kya hai?</text></g>
+<g class="apop" style="animation-delay:.7s"><rect x="64" y="70" width="76" height="34" rx="7" fill="#d9fdd3"/><text x="70" y="81" ${T} font-size="7.5" fill="#222">Welcome! Choose one:</text>
 <rect x="69" y="86" width="31" height="12" rx="6" fill="${W}" stroke="${GR}"/><text x="84.5" y="94.5" text-anchor="middle" ${T} font-size="6" fill="${GR}">Prices</text>
-<rect x="103" y="86" width="33" height="12" rx="6" fill="${W}" stroke="${GR}"/><text x="119.5" y="94.5" text-anchor="middle" ${T} font-size="6" fill="${GR}">Book now</text>
-<rect x="28" y="110" width="58" height="18" rx="7" fill="${W}"/><text x="35" y="122" ${T} font-size="8" fill="#222">Book now 👍</text>
-<path d="M162 30h62l-20 34v22l-22 14V64z" fill="${Y}" stroke="${D}" stroke-width="2"/><rect x="164" y="40" width="58" height="3" fill="${D}" opacity=".2"/><rect x="172" y="56" width="42" height="3" fill="${D}" opacity=".2"/>
-<circle cx="174" cy="118" r="7" fill="${GR}"/><circle cx="193" cy="118" r="7" fill="${GR}"/><circle cx="212" cy="118" r="7" fill="${GR}"/><path d="M170 118l3 3 5-6M189 118l3 3 5-6M208 118l3 3 5-6" stroke="${W}" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+<rect x="103" y="86" width="33" height="12" rx="6" fill="${W}" stroke="${GR}"/><text x="119.5" y="94.5" text-anchor="middle" ${T} font-size="6" fill="${GR}">Book now</text></g>
+<g class="apop" style="animation-delay:1.4s"><rect x="28" y="110" width="58" height="18" rx="7" fill="${W}"/><text x="35" y="122" ${T} font-size="8" fill="#222">Book now 👍</text></g>
+<g class="aw"><path d="M162 30h62l-20 34v22l-22 14V64z" fill="${Y}" stroke="${D}" stroke-width="2"/><rect x="164" y="40" width="58" height="3" fill="${D}" opacity=".2"/><rect x="172" y="56" width="42" height="3" fill="${D}" opacity=".2"/></g>
+<g class="apop" style="animation-delay:2s"><circle cx="174" cy="118" r="7" fill="${GR}"/><circle cx="193" cy="118" r="7" fill="${GR}"/><circle cx="212" cy="118" r="7" fill="${GR}"/><path d="M170 118l3 3 5-6M189 118l3 3 5-6M208 118l3 3 5-6" stroke="${W}" stroke-width="2" fill="none" stroke-linecap="round"/></g>`),
 igdm:wrapS(`<rect x="16" y="16" width="92" height="118" rx="12" fill="${W}"/><rect x="16" y="16" width="92" height="66" rx="12" fill="${Y}"/><rect x="16" y="70" width="92" height="12" fill="${Y}"/>
-<path d="M52 38v24l20-12z" fill="${D}"/><circle cx="28" cy="96" r="6" fill="#ddd"/><rect x="38" y="91" width="34" height="4" rx="2" fill="#bbb"/>
+<path class="ap" d="M52 38v24l20-12z" fill="${D}"/><circle cx="28" cy="96" r="6" fill="#ddd"/><rect x="38" y="91" width="34" height="4" rx="2" fill="#bbb"/>
 <rect x="38" y="99" width="54" height="13" rx="6" fill="#f1f1ee"/><text x="44" y="108.5" ${T} font-size="7.5" font-weight="700" fill="#222">Comment: LINK</text>${lines(24,120,[60,44],"#e3e3df",3,6)}
-<path d="M114 75h28" stroke="${Y}" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/><path d="M138 67l9 8-9 8" fill="none" stroke="${Y}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="154" y="30" width="72" height="92" rx="14" fill="${G2}"/><rect x="162" y="42" width="56" height="26" rx="9" fill="${W}"/><text x="169" y="53" ${T} font-size="7" fill="#222">Here's your</text><text x="169" y="62" ${T} font-size="7" fill="#222">link! 🎁</text>
-<rect x="162" y="74" width="56" height="20" rx="9" fill="${Y}"/><path d="M172 84h6m4 0h6" stroke="${D}" stroke-width="3" stroke-linecap="round"/><text x="194" y="87" ${T} font-size="7" font-weight="700" fill="${D}">Open</text>
-<rect x="174" y="102" width="44" height="12" rx="6" fill="${G3}"/>`),
+<path class="adash" d="M114 75h28" stroke="${Y}" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/><path d="M138 67l9 8-9 8" fill="none" stroke="${Y}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="af2"><rect x="154" y="30" width="72" height="92" rx="14" fill="${G2}"/><rect x="162" y="42" width="56" height="26" rx="9" fill="${W}"/><text x="169" y="53" ${T} font-size="7" fill="#222">Here's your</text><text x="169" y="62" ${T} font-size="7" fill="#222">link! 🎁</text>
+<rect class="ap" x="162" y="74" width="56" height="20" rx="9" fill="${Y}"/><path d="M172 84h6m4 0h6" stroke="${D}" stroke-width="3" stroke-linecap="round"/><text x="194" y="87" ${T} font-size="7" font-weight="700" fill="${D}">Open</text>
+<rect x="174" y="102" width="44" height="12" rx="6" fill="${G3}"/></g>`),
 posts:wrapS([0,1,2].map(r=>[0,1,2].map(c=>{const x=58+c*42,y=12+r*42,cols=[Y,W,"#ff8a5b","#7bd3ff",Y,"#b9f18c",W,"#ff8a5b",Y][r*3+c];
  const sh=[`<circle cx="${x+19}" cy="${y+19}" r="10" fill="${D}"/>`,`<rect x="${x+8}" y="${y+10}" width="22" height="5" rx="2" fill="${D}"/><rect x="${x+8}" y="${y+19}" width="14" height="4" rx="2" fill="#999"/>`,`<path d="M${x+6} ${y+30}l10-12 8 8 6-6 8 10z" fill="${D}"/>`][(r+c)%3];
- return `<rect x="${x}" y="${y}" width="38" height="38" rx="6" fill="${cols}"/>${sh}`;}).join("")).join("")),
-festival:wrapS(`${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<circle cx="${120+Math.cos(a)*52}" cy="${86+Math.sin(a)*40}" r="4" fill="${i%2?Y:"#ff8a5b"}" opacity=".85"/>`}).join("")}
-<path d="M120 40c-9 12-9 20 0 26 9-6 9-14 0-26z" fill="${Y}"/><path d="M120 48c-4 6-4 11 0 14 4-3 4-8 0-14z" fill="#ff8a5b"/>
+ return `<g class="apop" style="animation-delay:${(r*3+c)*.15}s"><rect x="${x}" y="${y}" width="38" height="38" rx="6" fill="${cols}"/>${sh}</g>`;}).join("")).join("")),
+festival:wrapS(`${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<circle class="ab" style="animation-delay:${i*.13}s" cx="${120+Math.cos(a)*52}" cy="${86+Math.sin(a)*40}" r="4" fill="${i%2?Y:"#ff8a5b"}" opacity=".85"/>`}).join("")}
+<g class="aflick"><path d="M120 40c-9 12-9 20 0 26 9-6 9-14 0-26z" fill="${Y}"/><path d="M120 48c-4 6-4 11 0 14 4-3 4-8 0-14z" fill="#ff8a5b"/></g>
 <path d="M88 72h64c0 18-14 30-32 30s-32-12-32-30z" fill="#c0581f"/><path d="M92 76h56" stroke="${Y}" stroke-width="3" stroke-dasharray="3 5"/><ellipse cx="120" cy="104" rx="22" ry="4" fill="#000" opacity=".3"/>
 <rect x="60" y="114" width="120" height="24" rx="12" fill="${Y}"/><text x="120" y="130" text-anchor="middle" ${T} font-size="9" font-weight="800" fill="${D}">Happy Diwali · Flat 20% off</text>
-<path d="M18 16h52M26 16v14M44 16v20M62 16v12" stroke="${Y}" stroke-width="2"/><circle cx="26" cy="33" r="3.5" fill="${Y}"/><circle cx="44" cy="39" r="3.5" fill="${Y}"/><circle cx="62" cy="31" r="3.5" fill="${Y}"/>
-<path d="M170 16h52M178 16v18M196 16v10M214 16v16" stroke="${Y}" stroke-width="2"/><circle cx="178" cy="37" r="3.5" fill="${Y}"/><circle cx="196" cy="29" r="3.5" fill="${Y}"/><circle cx="214" cy="35" r="3.5" fill="${Y}"/>`),
-brand:wrapS(`<rect x="18" y="18" width="84" height="84" rx="16" fill="${Y}"/><circle cx="60" cy="54" r="22" fill="${D}"/><path d="M50 54l7 8 13-16" fill="none" stroke="${Y}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 16h52M26 16v14M44 16v20M62 16v12" stroke="${Y}" stroke-width="2"/><circle class="ab" style="animation-delay:0s" cx="26" cy="33" r="3.5" fill="${Y}"/><circle class="ab" style="animation-delay:0.4s" cx="44" cy="39" r="3.5" fill="${Y}"/><circle class="ab" style="animation-delay:0.8s" cx="62" cy="31" r="3.5" fill="${Y}"/>
+<path d="M170 16h52M178 16v18M196 16v10M214 16v16" stroke="${Y}" stroke-width="2"/><circle class="ab" style="animation-delay:0.2s" cx="178" cy="37" r="3.5" fill="${Y}"/><circle class="ab" style="animation-delay:0.6s" cx="196" cy="29" r="3.5" fill="${Y}"/><circle class="ab" style="animation-delay:1s" cx="214" cy="35" r="3.5" fill="${Y}"/>`),
+brand:wrapS(`<rect x="18" y="18" width="84" height="84" rx="16" fill="${Y}"/><circle cx="60" cy="54" r="22" fill="${D}"/><path class="ad" d="M50 54l7 8 13-16" fill="none" stroke="${Y}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="60" y="94" text-anchor="middle" ${T} font-size="9" font-weight="800" fill="${D}">YOUR BRAND</text>
-${[Y,D,W,"#ff8a5b"].map((c,i)=>`<circle cx="${30+i*22}" cy="122" r="9" fill="${c}" stroke="${G3}" stroke-width="1.5"/>`).join("")}
-<g transform="rotate(-8 170 60)"><rect x="122" y="30" width="96" height="58" rx="8" fill="${W}"/><circle cx="140" cy="50" r="8" fill="${D}"/><rect x="154" y="45" width="44" height="5" rx="2" fill="${D}"/><rect x="154" y="53" width="30" height="4" rx="2" fill="#aaa"/><rect x="130" y="72" width="80" height="6" rx="3" fill="${Y}"/></g>
+${[Y,D,W,"#ff8a5b"].map((c,i)=>`<circle class="ap" style="animation-delay:${i*.25}s" cx="${30+i*22}" cy="122" r="9" fill="${c}" stroke="${G3}" stroke-width="1.5"/>`).join("")}
+<g class="af"><g transform="rotate(-8 170 60)"><rect x="122" y="30" width="96" height="58" rx="8" fill="${W}"/><circle cx="140" cy="50" r="8" fill="${D}"/><rect x="154" y="45" width="44" height="5" rx="2" fill="${D}"/><rect x="154" y="53" width="30" height="4" rx="2" fill="#aaa"/><rect x="130" y="72" width="80" height="6" rx="3" fill="${Y}"/></g></g>
 <text x="128" y="128" ${T} font-size="30" font-weight="800" fill="${W}">Aa</text><text x="172" y="128" ${T} font-size="22" font-weight="400" fill="${Y}">Aa</text>`),
 reels:wrapS(`<rect x="86" y="8" width="68" height="114" rx="12" fill="${D}" stroke="${G3}" stroke-width="2"/><rect x="91" y="15" width="58" height="100" rx="8" fill="#2c2c30"/>
-<circle cx="120" cy="58" r="16" fill="${Y}"/><path d="M115 50v16l13-8z" fill="${D}"/><rect x="96" y="92" width="48" height="10" rx="3" fill="${Y}"/><text x="120" y="99.5" text-anchor="middle" ${T} font-size="6.5" font-weight="800" fill="${D}">WAIT FOR IT…</text>
+<g class="ap"><circle cx="120" cy="58" r="16" fill="${Y}"/><path d="M115 50v16l13-8z" fill="${D}"/></g><rect x="96" y="92" width="48" height="10" rx="3" fill="${Y}"/><text x="120" y="99.5" text-anchor="middle" ${T} font-size="6.5" font-weight="800" fill="${D}">WAIT FOR IT…</text>
 <path d="M141 30l4 0M141 40h4M141 50h4" stroke="${W}" stroke-width="3" stroke-linecap="round"/>
-<rect x="16" y="128" width="208" height="14" rx="4" fill="${G2}"/>${[[18,40,Y],[60,56,W],[118,34,"#ff8a5b"],[154,68,"#7bd3ff"]].map(([x,w,c])=>`<rect x="${x}" y="130" width="${w}" height="10" rx="3" fill="${c}"/>`).join("")}<rect x="100" y="124" width="2.5" height="22" fill="#ff4d4d"/>
-<path d="M28 40h40M28 52h28M28 64h34" stroke="${G3}" stroke-width="6" stroke-linecap="round"/><path d="M176 38c8 6 8 18 0 24M186 32c13 10 13 26 0 36" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>`),
+<rect x="16" y="128" width="208" height="14" rx="4" fill="${G2}"/>${[[18,40,Y],[60,56,W],[118,34,"#ff8a5b"],[154,68,"#7bd3ff"]].map(([x,w,c])=>`<rect x="${x}" y="130" width="${w}" height="10" rx="3" fill="${c}"/>`).join("")}<rect class="aslide" x="100" y="124" width="2.5" height="22" fill="#ff4d4d"/>
+<path d="M28 40h40M28 52h28M28 64h34" stroke="${G3}" stroke-width="6" stroke-linecap="round"/><path class="ab" d="M176 38c8 6 8 18 0 24M186 32c13 10 13 26 0 36" fill="none" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>`),
 motion:wrapS(`<rect x="0" y="0" width="240" height="150" fill="#0b0d12" opacity=".7"/>${[...Array(8)].map((_,i)=>`<path d="M0 ${20+i*16}H240" stroke="#1d2430"/>`).join("")}
-<circle cx="120" cy="66" r="40" fill="none" stroke="${Y}" stroke-width="2" stroke-dasharray="4 6"/><circle cx="120" cy="66" r="28" fill="none" stroke="#7bd3ff" stroke-width="2.5"/><circle cx="120" cy="66" r="15" fill="${Y}"/><text x="120" y="70.5" text-anchor="middle" ${T} font-size="11" font-weight="800" fill="${D}">AI</text>
+<circle class="as" cx="120" cy="66" r="40" fill="none" stroke="${Y}" stroke-width="2" stroke-dasharray="4 6"/><circle class="asr" cx="120" cy="66" r="28" fill="none" stroke="#7bd3ff" stroke-width="2.5" stroke-dasharray="40 8"/><g class="ap"><circle cx="120" cy="66" r="15" fill="${Y}"/><text x="120" y="70.5" text-anchor="middle" ${T} font-size="11" font-weight="800" fill="${D}">AI</text></g>
 <path d="M161 66h30M190 66l-12-12M190 66l-12 12" stroke="#7bd3ff" stroke-width="2" fill="none"/>
-<text x="18" y="30" font-family="monospace" font-size="8" fill="${Y}">&gt; run reel()</text><text x="18" y="42" font-family="monospace" font-size="8" fill="#7bd3ff">voice: ready</text>
-<rect x="190" y="22" width="34" height="24" rx="4" fill="none" stroke="${Y}" stroke-width="1.5"/><rect x="194" y="34" width="6" height="8" fill="${Y}"/><rect x="203" y="28" width="6" height="14" fill="${Y}"/><rect x="212" y="31" width="6" height="11" fill="${Y}"/>
-${[...Array(30)].map((_,i)=>{const h=4+Math.abs(Math.sin(i*.9))*16;return `<rect x="${30+i*6}" y="${128-h/2}" width="3" height="${h}" rx="1.5" fill="${i%5?"#7bd3ff":Y}"/>`}).join("")}`),
-explainer:wrapS(`${[0,1,2].map(i=>{const x=16+i*72;return `<rect x="${x}" y="22" width="64" height="58" rx="8" fill="${W}"/><text x="${x+6}" y="33" ${T} font-size="7" font-weight="700" fill="#999">${i+1}</text>`}).join("")}
+<text x="18" y="30" font-family="monospace" font-size="8" fill="${Y}">&gt; run reel()<tspan class="ablink">_</tspan></text><text x="18" y="42" font-family="monospace" font-size="8" fill="#7bd3ff">voice: ready</text>
+<rect x="190" y="22" width="34" height="24" rx="4" fill="none" stroke="${Y}" stroke-width="1.5"/><rect class="ag" x="194" y="34" width="6" height="8" fill="${Y}"/><rect class="ag" style="animation-delay:.2s" x="203" y="28" width="6" height="14" fill="${Y}"/><rect class="ag" style="animation-delay:.4s" x="212" y="31" width="6" height="11" fill="${Y}"/>
+${[...Array(30)].map((_,i)=>{const h=4+Math.abs(Math.sin(i*.9))*16;return `<rect class="aeq" style="animation-delay:${(i%7)*-.15}s" x="${30+i*6}" y="${128-h/2}" width="3" height="${h}" rx="1.5" fill="${i%5?"#7bd3ff":Y}"/>`}).join("")}`),
+explainer:wrapS(`${[0,1,2].map(i=>{const x=16+i*72;return `<g class="apop" style="animation-delay:${i*.6}s"><rect x="${x}" y="22" width="64" height="58" rx="8" fill="${W}"/><text x="${x+6}" y="33" ${T} font-size="7" font-weight="700" fill="#999">${i+1}</text></g>`}).join("")}
 <circle cx="40" cy="48" r="7" fill="${D}"/><path d="M40 55v14M32 61h16M40 69l-6 6M40 69l6 6" stroke="${D}" stroke-width="2.5" stroke-linecap="round"/><text x="58" y="48" ${T} font-size="13" font-weight="800" fill="#ff8a5b">?</text>
 <rect x="100" y="40" width="40" height="28" rx="4" fill="${Y}"/><path d="M110 60l8-8 6 6 8-10" stroke="${D}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-<circle cx="184" cy="48" r="7" fill="${D}"/><path d="M184 55v14M176 59l8 4 8-8M184 69l-6 6M184 69l6 6" stroke="${D}" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M196 40l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="${Y}"/>
+<circle cx="184" cy="48" r="7" fill="${D}"/><path d="M184 55v14M176 59l8 4 8-8M184 69l-6 6M184 69l6 6" stroke="${D}" stroke-width="2.5" stroke-linecap="round" fill="none"/><path class="as" d="M196 40l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="${Y}"/>
 <path d="M82 51h4M154 51h4" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>
-<circle cx="34" cy="114" r="14" fill="${Y}"/><path d="M30 107v14l11-7z" fill="${D}"/>
-${[...Array(24)].map((_,i)=>{const h=4+Math.abs(Math.sin(i*1.3))*18;return `<rect x="${58+i*7}" y="${114-h/2}" width="3.5" height="${h}" rx="1.7" fill="${W}" opacity="${.4+((i%3)*.2)}"/>`}).join("")}`),
+<g class="ap"><circle cx="34" cy="114" r="14" fill="${Y}"/><path d="M30 107v14l11-7z" fill="${D}"/></g>
+${[...Array(24)].map((_,i)=>{const h=4+Math.abs(Math.sin(i*1.3))*18;return `<rect class="aeq" style="animation-delay:${(i%6)*-.18}s" x="${58+i*7}" y="${114-h/2}" width="3.5" height="${h}" rx="1.7" fill="${W}" opacity="${.4+((i%3)*.2)}"/>`}).join("")}`),
 landing:wrapS(`${browser(22,12,196,128)}<rect x="34" y="34" width="98" height="9" rx="3" fill="${D}"/><rect x="34" y="47" width="72" height="9" rx="3" fill="${D}"/>${lines(34,63,[90,70],"#ccc",4,8)}
-<rect x="34" y="84" width="54" height="16" rx="8" fill="${Y}"/><text x="61" y="94.5" text-anchor="middle" ${T} font-size="7" font-weight="700" fill="${D}">Get a quote</text>
+<g class="ap"><rect x="34" y="84" width="54" height="16" rx="8" fill="${Y}"/><text x="61" y="94.5" text-anchor="middle" ${T} font-size="7" font-weight="700" fill="${D}">Get a quote</text></g>
 <rect x="144" y="32" width="62" height="96" rx="8" fill="#f4f4f0"/><text x="150" y="44" ${T} font-size="7" font-weight="700" fill="#333">Enquire now</text>
-${[52,68,84].map(y=>`<rect x="150" y="${y}" width="50" height="11" rx="3" fill="${W}" stroke="#ddd"/>`).join("")}<rect x="150" y="102" width="50" height="14" rx="5" fill="${GR}"/><text x="175" y="111.5" text-anchor="middle" ${T} font-size="6.5" font-weight="700" fill="${W}">WhatsApp us</text>
+${[52,68,84].map((y,i)=>`<rect x="150" y="${y}" width="50" height="11" rx="3" fill="${W}" stroke="#ddd"/><rect class="afill" style="animation-delay:${i*.7}s" x="153" y="${y+4}" width="34" height="3" rx="1.5" fill="#bbb"/>`).join("")}<g class="ap" style="animation-delay:1s"><rect x="150" y="102" width="50" height="14" rx="5" fill="${GR}"/><text x="175" y="111.5" text-anchor="middle" ${T} font-size="6.5" font-weight="700" fill="${W}">WhatsApp us</text></g>
 <rect x="34" y="110" width="28" height="18" rx="4" fill="#eee"/><rect x="66" y="110" width="28" height="18" rx="4" fill="#eee"/><rect x="98" y="110" width="28" height="18" rx="4" fill="#eee"/>`),
-site:wrapS(`<g opacity=".55">${browser(58,8,160,100)}</g><g opacity=".8">${browser(40,22,160,100)}</g>${browser(22,36,160,104)}
+site:wrapS(`<g class="af2" opacity=".55">${browser(58,8,160,100)}</g><g class="af" opacity=".8">${browser(40,22,160,100)}</g>${browser(22,36,160,104)}
 <rect x="30" y="56" width="18" height="6" rx="2" fill="${D}"/>${[96,118,140,160].map(x=>`<rect x="${x}" y="57" width="14" height="4" rx="2" fill="#bbb"/>`).join("")}
 <rect x="30" y="68" width="144" height="34" rx="6" fill="${Y}"/><rect x="38" y="76" width="70" height="7" rx="3" fill="${D}"/><rect x="38" y="87" width="44" height="5" rx="2.5" fill="rgba(17,17,17,.4)"/>
 ${[30,80,130].map(x=>`<rect x="${x}" y="108" width="44" height="24" rx="4" fill="#efefea"/>`).join("")}
-<path d="M210 98c-7 0-12 5-12 11 0 8 12 20 12 20s12-12 12-20c0-6-5-11-12-11z" fill="${Y}" stroke="${D}" stroke-width="2.5"/><circle cx="210" cy="109" r="4" fill="${D}"/>`),
+<g class="abounce"><path d="M210 98c-7 0-12 5-12 11 0 8 12 20 12 20s12-12 12-20c0-6-5-11-12-11z" fill="${Y}" stroke="${D}" stroke-width="2.5"/><circle cx="210" cy="109" r="4" fill="${D}"/></g>`),
 prompts:wrapS(`<g transform="rotate(-10 80 80)"><rect x="40" y="28" width="86" height="104" rx="10" fill="${G3}"/></g><g transform="rotate(-4 100 80)"><rect x="56" y="24" width="86" height="104" rx="10" fill="${G2}" stroke="${G3}"/></g>
-<rect x="74" y="20" width="92" height="110" rx="10" fill="${W}"/><text x="84" y="36" ${T} font-size="8" font-weight="800" fill="${D}">PROMPT 07</text>${lines(84,44,[70,62,74,50],"#d6d6d0",4,8)}
+<g class="af"><rect x="74" y="20" width="92" height="110" rx="10" fill="${W}"/><text x="84" y="36" ${T} font-size="8" font-weight="800" fill="${D}">PROMPT 07</text>${lines(84,44,[70,62,74,50],"#d6d6d0",4,8)}
 <rect x="84" y="80" width="72" height="18" rx="5" fill="#f4f4f0"/><text x="90" y="91.5" font-family="monospace" font-size="6.5" fill="#555">style: 3D explainer</text>
-<rect x="84" y="104" width="40" height="16" rx="8" fill="${Y}"/><text x="104" y="114.5" text-anchor="middle" ${T} font-size="7" font-weight="700" fill="${D}">Copy</text>
-<path d="M190 34l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="${Y}"/><path d="M200 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${W}"/><path d="M30 30l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="${W}" opacity=".7"/>`)
+<g class="ap"><rect x="84" y="104" width="40" height="16" rx="8" fill="${Y}"/><text x="104" y="114.5" text-anchor="middle" ${T} font-size="7" font-weight="700" fill="${D}">Copy</text></g></g>
+<path class="atw" d="M190 34l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="${Y}"/><path class="atw" style="animation-delay:.7s" d="M200 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${W}"/><path class="atw" style="animation-delay:1.3s" d="M30 30l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="${W}" opacity=".7"/>`)
 };
 
 const $ = s => document.querySelector(s);
