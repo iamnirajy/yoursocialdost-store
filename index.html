@@ -171,6 +171,7 @@ footer .logo{color:#A3A39A}
 .df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
 .tot{display:flex;justify-content:space-between;font:700 20px var(--ft)}
 .df label{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two>div{display:grid;gap:6px;min-width:0}
 input.f{width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .wa{min-height:50px;border-radius:12px;border:0;background:var(--wa);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .ghost{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
@@ -486,6 +487,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
   <div class="xs" id="xs"></div>
   <div class="df">
     <div class="tot"><span>Total</span><span id="total">₹0</span></div>
+    <div class="two"><div><label for="cname">Your name</label><input class="f" id="cname" autocomplete="name" maxlength="80" placeholder="Optional"></div><div><label for="cphone">WhatsApp no.</label><input class="f" id="cphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Optional"></div></div>
     <label for="biz">Business name and note (optional)</label>
     <input class="f" id="biz" placeholder="e.g. Sharma Sweets, Andheri — need leads for Diwali">
     <div id="loginHint"></div>
@@ -701,7 +703,8 @@ function total(){ return Object.keys(cart).reduce((s,k)=>{const l=lineOf(k);retu
 function orderText(){
   const lines = Object.keys(cart).map(k=>{const l=lineOf(k);return `• ${cart[k]} × ${l.p.name} (${l.pl[0]}) — ${money(l.pl[1]*cart[k])}`;});
   const note = $("#biz").value.trim();
-  return `Hi Your Social Dost! I'd like to order:\n${lines.join("\n")}\nTotal: ${money(total())}${note?`\n\nBusiness / note: ${note}`:""}`;
+  const nm = $("#cname") ? $("#cname").value.trim() : "";
+  return `Hi Your Social Dost! I'd like to order:\n${lines.join("\n")}\nTotal: ${money(total())}${nm?`\n\nName: ${nm}`:""}${note?`${nm?"\n":"\n\n"}Business / note: ${note}`:""}`;
 }
 function renderCart(){
   for (const k of Object.keys(cart)) if(!lineOf(k)||cart[k]<=0) delete cart[k];
@@ -757,7 +760,9 @@ async function onUser(){
   $("#acctDot").style.display = user ? "block" : "none";
   profile = null;
   if(user){ const {data} = await sb.from("profiles").select("name,phone,business").eq("id",user.id).maybeSingle(); profile = data || {};
-    if(profile.business && !$("#biz").value) $("#biz").value = profile.business; }
+    if(profile.business && !$("#biz").value) $("#biz").value = profile.business;
+    if(profile.name && !$("#cname").value) $("#cname").value = profile.name;
+    if(profile.phone && !$("#cphone").value) $("#cphone").value = profile.phone; renderCart(); }
   renderHint(); if($("#am").classList.contains("on")) drawAcct();
 }
 if(sb){ sb.auth.onAuthStateChange((ev,sess)=>{ const u=sess?sess.user:null; if((u&&u.id)!==(user&&user.id)){ const fresh=!user&&u&&ev==="SIGNED_IN"; user=u; onUser(); if(fresh){ aStep="email"; setTimeout(()=>{ toast("You're logged in"); },400); } } });
@@ -833,6 +838,14 @@ $("#am").addEventListener("click", async e=>{
 async function saveOrder(){ if(!sb||!user||!Object.keys(cart).length) return;
   const items=Object.keys(cart).map(k=>{const l=lineOf(k);return {id:l.p.id,name:l.p.name,plan:l.pl[0],qty:cart[k],price:l.pl[1]};});
   try{ await sb.from("orders").insert({user_id:user.id,items,total:total(),currency:"INR",note:$("#biz").value.trim()}); }catch(err){} }
+let lastEnq="", lastEnqAt=0;
+async function saveEnquiry(channel){ if(!sb||!Object.keys(cart).length) return;
+  const items=Object.keys(cart).map(k=>{const l=lineOf(k);return {id:l.p.id,name:l.p.name,plan:l.pl[0],qty:cart[k],price:l.pl[1]};});
+  const v=id=>($(id).value||"").trim();
+  const row={items,total:total(),currency:"INR",channel:(channel||"whatsapp").slice(0,20),page:location.pathname.slice(0,80),
+    name:v("#cname").slice(0,80)||null,phone:v("#cphone").slice(0,20)||null,business:v("#biz").slice(0,500)||null,email:user&&user.email?user.email.slice(0,120):null};
+  const sig=JSON.stringify([row.items,row.name,row.phone,row.business]); if(sig===lastEnq&&Date.now()-lastEnqAt<6e5) return; lastEnq=sig; lastEnqAt=Date.now();
+  try{ await sb.from("enquiries").insert(row); }catch(err){} }
 
 // ===== Recent work (real projects) =====
 const WORK=[
@@ -972,8 +985,8 @@ $("#sq").addEventListener("input", search);
 $("#items").addEventListener("click", e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.rm) delete cart[b.dataset.rm]; else if(b.dataset.k) cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+Number(b.dataset.d));
   renderCart();renderGrid();});
-$("#biz").addEventListener("input", renderCart);
-$("#waBtn").addEventListener("click", e=>{ if(!Object.keys(cart).length){e.preventDefault();toast("Add a package first");return;} saveOrder(); if(user) setTimeout(()=>toast("Order saved to My orders"),300); });
+$("#biz").addEventListener("input", renderCart); $("#cname").addEventListener("input", renderCart); $("#cphone").addEventListener("input", renderCart);
+$("#waBtn").addEventListener("click", e=>{ if(!Object.keys(cart).length){e.preventDefault();toast("Add a package first");return;} saveOrder(); saveEnquiry(WHATSAPP?"whatsapp":"instagram"); if(user) setTimeout(()=>toast("Order saved to My orders"),300); });
 $("#openAcct").addEventListener("click", openAcct);
 $("#drawer").addEventListener("click", e=>{ if(e.target.closest("#hintLogin")) openAcct(); });
 $("#copyBtn").addEventListener("click", async ()=>{ if(!Object.keys(cart).length){toast("Add a package first");return;}
