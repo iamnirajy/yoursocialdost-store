@@ -14,11 +14,11 @@
   "rewrites": [
     {
       "source": "/tickdost",
-      "destination": "https://TICKDOST-APP.vercel.app/tickdost"
+      "destination": "https://tickdost.vercel.app/tickdost"
     },
     {
       "source": "/tickdost/:path*",
-      "destination": "https://TICKDOST-APP.vercel.app/tickdost/:path*"
+      "destination": "https://tickdost.vercel.app/tickdost/:path*"
     }
   ]
 }
