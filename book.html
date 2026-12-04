@@ -327,7 +327,8 @@ $("#admVerify").addEventListener("click", async () => {
   if (error) $("#admMsg").textContent = error.message; else { $("#admLogin").classList.add("hide"); admin(); }
 });
 
-if (new URLSearchParams(location.search).has("admin")) admin(); else init();
+// The owner view now lives at /admin (Gmail + password)
+if (new URLSearchParams(location.search).has("admin")) location.replace("/admin"); else init();
 </script>
 </body>
 </html>
