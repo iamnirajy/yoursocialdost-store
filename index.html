@@ -532,7 +532,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
 <script>
 {
 // ===== EDIT THESE =====
-const WHATSAPP = "";          // your number with country code, digits only, e.g. "919876543210"
+const WHATSAPP = "919767242478";          // your number with country code, digits only, e.g. "919876543210"
 const USD_RATE = 84;          // ₹ per $1, used when visitor switches to USD
 // Sample prices: change to your real rates. Each product can have plans.
 const PRODUCTS = [
@@ -908,7 +908,7 @@ if(matchMedia("(hover:hover)").matches) $("#grid").addEventListener("pointerover
 new IntersectionObserver((en,o)=>{ if(en[0].isIntersecting){ o.disconnect(); setTimeout(()=>tip("Tap the heart to save packages, or switch to list view to compare."),600); } },{threshold:.3}).observe($("#catalog"));
 
 // chat
-const callLink = (topic) => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Niraj, I'd like a free 15-min call"+(topic?" about "+topic:"")+".")}` : "https://instagram.com/yoursocialdost";
+const callLink = (topic) => "/book?src=" + (topic ? "site_package" : "site");   // free 15-min call → booking page
 const contactLink = () => `<a class="wa" style="min-height:40px;padding:0 14px;border-radius:999px;font-size:13px;max-width:94%" href="${WHATSAPP?"https://wa.me/"+WHATSAPP:"https://instagram.com/yoursocialdost"}">${WHATSAPP?"Chat on WhatsApp":"DM us on Instagram"}</a>`;
 function say(t,me){ const d=document.createElement("div"); d.className="bub"+(me?" me":""); d.textContent=t; $("#msgs").appendChild(d); $("#msgs").scrollTop=1e6; return d; }
 function addHTML(h){ $("#msgs").insertAdjacentHTML("beforeend",h); $("#msgs").scrollTop=1e6; }
