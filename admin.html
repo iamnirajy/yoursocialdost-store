@@ -29,6 +29,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .f{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;margin-bottom:10px}
 .f:focus,select:focus,textarea:focus{outline:2px solid var(--y);outline-offset:1px}
 .msg{font-size:13px;color:var(--mute);min-height:20px;margin-top:8px}
+.lb{display:block;font-size:13px;color:var(--mute);margin:0 0 6px}
+.f[readonly]{color:var(--mute);cursor:default}
+.full{width:100%;justify-content:center}
+.lnk{background:none;border:0;color:var(--y);font-size:14px;padding:12px 0 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.msg.bad{color:var(--bad)}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .st b{display:block;font:600 28px/1.1 var(--fd)}.st span{font-size:12px;color:var(--mute)}
@@ -85,14 +90,30 @@ th{color:var(--mute);font-weight:500;font-size:12px}
 
   <section class="login hide" id="login">
     <h1>Owner login</h1>
-    <p>We'll email you a login link (and a code, if your email shows one).</p>
-    <input class="f" id="em" type="email" autocomplete="email" value="yoursocialdost@gmail.com">
-    <button class="btn y" id="send" type="button" style="width:100%;justify-content:center">Email me a login link</button>
-    <div id="codeBox" class="hide" style="margin-top:12px">
-      <input class="f" id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code from the email">
-      <button class="btn" id="verify" type="button" style="width:100%;justify-content:center">Log in with code</button>
-    </div>
-    <div class="msg" id="lmsg"></div>
+    <p>This panel opens only for your Gmail and your password.</p>
+    <form id="pwForm">
+      <label class="lb" for="em">Gmail</label>
+      <input class="f" id="em" type="email" autocomplete="username" value="yoursocialdost@gmail.com" readonly>
+      <label class="lb" for="pw">Password</label>
+      <input class="f" id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn y full" id="pwBtn" type="submit">Log in</button>
+      <button class="lnk" id="forgot" type="button">First time here, or forgot your password? Get a code on Gmail</button>
+    </form>
+    <form id="codeForm" class="hide">
+      <label class="lb" for="code">6-digit code sent to yoursocialdost@gmail.com</label>
+      <input class="f" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email">
+      <button class="btn y full" id="codeBtn" type="submit">Continue</button>
+      <button class="lnk" id="back" type="button">Back to password login</button>
+    </form>
+    <form id="setForm" class="hide">
+      <input type="email" autocomplete="username" value="yoursocialdost@gmail.com" readonly style="display:none">
+      <label class="lb" for="np1">New password (at least 8 characters)</label>
+      <input class="f" id="np1" type="password" autocomplete="new-password" minlength="8">
+      <label class="lb" for="np2">Type it again</label>
+      <input class="f" id="np2" type="password" autocomplete="new-password" minlength="8">
+      <button class="btn y full" id="setBtn" type="submit">Save password and open admin</button>
+    </form>
+    <div class="msg" id="lmsg" role="status"></div>
   </section>
 
   <main id="app" class="hide">
@@ -135,42 +156,94 @@ try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catc
 const D = { calls: [], enq: [], orders: [], cust: [], kw: [], ev: [] };
 let tab = "calls", range = "up", timer = null;
 
-/* ---------- login ---------- */
+/* ---------- login ----------
+   Only the owner's Gmail gets in, and only after a password login in the last 7 days.
+   The database checks the same two things (public.is_admin), so the page can't be bypassed. */
+const PW_DAYS = 7;
+const claims = s => { try { return JSON.parse(atob(s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); } catch (e) { return {}; } };
+const amr = s => { const a = s && claims(s).amr; return Array.isArray(a) ? a : []; };
+const pwFresh = s => amr(s).some(a => a.method === "password" && a.timestamp * 1000 > Date.now() - PW_DAYS * 864e5);
+const codeFresh = s => amr(s).some(a => a.method !== "password" && a.timestamp * 1000 > Date.now() - 20 * 6e4);
+const lmsg = (t, bad) => { $("#lmsg").textContent = t || ""; $("#lmsg").classList.toggle("bad", !!bad); };
+let opened = false, fails = 0;
+
+function view(form, text, bad) {
+  opened = false; clearInterval(timer);
+  D.calls = []; D.enq = []; D.orders = []; D.cust = []; D.kw = []; D.ev = []; $("#list").innerHTML = ""; $("#stats").innerHTML = "";
+  $("#app").classList.add("hide"); $("#login").classList.remove("hide");
+  for (const id of ["pwForm", "codeForm", "setForm"]) $("#" + id).classList.toggle("hide", id !== form);
+  lmsg(text, bad);
+  const first = $("#" + form + " input:not([readonly])"); if (first) setTimeout(() => first.focus(), 50);
+}
+
 async function start() {
-  if (!sb) { $("#login").classList.remove("hide"); $("#lmsg").textContent = "Couldn't reach the database. Check your connection."; return; }
+  if (!sb) { view("pwForm", "Couldn't reach the database. Check your connection.", true); return; }
   const { data: { session } } = await sb.auth.getSession();
-  const email = session && session.user && session.user.email;
-  if (email !== OWNER) {
-    $("#app").classList.add("hide"); $("#login").classList.remove("hide"); $("#out").classList.toggle("hide", !email);
-    $("#who").textContent = email ? email : "";
-    if (email) $("#lmsg").textContent = "You're logged in as " + email + ". Log out, then log in as the owner.";
+  const email = String(session && session.user && session.user.email || "").toLowerCase();
+  $("#who").textContent = email; $("#out").classList.toggle("hide", !session);
+  if (email && email !== OWNER) return view("pwForm", "This panel is only for the owner. You're signed in as " + email + ", so nothing here opens for this account.", true);
+  if (email === OWNER && pwFresh(session)) {
+    if (opened) return;
+    opened = true;
+    $("#login").classList.add("hide"); $("#app").classList.remove("hide");
+    await load();
+    clearInterval(timer); timer = setInterval(load, 60000);
     return;
   }
-  $("#login").classList.add("hide"); $("#app").classList.remove("hide"); $("#out").classList.remove("hide");
-  $("#who").textContent = email;
-  await load();
-  clearInterval(timer); timer = setInterval(load, 60000);
+  if (email === OWNER && sessionStorage.getItem("ysd-setpw") && codeFresh(session)) return view("setForm", "Gmail confirmed. Now choose your password.");
+  view("pwForm", email === OWNER ? "Enter your password to open the panel." : "");
 }
-$("#send").onclick = async () => {
-  const em = $("#em").value.trim();
-  if (!em) { $("#lmsg").textContent = "Enter your email first."; return; }
-  $("#send").disabled = true; $("#lmsg").textContent = "Sending…";
-  const { error } = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: false, emailRedirectTo: location.origin + "/admin" } });
-  $("#send").disabled = false;
-  $("#lmsg").textContent = error ? error.message : "Sent. Open the email and tap the link, or type the code below.";
-  if (!error) $("#codeBox").classList.remove("hide");
+
+$("#pwForm").onsubmit = async e => {
+  e.preventDefault();
+  const pw = $("#pw").value;
+  if (!pw) return lmsg("Enter your password.", true);
+  if (fails >= 3) { const w = Math.min(60, 10 * (fails - 2)); lmsg("Too many tries. Wait " + w + " seconds.", true); $("#pwBtn").disabled = true; setTimeout(() => { $("#pwBtn").disabled = false; lmsg(""); }, w * 1000); fails++; return; }
+  $("#pwBtn").disabled = true; lmsg("Checking…");
+  const { error } = await sb.auth.signInWithPassword({ email: OWNER, password: pw });
+  $("#pwBtn").disabled = false; $("#pw").value = "";
+  if (error) { fails++; return lmsg(/invalid|credentials/i.test(error.message) ? "Wrong password. Haven't set one yet? Use the Gmail code link below." : error.message, true); }
+  fails = 0; sessionStorage.removeItem("ysd-setpw"); start();
 };
-$("#verify").onclick = async () => {
+$("#forgot").onclick = async () => {
+  $("#forgot").disabled = true; lmsg("Sending a code to your Gmail…");
+  const { error } = await sb.auth.signInWithOtp({ email: OWNER, options: { shouldCreateUser: false, emailRedirectTo: location.origin + "/admin" } });
+  $("#forgot").disabled = false;
+  if (error) return lmsg(error.message, true);
+  sessionStorage.setItem("ysd-setpw", "1");
+  view("codeForm", "Code sent. Check your Gmail inbox (and Spam).");
+};
+$("#back").onclick = () => { sessionStorage.removeItem("ysd-setpw"); view("pwForm"); };
+$("#codeForm").onsubmit = async e => {
+  e.preventDefault();
   const token = digits($("#code").value);
-  if (token.length < 6) { $("#lmsg").textContent = "Enter the code from the email."; return; }
-  const { error } = await sb.auth.verifyOtp({ email: $("#em").value.trim(), token, type: "email" });
-  if (error) $("#lmsg").textContent = error.message; else start();
+  if (token.length < 6) return lmsg("Enter the code from the email.", true);
+  $("#codeBtn").disabled = true; lmsg("Checking…");
+  const { error } = await sb.auth.verifyOtp({ email: OWNER, token, type: "email" });
+  $("#codeBtn").disabled = false; $("#code").value = "";
+  if (error) return lmsg(error.message, true);
+  view("setForm", "Gmail confirmed. Now choose your password.");
 };
-$("#out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
-if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN") start(); });
+$("#setForm").onsubmit = async e => {
+  e.preventDefault();
+  const a = $("#np1").value, b = $("#np2").value;
+  if (a.length < 8) return lmsg("Use at least 8 characters.", true);
+  if (a !== b) return lmsg("The two passwords don't match.", true);
+  $("#setBtn").disabled = true; lmsg("Saving…");
+  let { error } = await sb.auth.updateUser({ password: a });
+  if (!error) ({ error } = await sb.auth.signInWithPassword({ email: OWNER, password: a }));
+  $("#setBtn").disabled = false; $("#np1").value = ""; $("#np2").value = "";
+  if (error) return lmsg(error.message, true);
+  sessionStorage.removeItem("ysd-setpw"); toast("Password saved"); start();
+};
+$("#out").onclick = async () => { await sb.auth.signOut(); sessionStorage.removeItem("ysd-setpw"); location.replace("/admin"); };
+let kick = null;
+if (sb) sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") { clearTimeout(kick); kick = setTimeout(start, 60); } });
 
 /* ---------- data ---------- */
 async function load() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session || String(session.user.email).toLowerCase() !== OWNER || !pwFresh(session)) { opened = false; return start(); }
   const since30 = new Date(Date.now() - 30 * 864e5).toISOString();
   const [calls, enq, orders, cust, kw, ev] = await Promise.all([
     sb.from("bookings").select("id,slot_start,name,whatsapp,business,note,source,status,created_at").gte("slot_start", since30).order("slot_start"),
@@ -181,6 +254,7 @@ async function load() {
     sb.from("dm_events").select("kind,keyword,at").gte("at", since30).limit(5000)
   ]);
   const bad = [calls, enq, orders, cust, kw, ev].find(r => r.error);
+  if (cust.error && /not allowed|permission|denied/i.test(cust.error.message)) return view("pwForm", "Please log in again with your password.");
   if (bad) toast("Some data didn't load: " + bad.error.message);
   D.calls = calls.data || []; D.enq = enq.data || []; D.orders = orders.data || []; D.cust = cust.data || []; D.kw = kw.data || []; D.ev = ev.data || [];
   stats(); render();
