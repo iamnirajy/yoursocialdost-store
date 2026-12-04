@@ -3,7 +3,22 @@
   "headers": [
     {
       "source": "/story/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/tickdost",
+      "destination": "https://TICKDOST-APP.vercel.app/tickdost"
+    },
+    {
+      "source": "/tickdost/:path*",
+      "destination": "https://TICKDOST-APP.vercel.app/tickdost/:path*"
     }
   ]
 }

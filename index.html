@@ -297,6 +297,23 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
 .sbar b{color:#0D0D0B}.sbar>span:last-child{background:var(--y);color:#111;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
 @media(max-width:600px){.sbar.on{display:flex}body.has-bar .tip{margin-bottom:110px}}
 .share{display:flex;gap:8px}
+/* TickDost (WhatsApp API inbox) — its own green + pink look inside the store */
+.tdx{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;background:#0D0D0B;border:1px solid #33332E;color:#F5F2EA;border-radius:26px;padding:clamp(22px,4vw,48px)}
+.tdx h2{font-size:clamp(28px,3.6vw,44px);margin:10px 0 12px}.tdx h2 em{font-style:normal;color:#25D366}
+.tdx p{color:#b9b9b2;margin:0 0 14px}
+.tdlogo{display:inline-flex;align-items:baseline;gap:2px;font:800 26px var(--fd);letter-spacing:-.04em}.tdlogo span{color:#25D366}.tdlogo i{width:8px;height:8px;border-radius:50%;background:#FF3D9A;display:inline-block}
+.tdpts{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.tdpts li{display:flex;gap:10px;align-items:flex-start}.tdpts li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#25D366}
+.tdx .cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tdx .btn.tdpri{background:#25D366;color:#0D0D0B;border:0}.tdx .btn.tdghost{background:transparent;color:#F5F2EA;border:1px solid #33332E}
+.tdx small{display:block;color:#8d8d86;font-size:12px}
+.tdmock{background:#1A1A17;border:1px solid #33332E;border-radius:20px;padding:14px;display:grid;gap:8px}
+.tdrow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;border-radius:12px}.tdrow.on{background:#232320}
+.tdrow i{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:#33332E;display:grid;place-items:center;font:700 12px var(--ft);font-style:normal}
+.tdrow b{font-size:14px}.tdrow span{font-size:12px;color:#A3A39A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdrow em{font-style:normal;font-size:11px;padding:0 7px;border-radius:999px;border:1px solid #FF3D9A;color:#FF3D9A;justify-self:end}.tdrow u{text-decoration:none;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:999px;background:#25D366;color:#0D0D0B;display:grid;place-items:center;justify-self:end}
+.tdbub{justify-self:end;max-width:82%;background:#112D1A;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:13px;line-height:1.4}.tdbub s{text-decoration:none;display:block;text-align:right;font-size:11px;color:#25D366;margin-top:2px}
+.tdwin{justify-self:start;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid #25D366;color:#25D366}
+@media(max-width:760px){.tdx{grid-template-columns:minmax(0,1fr)}}
 /* meet bolu */
 .meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,72px);align-items:center}
 .meet h2{font-size:clamp(44px,6vw,84px);letter-spacing:-.035em}.meet h2 i{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--pink);margin-left:.04em}
@@ -353,7 +370,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
 <header>
   <div class="bar">
     <a class="logo" href="#top" aria-label="Your Social Dost home"><b>dost</b><span>your social dost</span></a>
-    <nav><a href="#catalog" data-go="All">All services</a><a href="#bolu">Meet Bolu</a><a href="#about">About</a><a href="#work">Work</a><a href="#estimator">Lead estimator</a><a href="#catalog" data-go="Digital products">Digital products</a></nav>
+    <nav><a href="#catalog" data-go="All">All services</a><a href="#bolu">Meet Bolu</a><a href="#about">About</a><a href="#work">Work</a><a href="#estimator">Lead estimator</a><a href="#tickdost">TickDost</a><a href="#catalog" data-go="Digital products">Digital products</a></nav>
     <div class="icons">
       <select class="cur" id="cur" aria-label="Currency"><option value="INR">INR ₹</option><option value="USD">USD $</option></select>
       <button class="ib" id="openSearch" aria-label="Search services"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -417,6 +434,31 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
       <div class="row2"><div><small>Ad spend</small><b id="eSpend"></b></div><div><small>Est. cost per lead</small><b id="eCpl"></b></div></div>
       <button class="btn" type="button" id="eGo">Start with Meta Ads management →</button>
       <small style="margin-top:10px">Rough estimate only. Real results depend on your city, niche, offer and creatives. Ad spend is paid to Meta and is separate from our fee.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tickdost" style="padding-top:0">
+  <div class="wrap tdx">
+    <div>
+      <div class="tdlogo" aria-label="TickDost"><span>tick</span>dost<i></i></div>
+      <h2>apna WhatsApp API inbox. <em>aapke number pe.</em></h2>
+      <p>TickDost connects your own WhatsApp Business number through Meta's official Cloud API. Your team replies from one inbox, sends broadcasts to customers who opted in, and sees every tick.</p>
+      <ul class="tdpts">
+        <li>Team inbox with a live 24-hour reply timer</li>
+        <li>Broadcasts with approved templates, cost shown before you send</li>
+        <li>Click-to-WhatsApp ad leads tagged automatically</li>
+        <li>Chrome side panel for WhatsApp Web</li>
+      </ul>
+      <div class="cta"><button class="btn tdpri" type="button" data-open="tickdost">See plans →</button><a class="btn tdghost" href="/tickdost">Open TickDost</a></div>
+      <small>Already bought it? Log in here with the same email and open TickDost. WhatsApp message charges are billed by Meta to your own account. TickDost is not affiliated with WhatsApp or Meta.</small>
+    </div>
+    <div class="tdmock" aria-hidden="true">
+      <div class="tdrow on"><i>RS</i><b>Rahul Sharma</b><em>Ad</em><span>Sunday 11 baje theek hai.</span><u>2</u></div>
+      <div class="tdrow"><i>PM</i><b>Priya Mehta</b><u>1</u><span>Brochure mil gaya, thank you!</span></div>
+      <div class="tdrow"><i>AK</i><b>Asha Kadam</b><span></span><span>Kal call karna please</span></div>
+      <span class="tdwin">Window open · 23h 58m</span>
+      <div class="tdbub">Haan ji, Sunday 11 baje confirm. Location bhej raha hoon 📍<s>11:26 pm ✓✓</s></div>
     </div>
   </div>
 </section>
@@ -542,6 +584,7 @@ const PRODUCTS = [
   {id:"google",cat:"Ads",name:"Google Ads search campaign",desc:"Show up when nearby customers search for you.",pts:["Keyword research","Ad copy + extensions","Monthly management"],plans:[["1 month",6999],["3 months",18999]],unit:"/month",pop:7},
   {id:"gtm",cat:"Ads",name:"Tracking setup (GTM + Pixel)",desc:"Know which ads bring real leads and sales.",pts:["Google Tag Manager","Meta Pixel + conversions","Lead form tracking"],plans:[["One-time",2999]],pop:5},
   {id:"wafunnel",cat:"Automation",name:"WhatsApp funnel automation",desc:"Auto-reply, qualify and follow up with every lead.",pts:["Welcome + menu flow","Lead capture","Follow-up sequence"],plans:[["Starter flow",9999],["Full funnel",17999]],mrp:14999,badge:"Best value",pop:9},
+  {id:"tickdost",cat:"Apps",name:"TickDost: WhatsApp API inbox",desc:"Your own WhatsApp Business API inbox for team chats, broadcasts and templates.",pts:["Official Cloud API on your number","Team inbox + Chrome side panel","Broadcasts to opted-in contacts","Meta message charges billed to you by Meta"],plans:[["1 month",999],["3 months",2699],["12 months",9999]],mrp:1499,badge:"New app",pop:9},
   {id:"igdm",cat:"Automation",name:"Instagram comment-to-DM",desc:"Comment a keyword, get your link in DM instantly.",pts:["Keyword triggers","Custom DM message","Setup on one reel or post"],plans:[["One-time",3999]],pop:6},
   {id:"posts",cat:"Design",name:"Social post pack",desc:"Scroll-stopping posts and carousels in your brand style.",pts:["Captions included","2 revision rounds","Ready to post sizes"],plans:[["10 posts",2499],["20 posts",4499]],pop:8},
   {id:"festival",cat:"Design",name:"Festival post pack",desc:"Ready posts for the month's festivals and special days.",pts:["Up to 5 festival posts","Offer versions","Your logo + contact"],plans:[["1 month",1499]],unit:"/month",pop:6},
@@ -558,13 +601,15 @@ const FAQ = [
   ["How do I pay?","No payment on the website. Send your cart on WhatsApp, we confirm the scope, then share payment details."],
   ["Can I get a custom package?","Yes. Add the closest packages to your cart and write what you need in the note. We'll adjust the plan and price."],
   ["Which businesses do you work with?","Mostly local businesses: shops, clinics, real estate, coaching, restaurants and service brands that want more enquiries."],
+  ["How does TickDost billing work?","The TickDost plan covers the software. Messages are charged by Meta to your own WhatsApp Business account at Meta's rates. Log in before you order so we can switch TickDost on for your account."],
   ["What about refunds and revisions?","Refund and revision terms are agreed in writing before work starts, so you know exactly what you're getting."]
 ];
 // ======================
-const CATS = ["All","Ads","Automation","Design","Video","Websites","Digital products"];
+const CATS = ["All","Ads","Automation","Apps","Design","Video","Websites","Digital products"];
 const ICON = {
   Ads:'<path d="M6 30V18l22-10v32L6 30zM28 14h6v20h-6M10 30l4 10h6l-3-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
   Automation:'<path d="M24 6a18 18 0 1 0 9 33.6L42 42l-2.4-9A18 18 0 0 0 24 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 24l6 6 10-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  Apps:'<rect x="6" y="6" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="27" y="6" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="6" y="27" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 35l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
   Design:'<rect x="6" y="6" width="36" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="4" fill="currentColor"/><path d="M6 34l12-10 8 7 6-5 10 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
   Video:'<rect x="6" y="10" width="36" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18v12l10-6z" fill="currentColor"/>',
   Websites:'<rect x="5" y="8" width="38" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 16h38M17 44h14M24 38v6" stroke="currentColor" stroke-width="3"/>',
@@ -653,6 +698,12 @@ site:wrapS(`<g class="af2" opacity=".55">${browser(58,8,160,100)}</g><g class="a
 <rect x="30" y="68" width="144" height="34" rx="6" fill="${Y}"/><rect x="38" y="76" width="70" height="7" rx="3" fill="${D}"/><rect x="38" y="87" width="44" height="5" rx="2.5" fill="rgba(17,17,17,.4)"/>
 ${[30,80,130].map(x=>`<rect x="${x}" y="108" width="44" height="24" rx="4" fill="#efefea"/>`).join("")}
 <g class="abounce"><path d="M210 98c-7 0-12 5-12 11 0 8 12 20 12 20s12-12 12-20c0-6-5-11-12-11z" fill="${Y}" stroke="${D}" stroke-width="2.5"/><circle cx="210" cy="109" r="4" fill="${D}"/></g>`),
+tickdost:wrapS(`<g class="af"><rect x="70" y="12" width="100" height="128" rx="16" fill="${D}" stroke="${G3}" stroke-width="2"/><rect x="77" y="22" width="86" height="110" rx="9" fill="#141412"/>
+<text x="84" y="37" ${T} font-size="10" font-weight="800" fill="#25D366">tick<tspan fill="${W}">dost</tspan></text><circle cx="129" cy="34" r="2.2" fill="#FF3D9A"/>
+<rect x="84" y="45" width="56" height="16" rx="8" fill="#232320"/><rect x="90" y="51" width="34" height="4" rx="2" fill="#A3A39A"/><circle cx="148" cy="53" r="6" fill="#25D366"/><text x="148" y="56" text-anchor="middle" ${T} font-size="7" font-weight="800" fill="${D}">3</text>
+<rect x="106" y="70" width="52" height="22" rx="8" fill="#112D1A"/><path d="M136 86l3 3 6-7M141 86l3 3 6-7" fill="none" stroke="#25D366" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="84" y="98" width="46" height="16" rx="8" fill="#232320"/><rect x="90" y="104" width="26" height="4" rx="2" fill="#A3A39A"/><rect x="133" y="100" width="22" height="11" rx="5.5" fill="none" stroke="#FF3D9A"/><text x="144" y="108" text-anchor="middle" ${T} font-size="6" fill="#FF3D9A">Ad</text></g>
+<g transform="translate(184 32)"><circle r="16" fill="#25D366"/><path d="M-7 1l5 5 10-11" fill="none" stroke="${D}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`),
 prompts:wrapS(`<g transform="rotate(-10 80 80)"><rect x="40" y="28" width="86" height="104" rx="10" fill="${G3}"/></g><g transform="rotate(-4 100 80)"><rect x="56" y="24" width="86" height="104" rx="10" fill="${G2}" stroke="${G3}"/></g>
 <g class="af"><rect x="74" y="20" width="92" height="110" rx="10" fill="${W}"/><text x="84" y="36" ${T} font-size="8" font-weight="800" fill="${D}">PROMPT 07</text>${lines(84,44,[70,62,74,50],"#d6d6d0",4,8)}
 <rect x="84" y="80" width="72" height="18" rx="5" fill="#f4f4f0"/><text x="90" y="91.5" font-family="monospace" font-size="6.5" fill="#555">style: 3D explainer</text>
@@ -718,7 +769,7 @@ function renderCart(){
   $("#waBtn").href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderText())}` : "https://instagram.com/yoursocialdost";
   $("#waBtn").textContent = WHATSAPP ? "Order on WhatsApp" : "Send order via Instagram DM";
   store("ysd-cart2",cart);
-  if(window.__ready) crossSell();
+  if(window.__ready){ crossSell(); renderHint(); }
   const n=ks.reduce((s,k)=>s+cart[k],0); $("#sbar").classList.toggle("on",n>0); document.body.classList.toggle("has-bar",n>0);
   $("#sbN").textContent=n+(n>1?" items":" item"); $("#sbT").textContent=money(total());
 }
@@ -767,7 +818,8 @@ async function onUser(){
 }
 if(sb){ sb.auth.onAuthStateChange((ev,sess)=>{ const u=sess?sess.user:null; if((u&&u.id)!==(user&&user.id)){ const fresh=!user&&u&&ev==="SIGNED_IN"; user=u; onUser(); if(fresh){ aStep="email"; setTimeout(()=>{ toast("You're logged in"); },400); } } });
   sb.auth.getSession().then(({data})=>{ user=data.session?data.session.user:null; onUser(); }); }
-function renderHint(){ $("#loginHint").innerHTML = sb && !user ? `<div class="hint">Want to track your orders? <button type="button" id="hintLogin">Log in</button> before sending.</div>` : ""; }
+function renderHint(){ const td=Object.keys(cart).some(k=>k.startsWith("tickdost|"));
+  $("#loginHint").innerHTML = sb && !user ? (td ? `<div class="hint"><b>TickDost needs an account.</b> <button type="button" id="hintLogin">Log in</button> before sending so we can switch it on for your email.</div>` : `<div class="hint">Want to track your orders? <button type="button" id="hintLogin">Log in</button> before sending.</div>`) : ""; }
 const statusCls = s => /deliver|done|complete/i.test(s)?"done":/progress|work|start/i.test(s)?"prog":"";
 const fmtDate = d => new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
 async function drawAcct(){
@@ -809,7 +861,7 @@ async function drawAcct(){
     }
     $("#am").innerHTML = head(hi, user.email||"") + `<div class="mbody">
       <div class="tabs"><button type="button" data-tab="orders" aria-pressed="${aTab==="orders"}">My orders</button><button type="button" data-tab="profile" aria-pressed="${aTab==="profile"}">My details</button></div>
-      ${inner}<button class="rm" type="button" id="aOut" style="justify-self:center">Log out</button></div>`;
+      ${inner}<a class="ghost" href="/tickdost" style="display:flex;justify-content:center;align-items:center;min-height:44px;text-decoration:none">Open TickDost →</a><button class="rm" type="button" id="aOut" style="justify-self:center">Log out</button></div>`;
   }
   $("#am").querySelectorAll("[data-robot]").forEach(e=>e.innerHTML=ROBOT);
   aMsg="";
@@ -869,7 +921,7 @@ $("#cpl").addEventListener("click",e=>{const b=e.target.closest("[data-cpl]");if
 $("#eGo").addEventListener("click",()=>openProduct("meta"));
 
 // ===== Cross-sell =====
-const PAIRS={meta:["landing","gtm"],google:["gtm","landing"],landing:["meta","wafunnel"],wafunnel:["meta","igdm"],igdm:["reels","wafunnel"],reels:["motion","posts"],motion:["reels","igdm"],posts:["festival","brand"],festival:["posts"],brand:["posts","site"],site:["google","gtm"],gtm:["meta"],explainer:["prompts"],prompts:["explainer"]};
+const PAIRS={meta:["landing","gtm"],google:["gtm","landing"],landing:["meta","wafunnel"],wafunnel:["tickdost","meta"],tickdost:["wafunnel","igdm"],igdm:["reels","wafunnel"],reels:["motion","posts"],motion:["reels","igdm"],posts:["festival","brand"],festival:["posts"],brand:["posts","site"],site:["google","gtm"],gtm:["meta"],explainer:["prompts"],prompts:["explainer"]};
 function crossSell(){ const ids=[...new Set(Object.keys(cart).map(k=>k.split("|")[0]))];
   const sug=[...new Set(ids.flatMap(id=>PAIRS[id]||[]))].filter(id=>!ids.includes(id)).slice(0,2);
   $("#xs").innerHTML = ids.length&&sug.length ? `<h4>Goes well with your cart</h4>${sug.map(pcard).join("")}` : ""; }
@@ -939,7 +991,8 @@ const RULES = [
   [/lead|customer|enquir|sale|client|grahak|order/i,"For more customers, ads plus a page that converts work best together, and a WhatsApp funnel makes sure no lead goes cold:",["meta","landing","wafunnel"]],
   [/insta|follower|reel|video|content|youtube|viral/i,"To grow on Instagram, consistent reels win. These help most:",["reels","motion","igdm"]],
   [/web|site|landing|page/i,"Running ads? A landing page is enough. Want a full online home? Go for the business website:",["landing","site"]],
-  [/whats ?app|automat|dm|auto.?reply|chatbot/i,"Automation saves hours and replies to leads instantly:",["wafunnel","igdm"]],
+  [/tickdost|whats ?app api|api inbox|broadcast|team inbox|aisensy|wati|interakt/i,"TickDost is our own WhatsApp API inbox: team chats, broadcasts and templates on your own number. Plans start at ₹999 a month:",["tickdost"],0,"#tickdost"],
+  [/whats ?app|automat|dm|auto.?reply|chatbot/i,"Automation saves hours and replies to leads instantly:",["wafunnel","tickdost","igdm"]],
   [/google|search|seo|track|pixel|gtm/i,"Get found on Google and track what's working:",["google","gtm"]],
   [/logo|brand|design|post|festival|diwali|holi|creative/i,"Here's what fits for design:",["posts","festival","brand"]],
   [/prompt|ai|digital|download/i,"Here's our instant digital product:",["prompts"]],
