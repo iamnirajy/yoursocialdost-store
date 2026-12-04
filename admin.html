@@ -52,6 +52,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .msg.bad{color:var(--bad)}
 .lb{display:block;font-size:13px;color:var(--mute);margin:0 0 6px}
 .f[readonly]{color:var(--mute);cursor:default}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:16px 0 14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+#gBtn{min-height:44px;display:flex;justify-content:center}
 .lnk{background:none;border:0;color:var(--y);font-size:14px;padding:12px 0 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
 /* bottom tab bar (phone) / top tabs (desktop) */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(13,13,11,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 2px calc(4px + var(--sb))}
@@ -216,7 +218,8 @@ textarea.n{width:100%;background:var(--soft);border:1px solid var(--line);border
 
   <section class="login hide" id="login">
     <h1>Owner login</h1>
-    <p>This panel opens only for the owner's Gmail and password.</p>
+    <p>This panel opens only for the owner's Gmail.</p>
+    <div id="gWrap"><div id="gBtn"></div><div class="or">or use your password</div></div>
     <form id="pwForm">
       <label class="lb" for="em">Gmail</label>
       <input class="f" id="em" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
@@ -267,6 +270,7 @@ textarea.n{width:100%;background:var(--soft);border:1px solid var(--line);border
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
 {
@@ -274,6 +278,7 @@ const SUPABASE_URL = "https://kicfxjxauadhbeqaiqpx.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_ZjIxvMuRnUQVftAm0HppWw_fNaFWsXi";
 const BOOK = "https://yoursocialdost.vercel.app/book";
 const STORE = "https://yoursocialdost.vercel.app/";
+const GOOGLE_CLIENT_ID = "371188138696-fucdqi2m5i755q86utd9qq2glm7vo03j.apps.googleusercontent.com";   // public web client ID from Google Cloud (not a secret)
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr = n => "₹" + Math.round(+n || 0).toLocaleString("en-IN");
@@ -304,12 +309,13 @@ const ST = {
 const stOf = (k, v) => ST[k].find(s => s[0] === v) || ST[k][0];
 
 /* ---------- login ----------
-   The page never decides who the owner is. After a password login (last 7 days), it asks the
+   The page never decides who the owner is. After a Google or password login (last 7 days), it asks the
    database (public.is_admin), which only says yes for the owner's Gmail. Everything else is refused there too. */
 const PW_DAYS = 7;
 const claims = s => { try { return JSON.parse(atob(s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); } catch (e) { return {}; } };
 const amr = s => { const a = s && claims(s).amr; return Array.isArray(a) ? a : []; };
-const pwFresh = s => amr(s).some(a => a.method === "password" && a.timestamp * 1000 > Date.now() - PW_DAYS * 864e5);
+const LOGIN_METHODS = ["password", "oauth"];   // oauth = Continue with Google
+const pwFresh = s => amr(s).some(a => LOGIN_METHODS.includes(a.method) && a.timestamp * 1000 > Date.now() - PW_DAYS * 864e5);
 const codeFresh = s => amr(s).some(a => a.method !== "password" && a.timestamp * 1000 > Date.now() - 20 * 6e4);
 const lmsg = (x, bad) => { $("#lmsg").textContent = x || ""; $("#lmsg").classList.toggle("bad", !!bad); };
 let opened = false, fails = 0, me = "", pending = "";
@@ -326,10 +332,11 @@ function view(form, text, bad) {
   for (const k in D) D[k] = []; P = []; $("#view").innerHTML = "";
   $("#app").classList.add("hide"); $("#hact").classList.add("hide"); $("#login").classList.remove("hide");
   for (const id of ["pwForm", "codeForm", "setForm"]) $("#" + id).classList.toggle("hide", id !== form);
+  $("#gWrap").classList.toggle("hide", form !== "pwForm"); if (form === "pwForm") setupGoogle();
   if (me && !$("#em").value) $("#em").value = me;
   $("#emSet").value = me || pending;
   lmsg(text, bad);
-  const first = $("#" + form + " input:not([readonly])" + (form === "pwForm" && $("#em").value ? ":not(#em)" : "")); if (first) setTimeout(() => first.focus(), 50);
+  const first = form !== "pwForm" && $("#" + form + " input:not([readonly])"); if (first) setTimeout(() => first.focus(), 50);
 }
 
 async function start() {
@@ -349,7 +356,7 @@ async function start() {
     return;
   }
   if (session && sessionStorage.getItem("ysd-setpw") && codeFresh(session)) return view("setForm", "Gmail confirmed. Now choose your password.");
-  view("pwForm", session ? "Enter your password to open the panel." : "");
+  view("pwForm", session ? "Log in with Google or your password to open the panel." : "");
 }
 
 $("#pwForm").onsubmit = async e => {
@@ -397,6 +404,25 @@ $("#setForm").onsubmit = async e => {
   if (error) return lmsg(error.message, true);
   sessionStorage.removeItem("ysd-setpw"); toast("Password saved"); start();
 };
+/* Continue with Google: Google's own button gives an ID token, the database checks it (no secret in this page) */
+let gReady = false, gNonce = "";
+const hex = buf => Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
+async function setupGoogle() {
+  if (gReady) return; gReady = true;
+  if (!sb || GOOGLE_CLIENT_ID.startsWith("__")) { $("#gWrap").classList.add("hide"); return; }
+  for (let i = 0; i < 60 && !(window.google && google.accounts && google.accounts.id); i++) await new Promise(r => setTimeout(r, 200));
+  if (!(window.google && google.accounts && google.accounts.id)) { $("#gBtn").innerHTML = `<p class="sub" style="margin:0">Google sign-in couldn't load in this browser. Use your password below, or open this page in Chrome or Safari.</p>`; return; }
+  gNonce = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const hashed = hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(gNonce)));
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, nonce: hashed, callback: onGoogle, auto_select: false, itp_support: true, use_fedcm_for_button: true });
+  google.accounts.id.renderButton($("#gBtn"), { theme: "filled_black", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", width: Math.max(220, Math.min(372, $("#login").clientWidth - 48 || 300)) });
+}
+async function onGoogle(resp) {
+  lmsg("Checking with Google…");
+  const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: resp.credential, nonce: gNonce });
+  if (error) { gReady = false; $("#gBtn").innerHTML = ""; setupGoogle(); return lmsg("Google login didn't work: " + error.message, true); }
+  sessionStorage.removeItem("ysd-setpw"); start();
+}
 async function logout() { await sb.auth.signOut(); sessionStorage.removeItem("ysd-setpw"); location.replace("/admin"); }
 let kick = null;
 if (sb) sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") { clearTimeout(kick); kick = setTimeout(start, 60); } });
@@ -417,7 +443,7 @@ async function load() {
       sb.from("dm_keywords").select(KW_COLS).order("keyword"),
       sb.from("dm_events").select("kind,keyword,at").gte("at", since30).limit(5000)
     ]);
-    if (cust.error && /not allowed|permission|denied/i.test(cust.error.message)) return view("pwForm", "Please log in again with your password.");
+    if (cust.error && /not allowed|permission|denied/i.test(cust.error.message)) return view("pwForm", "Please log in again.");
     const bad = [calls, enq, orders, cust, kw, ev].find(r => r.error);
     if (bad) toast("Some data didn't load: " + bad.error.message);
     D.calls = calls.data || []; D.enq = enq.data || []; D.orders = orders.data || []; D.cust = cust.data || []; D.kw = kw.data || []; D.ev = ev.data || [];
@@ -827,7 +853,7 @@ function menuSheet() {
     <button type="button" class="btn" data-share>${svg("share")}Share booking link</button>
     <a class="btn" href="${STORE}" target="_blank" rel="noopener">🛍️ Open your store</a>
     <button type="button" class="btn" data-logout>Log out</button>
-    <p class="sub" style="margin:6px 0 0">Signed in as ${esc(me)} with your password. It asks for the password again after 7 days.</p></div>`);
+    <p class="sub" style="margin:6px 0 0">Signed in as ${esc(me)}. It asks you to log in again (Google or password) after 7 days.</p></div>`);
 }
 
 async function shareBook() {
