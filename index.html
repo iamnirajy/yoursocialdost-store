@@ -370,7 +370,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
 <header>
   <div class="bar">
     <a class="logo" href="#top" aria-label="Your Social Dost home"><b>dost</b><span>your social dost</span></a>
-    <nav><a href="#catalog" data-go="All">All services</a><a href="#bolu">Meet Bolu</a><a href="#about">About</a><a href="#work">Work</a><a href="#estimator">Lead estimator</a><a href="#tickdost">TickDost</a><a href="#catalog" data-go="Digital products">Digital products</a></nav>
+    <nav><a href="#catalog" data-go="All">All services</a><a href="#bolu">Meet Bolu</a><a href="#about">About</a><a href="#work">Work</a><a href="#estimator">Lead estimator</a><a href="#tickdost">TickDost</a><a href="#catalog" data-go="Digital products">Digital products</a><a href="/prompts">Free prompts</a></nav>
     <div class="icons">
       <select class="cur" id="cur" aria-label="Currency"><option value="INR">INR ₹</option><option value="USD">USD $</option></select>
       <button class="ib" id="openSearch" aria-label="Search services"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -594,7 +594,7 @@ const PRODUCTS = [
   {id:"explainer",cat:"Video",name:"Animated explainer video",desc:"A short animated video that explains your offer.",pts:["Script + storyboard","Voiceover + music","Up to 90 seconds"],plans:[["Up to 90 sec",9999]],pop:3},
   {id:"landing",cat:"Websites",name:"Landing page",desc:"One fast page built to turn ad clicks into enquiries.",pts:["Mobile-first design","WhatsApp + form leads","Tracking ready"],plans:[["One page",5999]],pop:6},
   {id:"site",cat:"Websites",name:"Business website",desc:"A complete site for your business.",pts:["Up to 5 pages","Google-friendly setup","Contact + map"],plans:[["Up to 5 pages",14999]],pop:5},
-  {id:"prompts",cat:"Digital products",name:"Explainer video prompt library",desc:"Ready prompts to make animated explainers with AI.",pts:["Instant access","Voice + music prompts","Free updates"],plans:[["Lifetime",499]],mrp:999,badge:"Digital",pop:6}
+  {id:"prompts",cat:"Digital products",name:"Explainer video prompt library",desc:"Ready prompts to make animated explainers with AI.",pts:["All 16 video styles","Instant access","Voice + music prompts","Free updates"],plans:[["Lifetime",499]],mrp:999,badge:"Digital",pop:6}
 ];
 const FAQ = [
   ["Is ad budget included in the price?","No. Package prices cover setup and management. Your ad spend goes directly to Meta or Google from your own ad account."],
@@ -787,6 +787,7 @@ function openProduct(id){
     <div class="eyebrow" style="margin:4px 0 0">Choose a plan</div>
     <div class="opts">${p.plans.map((pl,i)=>`<button type="button" class="opt" data-pl="${i}" aria-pressed="${i===sel}"><span>${esc(pl[0])}</span><b>${money(pl[1])}</b></button>`).join("")}</div>
     <button class="buy" type="button" id="pmAdd" style="height:48px">Add to cart · ${money(p.plans[sel][1])}</button>
+    ${p.id==="prompts"?`<a class="ghost" href="/prompts" style="display:flex;justify-content:center;align-items:center;min-height:46px;text-decoration:none">Try 4 styles free →</a>`:""}
     ${from(p)>=5000?`<a class="wa" style="min-height:46px" href="${callLink(p.name)}">Not sure? Book a free 15-min call</a>`:""}<div class="share"><button class="ghost" style="flex:1" type="button" id="pmNow">Add &amp; checkout</button><button class="ghost" style="flex:1" type="button" id="pmShare">Copy link</button></div></div>`; };
   draw(); show($("#pm"));
   $("#pm").onclick = e=>{ const o=e.target.closest("[data-pl]"); if(o){sel=+o.dataset.pl;draw();$("#pm").querySelector(`[data-pl="${sel}"]`).focus();return;}

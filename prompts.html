@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free explainer video prompt library · Your Social Dost</title>
+<meta name="description" content="Pick a style, write a topic, copy the prompt and get an animated explainer video from Claude. 4 styles free, all 16 in YSD Pro.">
+<meta property="og:title" content="Free explainer video prompt library · dost.">
+<meta property="og:description" content="Ek prompt, poora animated video. 4 styles free.">
+<meta property="og:image" content="https://yoursocialdost.vercel.app/og.png">
+<meta name="theme-color" content="#0D0D0B">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,700..800&family=Unbounded:wght@600;700;800&family=Mukta:wght@400;600;700&family=Kalam:wght@400;700&family=Yatra+One&family=Baloo+2:wght@700&family=Oswald:wght@700&family=Montserrat:wght@600;700&family=IBM+Plex+Mono:wght@400;700&family=Manrope:wght@400;600;700&family=DM+Mono:wght@500&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500&family=Archivo+Black&family=Bangers&family=Caveat&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D0D0B;--panel:#1A1A17;--tx:#F5F2EA;--mu:#A3A39A;--ln:#33332E;--pk:#CCFF00;--cy:#F5F2EA;--li:#FF3D9A;--on:#0D0D0B;--glow:0 0 0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:15px/1.5 'Inter','Mukta',system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 56px}
+.kick,.step h2,.t{font:600 11px 'Inter',sans-serif;letter-spacing:.16em}
+.kick{color:var(--cy)}
+h1{font:800 clamp(28px,8vw,52px)/1.05 'Source Serif 4','Mukta',system-ui,sans-serif;margin:.35em 0 .25em;letter-spacing:-.03em}
+h1 span{color:var(--pk);text-shadow:var(--glow) var(--pk)}
+.sub{color:var(--mu);max-width:560px;margin:0}
+.step{margin-top:30px}.step h2{color:var(--li);margin:0 0 10px;text-shadow:var(--glow) var(--li)}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.sc{text-align:left;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:0;overflow:hidden}
+.sc canvas{display:block;width:100%;height:auto;background:#000}#big{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--ln);border-radius:14px;background:#000}.sc b{display:block;padding:8px 10px 0;font:600 13px 'Source Serif 4','Mukta',sans-serif;letter-spacing:-.01em}.sc small{display:block;padding:2px 10px 10px;color:var(--mu);font-size:11px}
+.sc[aria-pressed=true]{border-color:var(--pk);box-shadow:0 0 0 1px var(--pk),var(--glow) var(--pk)}
+.info{margin-top:12px;background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:14px;font-size:14px}
+.info p{margin:0 0 8px}.info p:last-child{margin:0}.info em{font:600 11px 'Inter',sans-serif;letter-spacing:.1em;color:var(--cy);font-style:normal;display:block}
+.row{margin:14px 0}.t{display:block;color:var(--mu);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--ln);background:var(--panel);padding:8px 13px;border-radius:999px;font-size:13px}
+.seg button[data-g][aria-pressed=true]{border-color:var(--cy);color:var(--cy);box-shadow:0 0 16px -4px var(--cy)}
+.seg button[data-t][aria-pressed=true]{border-color:var(--li);color:var(--li);box-shadow:0 0 16px -4px var(--li)}
+input,textarea{width:100%;box-sizing:border-box;background:var(--panel);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}
+input:focus,textarea:focus{outline:none;border-color:var(--pk)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+textarea.out{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;height:280px}
+.copy{width:100%;margin-top:12px;padding:15px;border-radius:14px;border:0;background:var(--pk);color:var(--on);font:700 15px 'Source Serif 4','Mukta',sans-serif;letter-spacing:.02em;box-shadow:var(--glow) var(--pk)}
+.note{color:var(--mu);font-size:12px;margin:8px 0 0}
+.upbar{display:block;margin:0 0 16px;padding:10px 14px;border:1px solid var(--pk);border-radius:12px;color:var(--tx);text-decoration:none;font-size:13px}.upbar b{color:var(--pk)}
+.sc{position:relative}.pro{position:absolute;top:8px;right:8px;background:var(--pk);color:var(--on);font:700 10px 'Source Serif 4','Mukta',sans-serif;letter-spacing:.06em;padding:3px 7px;border-radius:6px;font-style:normal}
+.seg button.lk{opacity:.55}.seg button.lk::after{content:' · PRO';color:var(--pk);font-size:11px}
+.kitbox,.codebox{display:none}.prolist{margin-top:18px;padding:12px 14px;border:1px dashed var(--ln);border-radius:12px;color:var(--mu);font-size:13px}.prolist a{color:var(--pk)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--pk);color:var(--tx);padding:10px 14px;border-radius:12px;font-size:13px;z-index:20;max-width:calc(100% - 32px)}
+.copy:disabled{opacity:.4;cursor:not-allowed}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--ln)}
+.wm{display:flex;align-items:center;gap:10px;font:700 17px 'Source Serif 4','Mukta',system-ui,sans-serif;letter-spacing:-.02em}.mk{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--pk);color:var(--on);font:800 11px 'Source Serif 4','Mukta',sans-serif;letter-spacing:0}.wm b{color:var(--pk);text-shadow:var(--glow) var(--pk)}
+.handle{font:600 11px 'Inter',sans-serif;color:var(--mu);letter-spacing:.08em}
+.prog{list-style:none;display:flex;gap:6px;padding:0;margin:22px 0 4px}
+.prog li{flex:1}.prog button{width:100%;background:none;border:0;padding:0;text-align:left;color:var(--mu);font:600 10px 'Inter',sans-serif;letter-spacing:.1em}
+.prog button::before{content:'';display:block;height:4px;border-radius:4px;background:var(--ln);margin-bottom:7px}
+.prog button.done::before{background:var(--cy)}.prog button[aria-current=step]{color:var(--tx)}.prog button[aria-current=step]::before{background:var(--pk);box-shadow:var(--glow) var(--pk)}
+.pane{margin-top:22px}.pane h2{font:600 11px 'Inter',sans-serif;letter-spacing:.16em;color:var(--li);margin:0 0 12px}
+.nav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;margin:28px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.92);border-top:1px solid var(--ln);backdrop-filter:blur(8px)}
+.nav .stepno{flex:1;text-align:center;color:var(--mu);font:600 11px 'Inter',sans-serif;letter-spacing:.1em}
+.btn1,.btn2{border-radius:12px;padding:12px 18px;font:700 13px 'Source Serif 4','Mukta',sans-serif;letter-spacing:.02em}
+.btn1{background:var(--pk);color:var(--on);border:0}.btn2{background:var(--panel);border:1px solid var(--ln)}
+.btn1[hidden],.btn2[hidden]{display:inline-block;visibility:hidden}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.sum span{border:1px solid var(--ln);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--tx);background:var(--panel)}
+.savebox{margin-top:22px;padding-top:16px;border-top:1px solid var(--ln)}.saverow{display:flex;gap:8px}.saverow input{flex:1}
+.saved{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.saved:empty{display:none}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--cy);border-radius:999px;overflow:hidden}.chip button{background:none;border:0;padding:7px 11px;font-size:13px;color:var(--cy)}.chip button+button{padding:7px 10px;border-left:1px solid var(--ln);color:var(--mu)}
+.saved::before{content:attr(data-label);width:100%;font:600 11px 'Inter',sans-serif;letter-spacing:.14em;color:var(--mu)}
+.bb-r{display:flex;align-items:center;gap:10px}.wm{white-space:nowrap}@media(max-width:420px){.handle{display:none}}
+html[lang=hi] .t,html[lang=hi] .pane h2,html[lang=hi] .prog button{font-family:'Mukta',sans-serif;letter-spacing:0;font-size:12.5px;font-weight:600}.langbtn{border:1px solid var(--ln);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px}
+.need{background:var(--panel);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:10px}.need:empty{display:none}.need ul{margin:6px 0 0;padding-left:18px;font-size:13px}.need li{margin:3px 0}
+.est{color:var(--cy);font-size:12px;margin:0 0 12px}.est:empty{display:none}
+.kitbox,.codebox{margin-top:18px;padding-top:14px;border-top:1px solid var(--ln)}
+.chip.k{border-color:var(--pk)}.chip.k button{color:var(--pk)}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--ln);color:var(--mu);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.foot b{color:var(--tx)}
+
+header.site{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--ln)}
+.logo{font:800 28px/1 'Source Serif 4',Georgia,serif;text-decoration:none;letter-spacing:-.03em;color:var(--pk)}.logo i{color:#FF3D9A;font-style:normal}
+.back{font-size:13px;color:var(--mu);text-decoration:none}
+h1 span{color:var(--pk)}.kick{color:var(--li)}
+.upbar{border-color:var(--pk)}.upbar b{color:var(--pk)}
+.sc b{font-weight:700}
+</style></head><body><div class="wrap">
+<header class="site"><a class="logo" href="/" aria-label="Your Social Dost home">dost<i>.</i></a><div class="bb-r"><a class="back" href="/">← store</a><button class="langbtn" id="uilang">हिंदी</button></div></header>
+<a class="upbar" id="upbar">Free edition: 4 of 16 styles. <b>Unlock all 16 · ₹499 lifetime →</b></a>
+<div class="kick">FREE EDITION · 4 OF 16 STYLES · ELEVENLABS AUDIO</div>
+<h1 data-i18n="h1">Explainer <span>video</span> prompts</h1>
+<p class="sub" data-i18n="sub">Five quick steps. Paste the prompt into a new Claude chat and get an MP4 plus thumbnail back.</p>
+
+<ol class="prog" id="prog"></ol>
+
+<section class="pane" data-pane="0"><h2 data-i18n="p0">01 · STYLE</h2>
+<div class="saved" id="saved1"></div>
+<div class="styles" id="styles"></div><canvas id="big" width="640" height="360" aria-label="Live preview of the selected style"></canvas><div class="info" id="info"></div></section>
+
+<section class="pane" data-pane="1" hidden><h2 data-i18n="p1">02 · STORY</h2>
+<div id="g-story0"></div>
+<div class="row" id="row-topicin"><label class="t" for="topic" data-i18n="topic">TOPIC (NO SCRIPT? CLAUDE WRITES ONE FROM THIS)</label><input id="topic" type="text" placeholder="e.g. Why do we dream?"></div>
+<div class="row" id="row-niche"><label class="t" for="niche" data-i18n="niche">YOUR NICHE (VIDIQ FINDS TRENDING TOPICS IN IT)</label><input id="niche" type="text" placeholder="e.g. space and science in Hindi"></div>
+<div id="g-story"></div>
+<div class="row"><span class="t" data-i18n="xlrow">EXTRA LANGUAGE VERSIONS</span><div class="seg" id="t-lang"></div></div>
+<div class="row"><label class="t" for="script" data-i18n="script">YOUR SCRIPT (OPTIONAL, YOU CAN PASTE IT IN CLAUDE INSTEAD)</label><textarea id="script" rows="6" placeholder="Paste the narration script…"></textarea></div></section>
+
+<section class="pane" data-pane="2" hidden><h2 data-i18n="p2">03 · SOUND</h2>
+<div id="g-sound"></div>
+<div class="row"><span class="t" data-i18n="msrow">MUSIC &amp; EFFECTS</span><div class="seg" id="t-sound"></div></div>
+<div id="g-sound2"></div>
+<div class="row" id="row-ccap"><label class="t" for="ccap" data-i18n="ccap">ASK ME BEFORE SPENDING MORE THAN (ELEVENLABS CREDITS, OPTIONAL)</label><input id="ccap" type="text" inputmode="numeric" placeholder="e.g. 5000"></div></section>
+
+<section class="pane" data-pane="3" hidden><h2 data-i18n="p3">04 · LOOK &amp; EXTRAS</h2>
+<div id="g-look"></div>
+<div class="row" id="row-ctatext"><label class="t" for="ctatext" data-i18n="ctatext">CALL-TO-ACTION DETAIL (WHATSAPP NUMBER, WEBSITE OR HANDLE)</label><input id="ctatext" type="text" placeholder="e.g. yoursocialdost.com"></div>
+<div class="row"><span class="t" data-i18n="exrow">EXTRAS</span><div class="seg" id="tg"></div></div>
+<div class="kitbox"><span class="t" data-i18n="kits">BRAND KITS · TAP TO APPLY</span><div class="saved" id="kits"></div>
+<div class="grid2">
+<div class="row"><label class="t" for="brand" data-i18n="brand">BRAND NAME (USED WHEN BRAND MARK IS ON)</label><input id="brand" type="text" value="" placeholder="Your brand"></div>
+<div class="row"><label class="t" for="cols" data-i18n="cols">PALETTE OVERRIDE (HEX, OPTIONAL)</label><input id="cols" type="text" placeholder="#F2C14E, #5B9BD5, #000000"></div>
+</div>
+<div class="grid2">
+<div class="row"><label class="t" for="font" data-i18n="font">FONT OVERRIDE (OPTIONAL)</label><input id="font" type="text" placeholder="e.g. Poppins, or Noto Sans Devanagari"></div>
+<div class="row"><label class="t" for="bnote" data-i18n="bnote">BRAND NOTES (TONE, LOGO, DO’S AND DON’TS)</label><input id="bnote" type="text" placeholder="e.g. formal tone, logo always top-right"></div>
+</div>
+<button class="btn2" id="savekit" data-i18n="savekit">Save as client kit</button><p class="note" id="kmsg"></p></div>
+<p class="prolist">YSD Pro adds 12 more styles, client brand kits, extra language versions, Shorts, vidIQ title checks, posting, AI images and clips, and removes the credit line. <a class="salesl">Unlock Pro · ₹499 lifetime</a></p></section>
+
+<section class="pane" data-pane="4" hidden><h2 data-i18n="p4">05 · COPY</h2>
+<div class="sum" id="sum"></div>
+<div class="need" id="need"></div>
+<p class="est" id="est"></p>
+<textarea class="out" id="out" readonly aria-label="Generated prompt"></textarea>
+<button class="copy" id="copy" data-i18n="copy">COPY PROMPT</button>
+<p class="note" id="meta"></p>
+<p class="note" data-i18n="copynote">Open a new Claude chat, attach your MP3 if you have one, paste, and export the MP4.</p>
+<div class="savebox"><label class="t" for="sname" data-i18n="sname">SAVE THIS SETUP</label><div class="saverow"><input id="sname" type="text" placeholder="e.g. YSD Hindi Short"><button class="btn2" id="save" data-i18n="save">Save</button></div><p class="note" id="smsg"></p><div class="saved" id="saved2"></div></div>
+<div class="codebox"><label class="t" for="codein" data-i18n="code">SETUP CODE · SHARE WITH A TEAMMATE OR CLIENT</label><div class="saverow"><button class="btn2" id="copycode" data-i18n="copycode">Copy my code</button></div><div class="saverow" style="margin-top:8px"><input id="codein" type="text" placeholder="Paste a YSD setup code"><button class="btn2" id="loadcode" data-i18n="loadcode">Load</button></div><p class="note" id="cmsg"></p></div></section>
+
+<div class="toast" id="toast" hidden></div>
+<div class="foot"><span>Made by <b>Your Social Dost</b></span><span><a href="/" style="color:inherit">yoursocialdost.vercel.app</a> · <a href="https://instagram.com/yoursocialdost" style="color:inherit">@yoursocialdost</a></span></div>
+<div class="nav"><button class="btn2" id="back">Back</button><span class="stepno" id="stepno"></span><button class="btn1" id="next">Next</button></div>
+</div>
+<script>
+const FREE=['kin','wb','chalk','nb'],SALES='/#p-prompts',LOCK=['xen','xhi','xhg','plan','score','shorts','post','aiimg','aivid','series','ysdc'];
+const ST=[
+{k:'kin',n:'Kinetic Typography',t:'Words slam in on the beat.',c:'TYPE · MOTIVATION',col:['#e05a4f','#f2c14e','#8a8a8a'],lk:'Bold words are the visuals: they slam, slide, stretch and swap over flat colour blocks, locked to the narration beat.',bs:'Motivation, quotes, listicles, hooks, announcements.',
+m:`**Identity.** The words are the picture. One key word or short phrase at a time slams, slides, stretches and swaps on the beat. Not a lyric-video template, not a slideshow of bullet points.
+**Palette.** Near-black #0A0612 base; colour blocks in hot pink #FF2BD6, cyan #00F0FF, lime #B6FF00 and violet #8B5CFF. One block colour per beat, text in white or near-black for contrast.
+**Type.** Heavy grotesk (Archivo Black or Space Grotesk 700), up to 60% of frame width, tight leading.
+**Moves.** Slam-in with a small settle; mask reveal; word swap in place; colour wipe between beats; scale punch on numbers; stacked lines that build a sentence.
+**Sound.** Punchy electronic beat, sub hits on slams, whooshes on wipes, clicks on swaps.
+**Avoid.** More than 6 words on screen, constant shaking, rainbow cycling, text over busy areas.
+**Tech.** Canvas 2D. Measure and cache text layouts per beat; drive every move from the beat sheet with easing.`},
+{k:'cos',n:'Cosmic Scale',t:'Zoom out until size makes sense.',c:'SPACE · SCIENCE',col:['#2f4f7f','#5b9bd5','#9a9a9a'],lk:'Star fields, planets and glowing orbits, with powers-of-ten zooms and side-by-side size lineups.',bs:'Space, physics, size and distance comparisons, big-number stories.',
+m:``},
+{k:'dat',n:'Data Story',t:'Charts that act like characters.',c:'DATA · FINANCE · NEWS',col:['#5b9bd5','#f2c14e','#6b6b6b'],lk:'Dark grid canvas with glowing bars, lines, donuts and rolling counters, one highlighted takeaway per scene.',bs:'Finance, statistics, market and news explainers, reports, before/after numbers.',
+m:``},
+{k:'wb',n:'Whiteboard Marker',t:'A marker draws it, then erases it.',c:'TEACH · BUSINESS',col:['#e8e8e8','#5b9bd5','#e05a4f'],lk:'A clean board where a marker writes and sketches ideas, with erase-swipes, arrows and sticky notes.',bs:'Teaching, frameworks, business ideas, step-by-step concepts.',
+m:`**Identity.** A smart teacher at a whiteboard: ideas appear stroke by stroke and get wiped away to make room for the next. Not a cartoon, not slides on a white background.
+**Palette.** Board #FAFAF7 with a faint smudge texture; marker black #1B1B1F, cyan-blue #0096C7, magenta #E0109F, highlighter lime #C6F135; at most two colours per scene.
+**Drawing.** Slightly imperfect hand-drawn lines revealed by arc length with a marker-tip cursor; boxes, arrows, simple stick icons; labels of 1–4 words.
+**Moves.** Draw-on; underline and circle; erase-swipe then redraw; sticky-note pop; zoom into one corner; arrows that connect ideas.
+**Sound.** Light lo-fi bed; marker squeaks while drawing; soft eraser swipes; a tap when a sticky lands.
+**Avoid.** Clutter, full sentences on the board, perfect vector shapes, more than one idea per board.
+**Tech.** Canvas 2D. Pre-compute stroke paths; reveal by length; model the eraser as a moving clip.`},
+{k:'com',n:'Comic Panel',t:'Halftone panels with speech bubbles.',c:'STORY · BIOGRAPHY',col:['#f2c14e','#e05a4f','#5b9bd5'],lk:'Inked panels with halftone dots, flat neon fills, panel slides and short speech bubbles.',bs:'Biographies, origin stories, story-led history, myth vs fact.',
+m:``},
+{k:'wat',n:'Watercolor Storybook',t:'Soft washes, slow pans, gentle stories.',c:'STORY · MYTH · HISTORY',col:['#e0a39a','#8fa9c9','#b0b0b0'],lk:'Warm paper, bleeding colour washes and loose ink lines, with slow camera pans like a picture book.',bs:'Myths, folk tales, history, children’s topics, reflective stories.',
+m:``},
+{k:'pix',n:'Pixel 8-bit',t:'Chunky sprites and retro dialogue.',c:'GAMING · RETRO TECH',col:['#f2c14e','#e05a4f','#5b9bd5'],lk:'A low-resolution canvas scaled up crisp, with neon sprites, dialogue boxes, score counters and level transitions.',bs:'Gaming, tech history, nostalgia, step-by-step levels and progress.',
+m:``},
+{k:'nb',n:'Notebook Doodle',t:'Lined paper, sticky notes and highlighter.',c:'STUDY · EXAMS · TIPS',col:['#f2c14e','#9a9a9a','#5b9bd5'],lk:'A study notebook where doodles draw on, highlighter sweeps across key terms and checklists tick off.',bs:'Study help, exam prep, summaries, checklists, tips and how-tos.',
+m:`**Identity.** A well-kept study notebook: lined or grid paper, a margin line, doodled icons, sticky notes and highlighter. Not a handwriting font on a white page.
+**Palette.** Paper #FBFAF4 with blue rules #BFD4F2 and a red margin #F28B82; pen #1F2340; highlighters yellow #FFE600, pink #FF8AD8, cyan #7EF0FF; washi tape in pastel stripes.
+**Drawing.** Doodle icons built from a few wobbly strokes; underlines and boxes; stickers and tape corners with soft shadows.
+**Moves.** Highlighter sweep over a key term; sticky-note pop with a slight rotation; checklist tick-offs; page flip between topics; doodle draw-on; arrow links between notes.
+**Type.** Caveat or Patrick Hand for notes; a neat sans for headings.
+**Sound.** Soft lo-fi bed; pencil scratch while drawing; paper flips; a tiny chime on each tick.
+**Avoid.** Full paragraphs on the page, more than two highlighter colours at once, perfect straight lines.
+**Tech.** Canvas 2D. Pre-render the ruled page; reveal strokes by length; clip highlighter sweeps to the text box.`},
+{k:'chalk',n:'Desi Blackboard',t:'Chalk talk, tuition-class style.',c:'TEACH · EXAMS · HINDI',col:['#1f2b24','#f2d36b','#e8e8e8'],lk:'A green classroom blackboard where chalk writes, underlines and draws diagrams, with duster wipes between ideas.',bs:'Exam prep, science and maths basics, GK, Hindi or Hinglish teaching, “teacher explains” content.',
+m:`**Identity.** The Indian classroom blackboard: chalk writes and draws while the narration explains, like a favourite tuition teacher. Not a cartoon school, not a whiteboard.
+**Palette.** Board deep green-black #1F2B24 with a dusty texture and faint ghost marks of old writing; chalk white #EDEDE4; coloured chalk yellow #F2D36B, pink #F2A2B8, sky blue #9CC9F0; a wooden frame #6B4A2B at the edges.
+**Drawing.** Chalk strokes with a grainy, broken edge and slight pressure variation, revealed by arc length; diagrams, arrows, boxed formulas, circled keywords and double underlines.
+**Moves.** Write-on letter by letter; underline twice for importance; box and circle; a duster wipe that leaves a dusty smear before the next idea; a pointer stick tapping a word; a quick zoom into one corner of the board.
+**Type.** A chalky handwriting face that supports Devanagari, such as Kalam; Caveat for English-only text.
+**Sound.** Soft classroom room tone, chalk taps and scratches while writing, duster swish, a single school bell at chapter changes; music is light piano or a tanpura drone, very low.
+**Avoid.** Clean vector lines, more than two chalk colours at once, full paragraphs, mocking teachers or students.
+**Tech.** Canvas 2D. Draw chalk as many short jittered strokes at low alpha; cache the board texture; the duster is a moving clip that fades the old layer.`},
+{k:'folk',n:'Folk Art Motion',t:'Madhubani-inspired patterns that move.',c:'STORY · CULTURE · FESTIVALS',col:['#e8a317','#2e3a87','#d9381e'],lk:'Bold double-outlined figures, fish, peacocks, suns and trees filled with line patterns, framed by growing motif borders.',bs:'Indian stories and folk tales, festivals, culture and history, values and moral stories.',
+m:``},
+{k:'news',n:'News Bulletin',t:'News-desk layout, calm explainer tone.',c:'NEWS · CURRENT TOPICS',col:['#0b1e3f','#d7263d','#ffd23f'],lk:'A TV-news style layout with a headline band, ticker, lower thirds, map insets and number cards, used to explain rather than sensationalise.',bs:'Explaining current topics, “what happened and why”, budgets and policies told neutrally, sports and business updates.',
+m:``},
+{k:'clay',n:'Clay 3D',t:'Soft clay characters, stop-motion feel.',c:'EXPLAINER · KIDS · BRANDS',col:['#f4a6a6','#a6d8f4','#f4e3a6'],lk:'Rounded clay characters and objects with soft light and thumbprint texture, moving with a gentle stop-motion bounce.',bs:'Friendly explainers, health and habits, kids’ topics, product and brand stories.',
+m:``},
+{k:'orbit',n:'Orbit Trails',t:'Glowing corkscrew orbits through the galaxy.',c:'SPACE · MOTION · SHORTS',col:['#000000','#85e3d2','#ffe27a'],lk:'Pure black space with glowing pastel ribbon trails: stars and planets drag corkscrew paths as one continuous camera flies from the whole galaxy into a single star system and back.',bs:'How things move in space: galactic orbits, star systems, binary stars, “nothing stands still”, scale of motion. Best in 9:16.',
+m:``},
+{k:'sky',n:'Night Sky Chart',t:'Star trails, constellations and the Moon.',c:'SPACE · ASTRONOMY · CULTURE',col:['#06122b','#f6e7b0','#8fb8ff'],lk:'A real-feeling night sky over a dark horizon: stars wheel around the pole, constellation lines draw between stars, and labels fade in like a sky chart.',bs:'What you can see in the night sky, constellations, planets, eclipses, Moon phases, nakshatras and sky stories in Hindi or English.',
+m:``},
+{k:'mission',n:'Mission Control',t:'Trajectories, telemetry and countdowns.',c:'SPACE · MISSIONS · ISRO',col:['#050a12','#4fd1c5','#f6ad55'],lk:'A clean mission-control screen: Earth and Moon on a grid, a spacecraft following a drawn trajectory, with telemetry cards and a mission clock.',bs:'Space missions and launches (Chandrayaan, Aditya-L1, Gaganyaan, Artemis), orbits and transfers, how rockets and satellites work.',
+m:``},
+{k:'gold',n:'Gold Signal',t:'Navy space, gold reticles, big facts.',c:'SPACE · SCIENCE · HINDI SHORTS',col:['#070b12','#fdb827','#38bdf8'],lk:'Fast science Shorts on deep navy: gold target reticles, expanding gold rings, big gold numbers, a glowing globe, clean diagrams and source tags on every visual.',bs:'Space and science news explained in Hindi: missions, Voyager, ISS, Moon landings, volcanoes and storms, “why did this happen” stories with an India angle.',
+m:``}];
+const FM={'16:9':['1920×1080','titles 56 px or larger, labels 28 px or larger, and a 90 px clear margin on every side'],'9:16':['1080×1920','titles 72 px or larger, labels 38 px or larger; keep words and key action clear of the top 180 px, the bottom 400 px and the right 140 px, where the Shorts and Reels buttons sit'],'1:1':['1080×1080','titles 64 px or larger, labels 34 px or larger, and an 80 px clear margin on every side'],'4:5':['1080×1350','titles 68 px or larger, labels 36 px or larger, an 80 px margin at the sides and 160 px at the bottom']};
+const PC={Calm:'a fresh visual change every 3–5 seconds, with transitions of about 0.6 s',Standard:'a fresh visual change every 2–4 seconds, with transitions of about 0.4 s',Punchy:'a fresh visual change every 1–2.5 seconds, with quick 0.25 s transitions and a sound hit on cuts'};
+const G=[['tmode','TOPIC',['I have a topic','Find trending topics (vidIQ)']],['hk','OPENING HOOK (WHEN CLAUDE WRITES)',['Auto','Question','Shocking fact','Myth-buster','Story','What if']],['cta','END CARD CALL TO ACTION',['None','Subscribe','Follow','WhatsApp','Website']],['vlang','NARRATION LANGUAGE',['Same as on-screen','Hindi','Hinglish','English']],['vo','VOICEOVER',['ElevenLabs (auto-pick voice)','I’ll attach my MP3','None (music only)']],['voice','VOICE',['Auto (best fit)','Female','Male']],['tone','VOICE TONE',['Auto (best fit)','Calm','Energetic','Storyteller']],['len','SCRIPT LENGTH (IF CLAUDE WRITES IT)',['30 s','60 s','2 min','5 min']],['fmt','FORMAT',['16:9','9:16','1:1','4:5']],['pace','PACING',['Calm','Standard','Punchy']],['cap','CAPTIONS',['Off','Lines','Word-by-word']],['lang','ON-SCREEN LANGUAGE',['English','Hindi (Devanagari)','Hinglish (Roman script)']],['src','MUSIC + SOUND SOURCE',['ElevenLabs','Made in code']],['mood','MUSIC MOOD',['Auto (fits the script)','Epic','Chill','Suspense','Uplifting']]];
+const T=[['music','Background music'],['sfx','Sound effects'],['story','Storyboard first'],['draft','Draft preview first'],['hook','Teaser cut'],['pack','Publish pack'],['thumbs','3 thumbnails'],['series','Series bible'],['brand','Brand mark + end card'],['aiimg','AI images (ElevenLabs)'],['aivid','AI video clips (asks first)'],['xen','+ English version'],['xhi','+ Hindi version'],['xhg','+ Hinglish version'],['plan','Series plan (10 episodes)'],['score','Title + thumbnail check (vidIQ)'],['shorts','Shorts from this video'],['post','Post it (asks first)'],['ysdc','“Made by YSD” credit']];
+const S={style:'kin',vlang:'Same as on-screen',tmode:'I have a topic',hk:'Auto',cta:'None',xen:0,xhi:0,xhg:0,plan:0,score:0,shorts:0,post:0,ysdc:1,vo:'ElevenLabs (auto-pick voice)',voice:'Auto (best fit)',tone:'Auto (best fit)',len:'60 s',mood:'Auto (fits the script)',src:'ElevenLabs',aiimg:0,aivid:0,fmt:'16:9',pace:'Standard',cap:'Word-by-word',lang:'English',music:1,sfx:1,novo:0,story:0,draft:0,hook:0,pack:0,thumbs:0,series:0,brand:0};
+const $=id=>document.getElementById(id);
+$('styles').innerHTML=ST.map(s=>`<button class="sc" data-s="${s.k}"><canvas class="th" data-k="${s.k}" width="320" height="180"></canvas>${FREE.includes(s.k)?'':'<i class="pro">PRO</i>'}<b>${s.n}</b><small>${s.c}</small></button>`).join('');
+const GS={tmode:'story0',len:'story',hk:'story',lang:'story',cap:'story',vo:'sound',vlang:'sound',voice:'sound',tone:'sound',src:'sound2',mood:'sound2',fmt:'look',pace:'look',cta:'look'},TS={music:'t-sound',sfx:'t-sound',xen:'t-lang',xhi:'t-lang',xhg:'t-lang'};
+const grp=([g,l,o])=>`<div class="row" id="row-${g}"><span class="t" data-i18n="g_${g}">${l}</span><div class="seg">${o.map(v=>`<button data-g="${g}" data-v="${v}">${v}</button>`).join('')}</div></div>`,tb=([k,l])=>`<button data-t="${k}" data-i18n="t_${k}">${l}</button>`;
+['story0','story','sound','sound2','look'].forEach(k=>{$('g-'+k).innerHTML=G.filter(x=>GS[x[0]]===k).map(grp).join('')});
+['t-sound','t-lang'].forEach(id=>{$(id).innerHTML=T.filter(x=>TS[x[0]]===id).map(tb).join('')});$('tg').innerHTML=T.filter(x=>!TS[x[0]]).map(tb).join('');
+const STEPS=['STYLE','STORY','SOUND','LOOK','COPY'];let STEP=0;
+$('prog').innerHTML=STEPS.map((s,i)=>`<li><button data-step="${i}" data-i18n="s_${i}">${s}</button></li>`).join('');
+const HI={h1:'एक्सप्लेनर <span>वीडियो</span> प्रॉम्प्ट',sub:'पाँच आसान स्टेप। प्रॉम्प्ट को नए Claude चैट में पेस्ट करें और MP4 व थंबनेल पाएँ।',
+s_0:'स्टाइल',s_1:'कहानी',s_2:'आवाज़',s_3:'लुक',s_4:'कॉपी',p0:'01 · स्टाइल',p1:'02 · कहानी',p2:'03 · आवाज़',p3:'04 · लुक और एक्स्ट्रा',p4:'05 · कॉपी',
+topic:'टॉपिक (स्क्रिप्ट नहीं है? Claude इसी से लिखेगा)',niche:'आपका विषय-क्षेत्र (vidIQ इसमें ट्रेंडिंग टॉपिक ढूँढेगा)',script:'आपकी स्क्रिप्ट (वैकल्पिक, Claude में भी पेस्ट कर सकते हैं)',xlrow:'दूसरी भाषाओं में भी',msrow:'म्यूज़िक और इफ़ेक्ट',
+ccap:'इतने ElevenLabs क्रेडिट से ज़्यादा खर्च से पहले पूछें (वैकल्पिक)',ctatext:'CTA की डिटेल (WhatsApp नंबर, वेबसाइट या हैंडल)',exrow:'एक्स्ट्रा',kits:'ब्रांड किट · लगाने के लिए टैप करें',
+brand:'ब्रांड का नाम (ब्रांड मार्क चालू हो तो)',cols:'रंग बदलें (HEX, वैकल्पिक)',font:'फ़ॉन्ट बदलें (वैकल्पिक)',bnote:'ब्रांड नोट्स (टोन, लोगो, क्या करें/क्या न करें)',savekit:'क्लाइंट किट के रूप में सेव करें',
+copy:'प्रॉम्प्ट कॉपी करें',copynote:'नया Claude चैट खोलें, MP3 हो तो अटैच करें, पेस्ट करें और MP4 एक्सपोर्ट करें।',sname:'यह सेटअप सेव करें',save:'सेव',code:'सेटअप कोड · टीम या क्लाइंट के साथ शेयर करें',copycode:'मेरा कोड कॉपी करें',loadcode:'लोड करें',
+g_tmode:'टॉपिक',g_len:'स्क्रिप्ट की लंबाई (Claude लिखे तो)',g_hk:'शुरुआती हुक (Claude लिखे तो)',g_lang:'स्क्रीन की भाषा',g_cap:'कैप्शन',g_vo:'वॉइसओवर',g_vlang:'नैरेशन की भाषा',g_voice:'आवाज़',g_tone:'आवाज़ का अंदाज़',g_src:'म्यूज़िक और साउंड कहाँ से',g_mood:'म्यूज़िक का मूड',g_fmt:'फ़ॉर्मेट',g_pace:'रफ़्तार',g_cta:'एंड कार्ड पर CTA',
+t_music:'बैकग्राउंड म्यूज़िक',t_sfx:'साउंड इफ़ेक्ट',t_story:'पहले स्टोरीबोर्ड',t_draft:'पहले ड्राफ़्ट प्रीव्यू',t_hook:'टीज़र कट',t_pack:'पब्लिश पैक',t_thumbs:'3 थंबनेल',t_series:'सीरीज़ बाइबल',t_brand:'ब्रांड मार्क + एंड कार्ड',t_aiimg:'AI इमेज (ElevenLabs)',t_aivid:'AI वीडियो क्लिप (पहले पूछेगा)',
+t_xen:'+ English वर्ज़न',t_xhi:'+ हिंदी वर्ज़न',t_xhg:'+ Hinglish वर्ज़न',t_plan:'सीरीज़ प्लान (10 एपिसोड)',t_score:'टाइटल + थंबनेल जाँच (vidIQ)',t_shorts:'इस वीडियो से Shorts',t_post:'पोस्ट करें (पहले पूछेगा)',t_ysdc:'“Made by YSD” क्रेडिट',
+next:'आगे',back:'पीछे',getp:'प्रॉम्प्ट पाएँ',bestfor:'इसके लिए बढ़िया',live:'लाइव सैंपल 16:9 में। आपका वीडियो आपकी स्क्रिप्ट और फ़ॉर्मेट पर बनेगा। चुनने के बाद “आगे” दबाएँ।',copied:'कॉपी हो गया',selcopy:'सब चुनकर कॉपी करें',
+sv1:'आपके सेटअप · लोड करने के लिए टैप करें',sv2:'इस डिवाइस पर सेव',need:'पेस्ट करने से पहले'};
+const EN={};let UI='en';try{UI=localStorage.getItem('ysd-ui')||'en'}catch(e){}
+const L=(k,en)=>UI==='hi'&&HI[k]?HI[k]:en;
+function relabel(){document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(!(k in EN))EN[k]=el.innerHTML;el.innerHTML=UI==='hi'&&HI[k]?HI[k]:EN[k]});
+document.documentElement.lang=UI==='hi'?'hi':'en';$('uilang').textContent=UI==='hi'?'English':'हिंदी';renderSaved();renderKits();go(STEP);}
+function go(n,scroll){STEP=Math.max(0,Math.min(4,n));document.querySelectorAll('.pane').forEach(p=>p.hidden=+p.dataset.pane!==STEP);
+document.querySelectorAll('[data-step]').forEach(b=>{const i=+b.dataset.step;b.classList.toggle('done',i<STEP);if(i===STEP)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+$('back').hidden=STEP===0;$('next').hidden=STEP===4;$('back').textContent=L('back','Back');$('next').textContent=STEP===3?L('getp','Get prompt'):L('next','Next');$('stepno').textContent=(STEP+1)+' / 5';
+if(scroll)$('prog').scrollIntoView({behavior:'smooth',block:'start'});}
+const esc=x=>String(x).replace(/[<&>"]/g,'');
+const XL=[['xen','English'],['xhi','Hindi'],['xhg','Hinglish']],xlangs=()=>XL.filter(([k,l])=>S[k]&&!S.lang.startsWith(l)).map(x=>x[1]);
+const usesEL=()=>S.vo.startsWith('ElevenLabs')||(S.src==='ElevenLabs'&&(S.music||S.sfx))||S.aiimg||S.aivid;
+function summary(){const st=ST.find(x=>x.k===S.style),tp=$('topic').value.trim(),own=$('script').value.trim(),tr=S.tmode.startsWith('Find'),xl=xlangs();
+return [st.n,own?'Own script':tr?'Trending topic · '+S.len:tp?'Script by Claude · '+S.len:'Script: paste in Claude',S.lang.split(' ')[0]+(xl.length?' + '+xl.join(', '):''),S.fmt,S.vo.startsWith('ElevenLabs')?'ElevenLabs voice':S.vo.startsWith('None')?'No voice':'Own MP3',S.music?'Music':'No music',S.brand?'Branded':'Unbranded',...(S.cta!=='None'?['CTA: '+S.cta]:[])].map(x=>`<span>${esc(x)}</span>`).join('');}
+function needs(){const own=$('script').value.trim(),tp=$('topic').value.trim(),tr=S.tmode.startsWith('Find'),a=[];
+if(S.vo.startsWith('I’ll'))a.push('Your voiceover MP3 (required)'+(xlangs().length?', plus one per extra language':''));
+if(!own&&!tp&&!tr)a.push('Your script: paste it in step 2 or in Claude');
+if(usesEL())a.push('ElevenLabs connected in Claude (it uses your credits)');
+if((tr&&!own)||S.score||S.post)a.push('vidIQ connected in Claude');
+if(S.shorts)a.push('OpusClip connected (optional, helps with long videos)');
+if(S.brand)a.push('Your logo image (optional; otherwise the brand name is used)');
+if((S.cta==='WhatsApp'||S.cta==='Website')&&!$('ctatext').value.trim())a.push('Your '+(S.cta==='WhatsApp'?'WhatsApp number':'website')+' in step 4');
+return a.length?`<span class="t">${L('need','BEFORE YOU PASTE')}</span><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';}
+function estimate(){if(!S.vo.startsWith('ElevenLabs'))return '';const own=$('script').value.trim(),hi=S.lang.startsWith('Hindi')||S.lang.startsWith('Hinglish');
+let w=own?own.split(/\s+/).length:Math.round((hi?130:150)*({'30 s':.5,'60 s':1,'2 min':2,'5 min':5}[S.len]));const n=1+xlangs().length,cap=$('ccap').value.replace(/[^0-9]/g,'');
+return `Narration ≈ ${w} words ≈ ${(w*6*n).toLocaleString('en-IN')} characters for ElevenLabs${n>1?' across '+n+' languages':''}. Claude prices the exact credits before generating${cap?' and asks first if it’s over '+Number(cap).toLocaleString('en-IN'):''}.`;}
+const SK='ysd-setups',KK='ysd-kits',IN=['brand','cols','font','bnote','ctatext','ccap','niche'];
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},sv=(k,a)=>{try{localStorage.setItem(k,JSON.stringify(a));return true}catch(e){return false}};
+const loadAll=()=>ld(SK),saveAll=a=>sv(SK,a);
+function apply(x){if(!x||typeof x!=='object')return false;const s=x.S||{};Object.keys(S).forEach(k=>{if(k in s&&typeof s[k]===typeof S[k]&&(typeof S[k]==='number'||G.some(g=>g[0]===k&&g[2].includes(s[k]))||k==='style'&&ST.some(t=>t.k===s[k])))S[k]=s[k]});
+IN.forEach(i=>{if(x.v&&typeof x.v[i]==='string')$(i).value=x.v[i].slice(0,300)});T0=performance.now();update();return true;}
+function renderSaved(){const h=loadAll().map((x,i)=>`<span class="chip"><button data-load="${i}">${esc(x.n)}</button><button data-del="${i}" aria-label="Delete ${esc(x.n)}">✕</button></span>`).join('');
+$('saved1').innerHTML=h;$('saved2').innerHTML=h;$('saved1').dataset.label=L('sv1','YOUR SETUPS · TAP TO LOAD');$('saved2').dataset.label=L('sv2','SAVED ON THIS DEVICE');}
+const YSDKIT={n:'Your Social Dost',brand:'Your Social Dost',cols:'#F2C14E, #5B9BD5, #E05A4F, #000000',font:'Unbounded for headlines, Manrope for text',bnote:''};
+function renderKits(){$('kits').innerHTML=[YSDKIT,...ld(KK)].map((k,i)=>`<span class="chip k"><button data-kit="${i}">${esc(k.n)}</button>${i?`<button data-kdel="${i-1}" aria-label="Delete ${esc(k.n)}">✕</button>`:''}</span>`).join('');}
+const enc=o=>'YSD1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=c=>JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^YSD1\./,'')))));
+async function clip(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.step!==undefined)return go(+b.dataset.step,1);
+if(b.id==='next')return go(STEP+1,1);if(b.id==='back')return go(STEP-1,1);
+if(b.id==='uilang'){UI=UI==='hi'?'en':'hi';try{localStorage.setItem('ysd-ui',UI)}catch(e){}relabel();return update();}
+if(b.id==='save'){const n=$('sname').value.trim().slice(0,40)||('Setup '+(loadAll().length+1));const a=loadAll().filter(x=>x.n!==n);a.unshift({n,S:{...S},v:Object.fromEntries(IN.map(i=>[i,$(i).value]))});
+$('smsg').textContent=saveAll(a.slice(0,12))?'Saved “'+n+'” on this device.':'Couldn’t save in this browser.';$('sname').value='';return renderSaved();}
+if(b.dataset.load!==undefined){const x=loadAll()[+b.dataset.load];if(apply(x))$('smsg').textContent='Loaded “'+x.n+'”.';return;}
+if(b.dataset.del!==undefined){const a=loadAll();a.splice(+b.dataset.del,1);saveAll(a);return renderSaved();}
+if(b.dataset.kit!==undefined){const k=[YSDKIT,...ld(KK)][+b.dataset.kit];if(!k)return;['brand','cols','font','bnote'].forEach(i=>$(i).value=k[i]||'');S.brand=1;$('kmsg').textContent='Applied “'+k.n+'”. Brand mark is on.';return update();}
+if(b.dataset.kdel!==undefined){const a=ld(KK);a.splice(+b.dataset.kdel,1);sv(KK,a);return renderKits();}
+if(b.id==='savekit'){const n=$('brand').value.trim().slice(0,40);if(!n){$('kmsg').textContent='Type the client’s brand name first.';return;}
+const a=ld(KK).filter(k=>k.n!==n);a.unshift({n,brand:n,cols:$('cols').value,font:$('font').value,bnote:$('bnote').value});$('kmsg').textContent=sv(KK,a.slice(0,20))?'Saved kit “'+n+'”.':'Couldn’t save in this browser.';return renderKits();}
+if(b.id==='copycode'){const c=enc({S:{...S},v:Object.fromEntries(IN.map(i=>[i,$(i).value]))});$('codein').value=c;$('cmsg').textContent=(await clip(c))?'Code copied. Send it to anyone who has this page.':'Code is in the box. Select it and copy.';return;}
+if(b.id==='loadcode'){let ok=false;try{ok=apply(dec($('codein').value))}catch(e){}$('cmsg').textContent=ok?'Setup loaded.':'That code didn’t work. Check it was copied in full.';return;}});
+const onoff=v=>v?'on':'off';
+let T0=performance.now();const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const E=p=>{p=Math.min(1,Math.max(0,p));return 1-Math.pow(1-p,3)};
+const STARS=Array.from({length:70},(_,i)=>[(i*97)%320,(i*53)%180,i%3+.6]);
+const DR={
+kin(c,t){const ph=Math.floor(t/1.6)%3,p=(t%1.6)/1.6;c.fillStyle='#0a0612';c.fillRect(0,0,320,180);c.fillStyle=['#ff2bd6','#00f0ff','#b6ff00'][ph];c.fillRect(0,40,320*E(p*3),100);
+const s=1+.22*Math.max(0,1-p*5);c.save();c.translate(160,92);c.scale(s,s);c.fillStyle=ph?'#0a0612':'#fff';c.font='44px Archivo Black,Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(['THINK','BIGGER','NOW.'][ph],0,0);c.restore();
+c.fillStyle='#ffffff66';c.font='9px JetBrains Mono,monospace';c.fillText('0'+(ph+1)+' / 03',12,166)},
+cos(c,t){const g=c.createLinearGradient(0,0,0,180);g.addColorStop(0,'#04030d');g.addColorStop(1,'#140a33');c.fillStyle=g;c.fillRect(0,0,320,180);
+STARS.forEach(([x,y,r],i)=>{c.fillStyle=i%5?'#ffffffaa':'#9fe8ff';c.fillRect((x-t*(3+i%3*3)%320+320)%320,y,r,r)});
+const z=1-.22*(.5-.5*Math.cos(t*.8));c.save();c.translate(130,92);c.scale(z,z);
+const pg=c.createRadialGradient(-12,-12,4,0,0,40);pg.addColorStop(0,'#5b6dff');pg.addColorStop(1,'#1a1245');c.fillStyle=pg;c.beginPath();c.arc(0,0,38,0,7);c.fill();
+c.strokeStyle='#00f0ff';c.lineWidth=1.5;c.beginPath();c.arc(0,0,38,-2.4,-.6);c.stroke();
+c.strokeStyle='#ffffff40';c.setLineDash([2,4]);c.beginPath();c.ellipse(0,0,70,24,-.3,0,7);c.stroke();c.setLineDash([]);
+c.fillStyle='#ffb86b';c.beginPath();c.arc(66.9*Math.cos(t)+7.1*Math.sin(t),-20.7*Math.cos(t)+22.9*Math.sin(t),6,0,7);c.fill();c.restore();
+c.fillStyle='#ffffffcc';c.font='9px JetBrains Mono,monospace';c.textAlign='right';c.fillText('NOT TO SCALE',306,170)},
+dat(c,t){c.fillStyle='#0b0716';c.fillRect(0,0,320,180);c.strokeStyle='#ffffff14';c.lineWidth=1;for(let i=1;i<6;i++){c.beginPath();c.moveTo(20,i*28+.5);c.lineTo(300,i*28+.5);c.stroke()}
+const p=E((t%5)/2.2);[.38,.56,.46,.9,.64].forEach((v,i)=>{const h=v*118*p,hi=i==3;c.fillStyle=hi?'#b6ff00':'#00f0ff55';c.shadowColor='#b6ff00';c.shadowBlur=hi?12:0;c.fillRect(36+i*52,160-h,34,h)});c.shadowBlur=0;
+c.fillStyle='#fff';c.font='700 26px Space Grotesk,sans-serif';c.fillText('+'+Math.round(85*p)+'%',24,32);c.fillStyle='#a79bc9';c.font='9px JetBrains Mono,monospace';c.fillText('GROWTH, YEAR ON YEAR',24,46)},
+wb(c,t){c.fillStyle='#fafaf7';c.fillRect(0,0,320,180);const q=t%7,pr=(a,b)=>Math.min(1,Math.max(0,(q-a)/b));c.lineCap='round';c.lineWidth=3;
+const dr=(col,len,p,f)=>{if(p<=0)return;c.strokeStyle=col;c.setLineDash([len*p,len+1]);f();c.stroke();c.setLineDash([])};
+dr('#e0109f',240,pr(.2,1.4),()=>{c.beginPath();c.ellipse(70,70,40,34,0,0,7)});
+dr('#0096c7',70,pr(1.5,.8),()=>{c.beginPath();c.moveTo(114,72);c.lineTo(176,72);c.moveTo(166,62);c.lineTo(177,72);c.lineTo(166,82)});
+dr('#1b1b1f',350,pr(2.2,1.6),()=>{c.beginPath();c.rect(182,40,110,64)});
+c.fillStyle='#1b1b1f';c.font='22px Caveat,cursive';c.textAlign='center';c.globalAlpha=pr(3.6,.6);c.fillText('Big idea!',237,78);c.globalAlpha=1;
+if(q>6){c.fillStyle='#fafaf7';c.fillRect(0,0,320*(q-6),180)}},
+com(c,t){c.fillStyle='#fff6dc';c.fillRect(0,0,320,180);const q=t%6;
+[[10,12,140,156],[158,12,152,74],[158,92,152,76]].forEach(([x,y,w,h],i)=>{const e=E((q-i*.5)/.5);if(e<=0)return;c.save();c.translate(0,(1-e)*40);c.globalAlpha=e;
+c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=['#00d5e6','#ffe600','#ff2bd6'][i];c.fillRect(x,y,w,h);c.fillStyle='#14101e33';
+for(let a=0;a<w;a+=8)for(let b=0;b<h;b+=8){c.beginPath();c.arc(x+a+(b/8%2)*4,y+b,3*(1-b/h),0,7);c.fill()}c.restore();
+c.strokeStyle='#14101e';c.lineWidth=4;c.strokeRect(x,y,w,h);c.fillStyle='#14101e';
+if(i==0){c.beginPath();c.arc(80,76,22,0,7);c.fill();c.fillRect(64,100,32,52)}
+if(i==1){c.fillStyle='#fff';c.lineWidth=2.5;c.beginPath();c.ellipse(234,48,56,22,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(200,62);c.lineTo(186,80);c.lineTo(216,66);c.fill();c.fillStyle='#14101e';c.font='15px Bangers,Impact,sans-serif';c.textAlign='center';c.fillText('WAIT... WHAT?',234,53)}
+if(i==2){c.fillStyle='#ffe600';c.lineWidth=3;c.beginPath();for(let k=0;k<20;k++){const r=k%2?18:38,a=k*Math.PI/10;c.lineTo(234+Math.cos(a)*r*1.5,130+Math.sin(a)*r)}c.closePath();c.fill();c.stroke();c.fillStyle='#14101e';c.font='26px Bangers,Impact,sans-serif';c.textAlign='center';c.fillText('POW!',234,139)}
+c.restore()})},
+wat(c,t){c.fillStyle='#f6eedd';c.fillRect(0,0,320,180);c.save();c.translate(Math.sin(t*.35)*14,0);
+[[90,90,80,'#f28b82'],[200,70,90,'#5fbfae'],[260,120,70,'#a99be8'],[150,130,60,'#e6b567']].forEach(([x,y,r,col],i)=>{const g=c.createRadialGradient(x,y,r*.1,x,y,r*(1+.08*Math.sin(t+i)));g.addColorStop(0,col+'aa');g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(x-r*1.4,y-r*1.4,r*2.8,r*2.8)});
+c.strokeStyle='#2b2438';c.lineWidth=1.6;c.beginPath();c.moveTo(-20,130);for(let x=-20;x<=340;x+=10)c.lineTo(x,128-Math.sin(x*.03+1)*14+Math.sin(x*.2)*1.2);c.stroke();c.beginPath();c.arc(230,60,12,0,7);c.stroke();c.restore();
+const u=t%6;c.fillStyle='#2b2438';c.globalAlpha=E(u/1.2)*(1-E((u-5)/.8));c.font='italic 15px Georgia,serif';c.textAlign='center';c.fillText('Once upon a time...',160,160)},
+pix(c,t){c.fillStyle='#0d0221';c.fillRect(0,0,320,180);
+for(let i=0;i<30;i++){if((i+(t*2|0))%4){c.fillStyle=['#00f0ff','#ff2bd6','#ffe600'][i%3];c.fillRect((i*53)%320,(i*31)%100,2,2)}}
+c.fillStyle='#261447';c.fillRect(0,116,320,20);c.fillStyle='#b6ff00';c.fillRect(0,116,320,4);
+const P=['00111100','01111110','11011011','11111111','01111110','00100100','01000010','10000001'],x0=Math.floor((t*30)%360)-30,y0=(t*4|0)%2?72:76;
+c.fillStyle='#b6ff00';P.forEach((row,r)=>[...row].forEach((v,k)=>{if(v=='1')c.fillRect(x0+k*5,y0+r*5,5,5)}));
+c.fillStyle='#0d0221';c.fillRect(20,128,280,42);c.strokeStyle='#00f0ff';c.lineWidth=3;c.strokeRect(20,128,280,42);
+const m='LEVEL 1: THE BIG BANG';c.fillStyle='#f3eeff';c.font='8px "Press Start 2P",monospace';c.fillText(m.slice(0,Math.min(m.length,(t%6)*8|0)),32,153)},
+nb(c,t){c.fillStyle='#fbfaf4';c.fillRect(0,0,320,180);c.strokeStyle='#bfd4f2';c.lineWidth=1;for(let y=28;y<180;y+=16){c.beginPath();c.moveTo(0,y+.5);c.lineTo(320,y+.5);c.stroke()}
+c.strokeStyle='#f28b82';c.beginPath();c.moveTo(34.5,0);c.lineTo(34.5,180);c.stroke();
+const q=t%6;c.fillStyle='#ffe600aa';c.fillRect(48,44,128*E((q-.4)/1),22);c.fillStyle='#1f2340';c.font='26px Caveat,cursive';c.fillText('Key idea',52,62);
+c.strokeStyle='#ff8ad8';c.lineWidth=2.5;c.beginPath();for(let x=0;x<=110*E((q-1.2)/.8);x+=4)c.lineTo(52+x,76+Math.sin(x*.4)*2);c.stroke();
+const s=E((q-2)/.5);c.save();c.translate(230,70);c.rotate(-.07);c.scale(s,s);c.fillStyle='#ffe600';c.fillRect(-44,-34,88,70);c.fillStyle='#14101e18';c.fillRect(-44,26,88,10);c.fillStyle='#1f2340';c.font='18px Caveat,cursive';c.textAlign='center';c.fillText('Remember',0,-4);c.fillText('this!',0,16);c.restore();
+[['Draw',2.8],['Tick',3.4],['Done',4]].forEach(([w,a],i)=>{const y=112+i*20;c.strokeStyle='#1f2340';c.lineWidth=1.8;c.strokeRect(52,y-12,13,13);c.fillStyle='#1f2340';c.font='19px Caveat,cursive';c.fillText(w,74,y);const k=E((q-a)/.4);if(k>0){c.strokeStyle='#00b8d9';c.lineWidth=2.5;c.setLineDash([22*k,30]);c.beginPath();c.moveTo(54,y-5);c.lineTo(58,y-1);c.lineTo(66,y-12);c.stroke();c.setLineDash([])}})},
+chalk(c,t){const q=t%7;c.fillStyle='#6b4a2b';c.fillRect(0,0,320,180);c.fillStyle='#1f2b24';c.fillRect(7,7,306,166);
+c.fillStyle='#ffffff0d';for(let i=0;i<46;i++)c.fillRect((i*71)%290+12,(i*37)%150+12,14+(i%4)*6,1.5);
+c.save();c.beginPath();c.rect(18,18,170*E(q/1.1),44);c.clip();c.fillStyle='#ededE4';c.font='28px Kalam,Caveat,cursive';c.fillText('Gravity',24,50);c.restore();
+c.strokeStyle='#f2d36b';c.lineWidth=2.4;c.setLineDash([3,1.6]);[[58,1.1],[63,1.5]].forEach(([y,a])=>{const k=E((q-a)/.5);if(k>0){c.beginPath();c.moveTo(24,y);c.lineTo(24+110*k,y-1);c.stroke()}});
+const ce=E((q-1.9)/1);if(ce>0){c.strokeStyle='#9cc9f0';c.beginPath();c.arc(84,128,26,-1.6,-1.6+6.3*ce);c.stroke()}
+const ap=E((q-2.7)/.4);if(ap>0){c.fillStyle='#f2a2b8';c.beginPath();c.arc(160,86,6*ap,0,7);c.fill()}
+const ar=E((q-3.1)/.6);if(ar>0){c.strokeStyle='#ededE4';c.beginPath();c.moveTo(154,92);c.lineTo(154-40*ar,92+22*ar);c.stroke()}
+c.setLineDash([]);const bx=E((q-3.8)/.6);if(bx>0){c.strokeStyle='#f2d36b';c.setLineDash([4,2]);c.strokeRect(200,110,96*bx,40);c.setLineDash([]);c.fillStyle='#ededE4';c.font='22px Kalam,Caveat,cursive';c.globalAlpha=E((q-4.3)/.4);c.fillText('F = ma',214,138);c.globalAlpha=1}
+if(q>6){const w=306*(q-6);c.fillStyle='#1f2b24';c.fillRect(7,7,w,166);c.fillStyle='#ffffff14';c.fillRect(7+w-24,7,24,166)}},
+folk(c,t){c.fillStyle='#f3e6c8';c.fillRect(0,0,320,180);const q=t%8,n=Math.floor(E(q/1.6)*28);
+for(let i=0;i<n;i++){c.fillStyle=i%2?'#2e3a87':'#d9381e';c.beginPath();c.moveTo(i*12,6);c.lineTo(i*12+12,6);c.lineTo(i*12+6,18);c.fill();c.beginPath();c.moveTo(320-i*12,174);c.lineTo(308-i*12,174);c.lineTo(314-i*12,162);c.fill()}
+c.strokeStyle='#1c1a17';c.save();c.translate(258,60);c.rotate(t*.25);for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.fillStyle=i%2?'#d9381e':'#e8a317';c.beginPath();c.moveTo(24,-6);c.lineTo(40,0);c.lineTo(24,6);c.closePath();c.fill();c.lineWidth=1.5;c.stroke()}
+c.fillStyle='#e8a317';c.lineWidth=3;c.beginPath();c.arc(0,0,22,0,7);c.fill();c.stroke();c.lineWidth=1;c.beginPath();c.arc(0,0,17,0,7);c.stroke();c.restore();
+c.fillStyle='#1c1a17';c.beginPath();c.arc(252,56,2.5,0,7);c.arc(264,56,2.5,0,7);c.fill();
+const fx=(t*42%440)-80,fy=112+Math.sin(t*2)*6;c.save();c.translate(fx,fy);
+c.fillStyle='#2e3a87';c.lineWidth=3;c.beginPath();c.ellipse(0,0,40,18,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(-38,0);c.lineTo(-62,-16);c.lineTo(-62,16);c.closePath();c.fillStyle='#d9381e';c.fill();c.stroke();
+c.save();c.beginPath();c.ellipse(0,0,34,13,0,0,7);c.clip();c.lineWidth=1;c.strokeStyle='#f3e6c8';for(let x=-34;x<20;x+=7)for(let y=-14;y<16;y+=7){c.beginPath();c.arc(x+(y/7%2?3.5:0),y,4,0,Math.PI);c.stroke()}c.restore();
+c.strokeStyle='#1c1a17';c.lineWidth=1;c.beginPath();c.ellipse(0,0,34,13,0,0,7);c.stroke();c.fillStyle='#f3e6c8';c.beginPath();c.arc(26,-3,5,0,7);c.fill();c.stroke();c.fillStyle='#1c1a17';c.beginPath();c.arc(27,-3,2,0,7);c.fill();c.restore();
+c.strokeStyle='#4c8c2b';c.lineWidth=2;for(let i=0;i<5;i++){const x=24+i*9,h=30+i%2*10;c.beginPath();c.moveTo(x,150);c.quadraticCurveTo(x+6,150-h/2,x,150-h);c.stroke()}},
+news(c,t){const g=c.createLinearGradient(0,0,0,180);g.addColorStop(0,'#13315c');g.addColorStop(1,'#0b1e3f');c.fillStyle=g;c.fillRect(0,0,320,180);
+c.fillStyle='#d7263d';c.fillRect(12,10,70,16);c.fillStyle='#fff';c.font='700 10px Mukta,Oswald,sans-serif';c.fillText('EXPLAINER',20,22);
+c.fillStyle='#0e2a50';c.fillRect(24,34,180,76);c.strokeStyle='#ffffff30';c.strokeRect(24.5,34.5,180,76);
+c.fillStyle='#2c4f7e';c.beginPath();c.moveTo(60,60);c.bezierCurveTo(90,40,130,50,150,66);c.bezierCurveTo(170,80,140,100,110,96);c.bezierCurveTo(80,104,50,86,60,60);c.fill();
+const pu=(t*1.2)%1;c.strokeStyle='#ffd23f';c.globalAlpha=1-pu;c.beginPath();c.arc(118,72,4+pu*16,0,7);c.stroke();c.globalAlpha=1;c.fillStyle='#d7263d';c.beginPath();c.arc(118,72,4,0,7);c.fill();
+const fl=Math.abs(Math.cos(Math.min(1,(t%4)/.6)*Math.PI/2));c.save();c.translate(258,72);c.scale(1,Math.max(.05,1-fl));c.fillStyle='#fff';c.fillRect(-42,-34,84,68);c.fillStyle='#0b1e3f';c.font='700 24px Oswald,Mukta,sans-serif';c.textAlign='center';c.fillText('3',0,-2);c.font='700 9px Mukta,sans-serif';c.fillText('KEY POINTS',0,18);c.restore();
+const w=E((t%6)/.7);c.fillStyle='#d7263d';c.fillRect(0,122,320*w,26);c.fillStyle='#fff';c.font='700 14px Mukta,Oswald,sans-serif';c.save();c.beginPath();c.rect(0,122,320*w,26);c.clip();c.fillText('WHAT CHANGED, AND WHY IT MATTERS',12,140);c.restore();
+c.fillStyle='#ffd23f';c.fillRect(0,148,320,18);c.fillStyle='#0b1e3f';c.font='700 10px Mukta,sans-serif';const tk='•  Point one in brief   •  Point two in brief   •  Why it matters   ';c.fillText(tk+tk,10-(t*40%300),161);
+c.fillStyle='#9aa5b1';c.font='9px DM Mono,monospace';c.fillText('16:42',282,22)},
+clay(c,t){c.fillStyle='#fdf6ee';c.fillRect(0,0,320,180);c.fillStyle='#efe3d3';c.fillRect(0,140,320,40);const tt=Math.floor(t*12)/12;
+const ball=(x,y,rx,ry,col,dk)=>{const g=c.createRadialGradient(x-rx*.35,y-ry*.4,2,x,y,Math.max(rx,ry));g.addColorStop(0,'#ffffffcc');g.addColorStop(.25,col);g.addColorStop(1,dk);c.fillStyle=g;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()};
+const h=Math.abs(Math.sin(tt*2.6)),y=126-h*40,sq=h<.15?1.18:1-h*.06;
+c.fillStyle='#00000018';c.beginPath();c.ellipse(110,142,26-h*10,5,0,0,7);c.fill();
+ball(110,y,22*sq,26/sq,'#f4a6a6','#c97878');ball(110,y-30/sq,15,15,'#f4a6a6','#c97878');
+c.fillStyle='#3a2e39';c.beginPath();c.arc(105,y-32/sq,2.2,0,7);c.arc(116,y-32/sq,2.2,0,7);c.fill();c.strokeStyle='#3a2e39';c.lineWidth=1.5;c.beginPath();c.arc(110.5,y-26/sq,4,.2,2.9);c.stroke();
+c.strokeStyle='#00000010';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.arc(102+i*3,y+4,3+i,3.6,5.4);c.stroke()}
+const m=.5+.5*Math.sin(tt*1.6),r=8+22*m;c.fillStyle='#00000014';c.beginPath();c.ellipse(222,142,32,5,0,0,7);c.fill();
+const g2=c.createRadialGradient(206,92,3,222,108,44);g2.addColorStop(0,'#ffffffcc');g2.addColorStop(.25,'#a6d8f4');g2.addColorStop(1,'#6fa3c4');c.fillStyle=g2;
+c.beginPath();const X=192,Y=78,W=60,H=60;c.moveTo(X+r,Y);c.arcTo(X+W,Y,X+W,Y+H,r);c.arcTo(X+W,Y+H,X,Y+H,r);c.arcTo(X,Y+H,X,Y,r);c.arcTo(X,Y,X+W,Y,r);c.fill();
+ball(286,128,12,12,'#f4e3a6','#c9b46f');ball(40,130,10,10,'#b8e0b0','#82b07a');
+c.fillStyle='#3a2e39';c.font='700 15px "Baloo 2",sans-serif';c.fillText('Shape it up!',16,34)},
+orbit(c,t){c.fillStyle='#000';c.fillRect(0,0,320,180);
+for(let i=0;i<70;i++){c.fillStyle=i%4?'#55555f':'#cccccc';c.fillRect((i*97)%320,(i*53)%180,1,1)}
+c.save();c.translate(262,40);c.scale(1,.42);const gl=c.createRadialGradient(0,0,0,0,0,34);gl.addColorStop(0,'#fff6d8');gl.addColorStop(.35,'#e8dfc566');gl.addColorStop(1,'#00000000');c.fillStyle=gl;c.beginPath();c.arc(0,0,34,0,7);c.fill();
+for(let a=0;a<2;a++)for(let k=0;k<60;k++){const th=k*.11+a*Math.PI+t*.15,r=4+k*.55;c.fillStyle='#e8dfc5'+(k%3?'55':'99');c.fillRect(Math.cos(th)*r,Math.sin(th)*r,1.2,1.2)}c.restore();
+const hx=215,hy=94,cols=['#85e3d2','#7fb5ff','#c89fff','#ff9e9e'],sp=30;
+cols.forEach((col,i)=>{const r=9+i*7,w=6.2-i*1.1;c.strokeStyle=col;c.lineWidth=1.6;c.lineCap='round';let px,py;
+for(let a=5.6;a>=0;a-=.02){const tau=t-a,ang=w*tau+i*1.7,x=hx-a*sp+Math.cos(ang)*r*.55,y=hy+Math.sin(ang)*r;if(px!==undefined){c.globalAlpha=Math.max(0,1-a/5.6)*.9;c.beginPath();c.moveTo(px,py);c.lineTo(x,y);c.stroke()}px=x;py=y}
+c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.arc(px,py,1.8,0,7);c.fill()});
+const sg=c.createRadialGradient(hx,hy,0,hx,hy,16);sg.addColorStop(0,'#ffffff');sg.addColorStop(.3,'#ffe27a');sg.addColorStop(1,'#ffe27a00');c.fillStyle=sg;c.beginPath();c.arc(hx,hy,16,0,7);c.fill();
+c.textAlign='center';c.fillStyle='#fff';c.font='700 11px Montserrat,Inter,sans-serif';c.fillText('THE SUN',160,24);c.fillStyle='#ffffff99';c.font='9px Inter,sans-serif';c.fillText('8 planets',160,36);
+c.fillStyle='#ffe27a';c.font='600 13px Montserrat,Inter,sans-serif';c.fillText(['Nothing here stands still.','It carves a corkscrew.'][Math.floor(t/3)%2],160,150);
+c.fillStyle='#ffffff55';c.font='7px Inter,sans-serif';c.fillText('Illustration · not to scale',160,172);c.textAlign='left'},
+sky(c,t){const g=c.createLinearGradient(0,0,0,180);g.addColorStop(0,'#06122b');g.addColorStop(1,'#10305a');c.fillStyle=g;c.fillRect(0,0,320,180);
+const px=60,py=30,rot=t*.05;c.strokeStyle='#ffffff30';c.lineWidth=1;for(let i=0;i<14;i++){const r=20+i*13,a0=i*.7+rot;c.beginPath();c.arc(px,py,r,a0,a0+.5);c.stroke()}
+for(let i=0;i<60;i++){const r=18+(i*37)%190,a=i*2.4+rot,x=px+Math.cos(a)*r,y=py+Math.sin(a)*r;if(y>150)continue;const tw=.55+.45*Math.sin(t*3+i);c.fillStyle=i%5?'#ffffff':'#f6e7b0';c.globalAlpha=tw;c.fillRect(x,y,i%7?1:2,i%7?1:2)}c.globalAlpha=1;
+const P=[[190,40],[214,52],[236,46],[226,74],[204,92],[244,98]],L=[[0,1],[1,2],[1,3],[3,4],[3,5]],k=E((t%6)/2.4);
+c.strokeStyle='#8fb8ffb0';c.lineWidth=1.2;L.forEach(([a,b],j)=>{const p=Math.min(1,Math.max(0,k*L.length-j));if(p>0){c.beginPath();c.moveTo(...P[a]);c.lineTo(P[a][0]+(P[b][0]-P[a][0])*p,P[a][1]+(P[b][1]-P[a][1])*p);c.stroke()}});
+P.forEach(([x,y])=>{c.fillStyle='#fff';c.beginPath();c.arc(x,y,2,0,7);c.fill()});c.fillStyle='#f6e7b0';c.globalAlpha=E((t%6-2.4)/.6);c.font='italic 10px Georgia,serif';c.fillText('a constellation',200,116);c.globalAlpha=1;
+c.fillStyle='#f6e7b0';c.beginPath();c.arc(286,34,11,0,7);c.fill();c.fillStyle='#0a1a3a';c.beginPath();c.arc(291,31,10,0,7);c.fill();
+c.fillStyle='#03060c';c.beginPath();c.moveTo(0,180);c.lineTo(0,150);for(let x=0;x<=320;x+=8)c.lineTo(x,150-Math.abs(Math.sin(x*.035))*14-(x>230&&x<260?10:0));c.lineTo(320,180);c.fill()},
+mission(c,t){c.fillStyle='#050a12';c.fillRect(0,0,320,180);c.strokeStyle='#12202f';c.lineWidth=1;for(let x=0;x<320;x+=20){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,180);c.stroke()}for(let y=0;y<180;y+=20){c.beginPath();c.moveTo(0,y+.5);c.lineTo(320,y+.5);c.stroke()}
+const ex=90,ey=98;c.strokeStyle='#4fd1c533';c.beginPath();c.ellipse(ex,ey,30,30,0,0,7);c.stroke();c.beginPath();c.ellipse(ex+10,ey,46,38,0,0,7);c.stroke();
+const eg=c.createRadialGradient(ex-6,ey-6,2,ex,ey,18);eg.addColorStop(0,'#63b3ed');eg.addColorStop(1,'#2b6cb0');c.fillStyle=eg;c.beginPath();c.arc(ex,ey,18,0,7);c.fill();c.strokeStyle='#90cdf455';c.beginPath();c.arc(ex,ey,20,0,7);c.stroke();
+c.fillStyle='#a0aec0';c.beginPath();c.arc(262,62,10,0,7);c.fill();
+const P=a=>{const u=a;return [ex+10+Math.cos(u)*46*(1+u*.18)+u*14,ey+Math.sin(u)*38*(1-u*.05)-u*6]};const q=(t%7)/7,tot=6.2,end=q*tot;
+c.strokeStyle='#4fd1c5';c.lineWidth=1.6;c.setLineDash([4,3]);c.beginPath();for(let a=0;a<=end;a+=.05){const [x,y]=P(a);a?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.setLineDash([]);
+const [sx,sy]=P(end);c.fillStyle='#fff';c.beginPath();c.arc(sx,sy,2.6,0,7);c.fill();[1.6,3.2].forEach(b=>{if(end>b){const [x,y]=P(b);c.fillStyle='#f6ad55';c.beginPath();c.moveTo(x,y-4);c.lineTo(x+4,y+3);c.lineTo(x-4,y+3);c.fill()}});
+c.fillStyle='#0b1622';c.fillRect(214,108,94,60);c.strokeStyle='#4fd1c555';c.strokeRect(214.5,108.5,94,60);c.fillStyle='#e2e8f0';c.font='8px "IBM Plex Mono",monospace';c.fillText('PHASE',222,122);c.fillStyle='#4fd1c5';c.font='700 9px "IBM Plex Mono",monospace';c.fillText(['EARTH-BOUND','ORBIT RAISING','TRANSFER','LUNAR ORBIT'][Math.min(3,Math.floor(q*4))],222,134);
+c.fillStyle='#12202f';c.fillRect(222,146,78,5);c.fillStyle='#f6ad55';c.fillRect(222,146,78*q,5);c.fillStyle='#a0aec0';c.font='7px "IBM Plex Mono",monospace';c.fillText('ILLUSTRATIVE · NOT TO SCALE',10,172);
+const s=Math.floor(q*600);c.fillStyle='#e2e8f0';c.font='700 10px "IBM Plex Mono",monospace';c.fillText('T+ 00:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),226,20)},
+gold(c,t){const g=c.createLinearGradient(0,0,0,180);g.addColorStop(0,'#070b12');g.addColorStop(1,'#0d1527');c.fillStyle=g;c.fillRect(0,0,320,180);
+for(let i=0;i<50;i++){c.fillStyle='#ffffff40';c.fillRect((i*89)%320,(i*41)%180,1,1)}
+const gx=96,gy=100,R=52,sh=c.createRadialGradient(gx-18,gy-20,6,gx,gy,R);sh.addColorStop(0,'#1d7aa8');sh.addColorStop(1,'#0b2340');
+c.strokeStyle='#48cae455';c.lineWidth=6;c.beginPath();c.arc(gx,gy,R+3,0,7);c.stroke();c.fillStyle=sh;c.beginPath();c.arc(gx,gy,R,0,7);c.fill();
+c.save();c.beginPath();c.arc(gx,gy,R,0,7);c.clip();c.fillStyle='#2f6b4f';const ro=(t*6)%120;[[-30,-22,26,16],[8,-8,22,26],[34,14,18,12],[-14,22,16,10]].forEach(([x,y,w,h],i)=>{c.beginPath();c.ellipse(gx+((x+ro+60)%120)-60,gy+y,w,h,i*.6,0,7);c.fill()});c.restore();
+const px=gx+14,py=gy-8,q=(t%3)/3;c.strokeStyle='#fdb827';c.lineWidth=1.6;c.globalAlpha=1-q;c.beginPath();c.arc(px,py,4+q*44,0,7);c.stroke();c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.arc(px,py,2.6,0,7);c.fill();
+const rx=238,ry=98,rr=20+Math.sin(t*2)*1.5;c.strokeStyle='#fdb827';c.lineWidth=1.4;c.beginPath();c.arc(rx,ry,rr,0,7);c.stroke();[[0,-1],[0,1],[1,0],[-1,0]].forEach(([a,b])=>{c.beginPath();c.moveTo(rx+a*(rr-5),ry+b*(rr-5));c.lineTo(rx+a*(rr+5),ry+b*(rr+5));c.stroke()});
+c.fillStyle='#cbd5e1';c.fillRect(rx-7,ry-2,14,4);c.fillStyle='#38bdf8';c.fillRect(rx-15,ry-4,6,8);c.fillRect(rx+9,ry-4,6,8);
+const k=E((t%6)/1);c.strokeStyle='#fdb827cc';c.setLineDash([3,3]);c.beginPath();c.moveTo(px,py);c.lineTo(px+(rx-px)*k,py+(ry-py)*k);c.stroke();c.setLineDash([]);
+c.textAlign='center';c.fillStyle='#fdb827';c.font='800 26px Montserrat,Inter,sans-serif';c.fillText(Math.round(400*k)+' km',238,48);c.fillStyle='#fff';c.font='600 9px Montserrat,Inter,sans-serif';c.fillText('above your head',238,60);
+c.fillStyle='#ffffff';c.font='700 11px Montserrat,Inter,sans-serif';c.shadowColor='#000';c.shadowBlur=6;c.fillText(['It moves like a star.','Look up tonight.'][Math.floor(t/3)%2],160,166);c.shadowBlur=0;
+c.textAlign='left';c.font='600 7px Inter,sans-serif';[['CG',8],['Not to scale',26]].forEach(([s,x])=>{const w=c.measureText(s).width+8;c.fillStyle='#ffffff1f';c.fillRect(x,8,w,12);c.fillStyle='#ffffffb0';c.fillText(s,x+4,17)})}
+};
+const TH={kin:1.4,cos:2.2,dat:4.4,wb:6,com:5,wat:2.4,pix:4,nb:5.6,chalk:5,folk:3.2,news:2.6,clay:2.3,orbit:2.2,sky:4,mission:4.2,gold:2.6};
+function paint(cv,k,t){const c=cv.getContext('2d'),s=cv.width/320;c.save();c.setTransform(s,0,0,s,0,0);DR[k](c,t);c.restore()}
+function thumbs(){document.querySelectorAll('.th').forEach(cv=>paint(cv,cv.dataset.k,TH[cv.dataset.k]))}
+let last=0;function tick(ts){if(ts-last>33){last=ts;paint($('big'),S.style,RM?TH[S.style]:(ts-T0)/1000)}requestAnimationFrame(tick)}
+function build(){if(!FREE.includes(S.style))return '# '+ST.find(x=>x.k===S.style).n+' is a YSD Pro style\n\nThe free edition includes Kinetic Typography, Whiteboard Marker, Desi Blackboard and Notebook Doodle. Pick one of those in step 1, or get YSD Pro for all 16 styles: '+SALES;
+const st=ST.find(x=>x.k===S.style),f=FM[S.fmt],hi=S.lang.startsWith('Hindi'),hg=S.lang.startsWith('Hinglish'),nv=S.vo.startsWith('None'),gv=S.vo.startsWith('ElevenLabs'),own=!nv&&!gv,LN=hi?'Hindi (Devanagari)':hg?'Hinglish (Hindi in Roman letters mixed with English)':'English',tr=S.tmode.startsWith('Find'),nc=$('niche').value.trim(),tp=tr?'':$('topic').value.trim(),ws=!$('script').value.trim()&&(!!tp||tr),xl=xlangs(),ct=$('ctatext').value.trim(),bn=$('bnote').value.trim(),VL=S.vlang.startsWith('Same')?S.lang:S.vlang,vhi=VL.startsWith('Hindi'),vhg=VL.startsWith('Hinglish'),VLN=vhi?'Hindi (Devanagari)':vhg?'Hinglish (Hindi in Roman letters mixed with English)':'English',WPM=vhi||vhg?130:150,MIN={'30 s':.5,'60 s':1,'2 min':2,'5 min':5}[S.len],TD=S.tone.startsWith('Auto')?'a tone you choose from the script':{Calm:'calm and clear, unhurried',Energetic:'energetic and upbeat',Storyteller:'a warm storyteller who pauses for effect'}[S.tone];
+const sc=$('script').value.trim()||(ws?(tr?'[No script yet. Do the topic research under STORY, then write it.]':'[No script yet. Write it under STORY from the topic “'+tp+'”.]'):'[PASTE YOUR SCRIPT HERE]'),br=$('brand').value.trim(),cl=$('cols').value.trim(),fn=$('font').value.trim();
+const ex=[S.story&&'storyboard first',S.draft&&'draft preview first',S.hook&&'teaser cut',S.pack&&'publish pack',S.thumbs&&'3 thumbnails',S.series&&'series bible',S.aiimg&&'AI images',S.aivid&&'AI video clips',S.plan&&'series plan',S.score&&'title and thumbnail check',S.shorts&&'Shorts',S.post&&'post with approval'].filter(Boolean);
+const cap=$('ccap').value.replace(/[^0-9]/g,''),el=S.src==='ElevenLabs',EA=gv||(el&&(S.music||S.sfx))||S.aiimg||S.aivid;
+const VH={kin:'confident, upbeat, punchy',cos:'calm, deep, full of wonder',dat:'crisp, professional, clear',wb:'friendly teacher, clear',com:'expressive, playful storyteller',wat:'warm, gentle storyteller',pix:'upbeat, playful',nb:'friendly, casual study buddy',chalk:'clear, friendly teacher',folk:'warm, rooted storyteller',news:'crisp, neutral news-anchor delivery',clay:'cheerful, friendly, light',orbit:'calm, deep, authoritative documentary narrator',sky:'calm, gentle, night-time wonder',mission:'clear, measured mission-briefing',gold:'calm, clear documentary narrator, curious and warm'};
+const HK={Auto:'the question, the surprise or the stakes, whichever fits best',Question:'a direct question the viewer wants answered','Shocking fact':'one surprising, true and well-established fact','Myth-buster':'a common belief, then the hint that it is wrong',Story:'a tiny story moment that drops the viewer into the topic','What if':'a vivid “what if…” scenario'};
+const CTA={Subscribe:'Subscribe',Follow:'Follow',WhatsApp:'Message us on WhatsApp',Website:'Visit our website'};
+const voiceDesc=(S.voice.startsWith('Auto')?'a voice you choose to fit the script':'a '+S.voice.toLowerCase()+' voice')+', '+TD+', in '+VLN;
+const capLine=S.cap==='Off'?'off (draw no captions or subtitles)':S.cap==='Lines'?'one or two short lines at a time':'short phrases with the spoken word highlighted';
+const o=[];const add=(...a)=>a.forEach(x=>{if(x!==null&&x!==false&&x!==undefined)o.push(x)});
+
+add(`# ${st.n} · YSD VIDEO BRIEF`,'Your Social Dost · Video Prompt Library v6 (Free edition)','',
+'## YOUR JOB',
+`You are my motion designer, editor and sound mixer for one video. ${nv?'There is no narration: the words appear on screen and the music sets the pace.':gv?'You will also produce the narration with ElevenLabs.':'My narration is the attached MP3.'} I want back a finished ${S.fmt} MP4 in the **${st.n}** look, ${S.thumbs?'three thumbnails':'a thumbnail'}, and the playable HTML you built it in.`,
+`Animate everything yourself in code (JavaScript drawing into a canvas). ${S.aivid?'The only footage you did not draw will be AI clips I approve under SOUND & VISUALS.':'No video-generation models and no stock footage.'}${S.aiimg?' AI images made under SOUND & VISUALS can be used as assets inside the animation.':''}`,
+`Work in this order: ${ws?'Story → ':''}Sound → Beat sheet → Build → Mix → Render → Quality pass → Handover.`,'',
+'## ORDER SHEET',
+'These are the only settings. Example ideas inside the style notes are not content for this video.',
+`- Look: ${st.n}`,
+`- Frame: ${S.fmt}, ${f[0]}. Compose for this frame from scratch; never crop a layout made for another shape.`,
+`- Rhythm: ${S.pace}, ${PC[S.pace]}`,
+`- Story: ${ws?(tr?'you research a topic in “'+(nc||'my niche')+'” and write the script':'you write the script from the topic “'+tp+'”')+', about '+S.len:'my script, pasted at the end'}`,
+`- Narration: ${nv?'none':gv?'ElevenLabs, '+voiceDesc:'my attached MP3 (required)'}`,
+`- On-screen words: ${hi?'Hindi in Devanagari':hg?'Hinglish (Hindi in Roman letters mixed with English)':'English'}`,
+...(!nv&&VLN!==LN?[`- Narration language: ${VLN}. Captions follow the narration; headings and labels follow the on-screen language.`]:[]),
+`- Captions: ${capLine}`,
+`- Music: ${S.music?(el?'an ElevenLabs track':'composed in code')+', '+(S.mood.startsWith('Auto')?'mood chosen to fit the script':S.mood.toLowerCase()+' mood'):'none'}`,
+`- Sound effects: ${S.sfx?(el?'an ElevenLabs kit':'made in code'):'none'}`,
+`- Brand mark: ${S.brand?'on'+(br?', “'+br+'”':''):'off'}`,
+`- Palette override: ${cl||'none'} · Font override: ${fn||'none'}`,
+`- End card: ${S.cta==='None'?'none':CTA[S.cta]+(ct?' ('+ct+')':'')}${S.ysdc?', with a “Made by Your Social Dost” credit':''}`,
+`- More languages: ${xl.length?xl.join(', '):'none'}`,
+`- Add-ons: ${ex.length?ex.join(', '):'none'}`,
+'- Files out: MP4 (H.264 video, AAC audio, 30 fps) and PNG thumbnail','',
+'## HOUSE RULES',
+ws?'1. Facts. You are writing the script, so use only well-established facts and leave out any figure you are not sure of. At handover, list every number, date and name so I can check them. Once I approve the script, nothing new goes on screen.':'1. Facts. My script is the only source. Add no facts, numbers, names, dates or quotes of your own, and show numbers exactly as the script gives them. If a line looks wrong, show it as written and mention it at handover.',
+'2. Honest labels. Wherever a picture could pass for a real photo or a true-to-scale view, tag it: “CG” for rendered scenes, “Our drawing” for diagrams, “Reconstruction” for re-created events, “AI illustration” for generated images, “Not to scale” where sizes or distances are bent. Real photos come only from files I attach, with their source credit.',
+'3. People and brands. Never draw a real person’s face or a real logo from memory. Use my attached images or a neutral stand-in.',
+'4. Original work. Design fresh scenes for this script; do not copy another creator’s video, graphics or intro.',
+'5. No selling unless asked. No subscribe asks, calls to action or branding unless the order sheet turns them on.',
+'6. Light text. On-screen text is a few words at a time, lifted from the script; only captions carry full sentences.',
+'7. Keep moving. Make the creative calls yourself. Stop only when something required is missing or unreadable, or when this brief says to wait for me.','',
+'## THE LOOK',st.m,
+'If the look and this brief ever disagree, the look decides colours, shapes, type and motion; the brief decides timing, legibility and the file you deliver.');
+if(cl)add(`Palette override: use ${cl} in place of the look’s accent colours, keeping text contrast readable.`);
+if(fn)add(`Font override: use ${fn} for headings and labels.`);
+if(hi)add('','**Hindi text.** Use Noto Sans Devanagari, Hind or Mukta. Load the font before the first frame, give lines at least 1.35 line height, make sure matras and conjuncts are never cut off, and never split a word across lines. Keep the script’s spelling; do not convert it to Roman letters.');
+if(hg)add('','**Hinglish text.** Hinglish is Hindi written in Roman letters and mixed with English, the way people actually type it. Show it exactly as spelled in the script (kya, nahi, bahut stay as they are); do not translate it or switch it to Devanagari. Use a clean Latin typeface, keep English technical words in English, and break lines at natural pauses.');
+add('');
+if(ws){add('## STORY');
+if(tr)add(`**Find the topic.** Use the vidIQ connector (keyword research, trending videos, outliers) to find 5 topics in ${nc?'“'+nc+'”':'my niche (ask me for it in one line)'} for a ${VLN} audience that suit the ${st.n} look and a ${S.len} video. For each give a working title, the angle, and the evidence exactly as vidIQ reports it; never invent numbers. Prefer list tools over watching videos, to save credits. If vidIQ is not connected, say so and suggest 5 topics of your own, marked as not data-backed. Then wait for my pick.`);
+add(`**Write the script** on ${tr?'the topic I pick':'“'+tp+'”'}: about ${Math.round(WPM*MIN)} words (${S.len} at roughly ${WPM} words a minute), in ${VLN}.${VLN!==LN?' Headings and labels stay in '+LN+'.':''}`,
+`- First 5 seconds: ${HK[S.hk]}.`,'- One idea per sentence, in short lines that are easy to say aloud.',`- Write moments the ${st.n} look can show well.`,
+'- Close on a one-line takeaway.'+(S.cta!=='None'?' Then one short spoken line that matches the end card.':' No call to action.'),
+'Show me the script with its estimated running time, then wait for “approved” or changes before any sound or animation.','');}
+add(EA?'## SOUND & VISUALS (ElevenLabs)':'## SOUND');
+if(EA){add('Use the ElevenLabs connector in this chat. If it is not connected, stop and ask me to connect it in Claude’s connector settings, or to switch to my own MP3 and code-made music.',
+'- Start one flow and pass its flow_id to every generation, so everything sits on one canvas.',
+'- This spends my ElevenLabs credits. Never repeat a call to retry. Keep the default number of takes and pick the best one yourself.',
+'- First price the voiceover, music and effects'+(S.aiimg?' and images':'')+(xl.length?' (including the other language versions)':'')+' with estimate_only and tell me the total. '+(cap?'If it is over '+cap+' credits, wait for my yes; otherwise go ahead.':'Then go ahead.'),
+'- Don’t ask me to choose voices, music or takes. Make the best choice for this script and tell me in one line what you picked and why.');
+if(gv)add('','**Voice**',
+`- Search with creative_list_voices, filtered by language (${vhi||vhg?'hi':'en'})${S.voice.startsWith('Auto')?'':' and gender ('+S.voice.toLowerCase()+')'}, plus the use case and character words that suit this script and the ${st.n} look (${VH[S.style]}).`,
+'- Shortlist three, read their descriptions and choose the best fit for the topic, audience and mood. Prefer professional or high-quality voices with clear diction.'+(vhg?' For Hinglish, choose a Hindi voice that also says English words naturally.':'')+' Name the pick and the two runners-up so I can switch.',
+`- Delivery: ${TD}. Read the model guide first. Use eleven_v4 if it supports ${vhi||vhg?'Hindi':'the language'}, otherwise eleven_multilingual_v2. With eleven_v4, use audio tags only where the delivery truly changes (for example [curious], [dramatically], [pause]).`,
+'- Narration over 90 seconds: one take per part (about a minute each), same voice and settings throughout.',
+'- Run ElevenLabs speech-to-text on the final voiceover and keep its word timings for the beat sheet and captions, if it returns them.');
+if(el&&(S.music||S.sfx))add('','**Music and effects**',
+...(S.music?[`- One instrumental track for the whole running time plus 2 seconds, ${S.mood.startsWith('Auto')?'in a mood you choose from the script and the look':'in a '+S.mood.toLowerCase()+' mood'}, following the look’s sound notes. No vocals or lyrics; never name or imitate a real artist or song.`]:[]),
+...(S.sfx?['- A small kit of 4–6 short effects from the look’s sound list (whooshes, pops, ticks and so on), reused across the video.']:[]),
+'- Mix them in code under the voice as described under MIX.');
+if(S.aiimg)add('','**AI images**','- Up to 6 images, only where the look uses pictures (Polaroids, cut-outs, panels, phone screens, backgrounds). Write each prompt from the script line it illustrates, in the look’s palette, at the video’s aspect ratio.','- No real people’s faces, no logos or brand names, and no text inside the images (all text is drawn in code). Use them inside the animation, never as a slideshow, and tag them “AI illustration”.');
+if(S.aivid)add('','**AI video clips (ask first)**','- At most 3 clips of 4–8 seconds, only for moments the animation cannot show well. Price each with estimate_only, show me the plan and cost, and wait for “yes”.','- Place approved clips as framed inserts inside the look while the narration continues.');
+add('','**Getting the files in.** Download every generated file into the workspace. If downloads are blocked, give me the flow link and a numbered list of exactly which files to download and what to name them, then wait for me to attach them.');}
+if(own)add('Decode the MP3 and tell me its exact length. If it will not open, ask me to attach it again. Compare it with the script’s word count (narration usually runs 130–170 words a minute); if they clearly do not belong together, stop and tell me. Never speed up, trim or replace my narration.');
+if(nv)add('No narration. Time the video from reading speed: about 3 words per second, and never less than 1.8 seconds per beat.');
+if(!el||!(S.music||S.sfx)){if(S.music)add(`Music: compose an original piece in code with Web Audio, ${S.mood.startsWith('Auto')?'in the mood the look describes':'in a '+S.mood.toLowerCase()+' mood that still suits the look'}.`);if(S.sfx)add('Effects: make a few subtle effects in code that match the look’s sound notes.');}
+add('','## START-UP CHECK (3–5 lines, then carry on)',
+nv?'- Words and estimated running time.':gv?'- That the ElevenLabs connector works.':'- The MP3’s exact length and whether it matches the script.',
+'- Any SRT file: read it; its times beat any estimate.',
+'- Any images: list them with where each will go, embedded in the HTML as data URIs.',
+'- Your workspace: can this chat run code with files (Node or Python, ffmpeg, headless Chromium)? That decides how you render.','',
+'## BEAT SHEET',
+'Before designing anything, cut the script into beats of one idea each, usually 2–6 seconds. Give every beat a start and end time, the words it covers and what changes on screen. Keep it all in one array that animation, captions, effects and music read from; nothing gets a separate timeline.',
+nv?'Time the beats from reading speed and treat them as estimates.':gv?'Use the ElevenLabs word timings if you have them. Otherwise find the pauses in the voiceover (short-window loudness below a threshold for at least about 0.18 s), match them to sentence ends in order, and spread the words inside each sentence by syllables.':'If I attached an SRT, use its times. Otherwise find the pauses in the audio (short-window loudness below a threshold for at least about 0.18 s), match them to sentence ends in order, spread the words inside each sentence by syllables, and say at handover that the timing is estimated.',
+'A visual arrives with its word: at most a third of a second early, never after it.',
+'**Longer than 90 seconds (up to 8 minutes):** work in parts of about a minute, always split at a pause. Show me a short part plan first (part, time range, what it covers, visual idea) so colours and recurring objects stay consistent. Build the engine once, then finish and render Part 1 before moving on. If you run out of room, stop between parts and tell me to reply “next part”. In the workspace, render every part with identical settings, join them without re-encoding, and lay the full audio mix over the joined video in one pass. Without a workspace, export each part separately and tell me the order to join them in an editor.','',
+'## BUILD',
+'- One canvas at full resolution holds everything that appears in the video, captions and brand mark included. Nothing important lives in HTML overlays.',
+'- A drawFrame(t) function paints the exact frame for time t without relying on earlier frames. Seed every random number, and work out paths and text layout once, up front.',
+'- The preview player follows the audio clock and has play/pause, restart, a seek bar, the time, music and effects volume, a caption toggle when captions are on, and Export and Download buttons. If the page cannot read the MP3, add a file picker for it.',
+`- Rhythm: ${PC[S.pace]}. Nothing sits still for more than about 3 seconds.`,
+'- One main idea on screen at a time. Carry shapes from beat to beat so each scene grows out of the last; use a hard cut only as a deliberate punch.',
+'- Ease every move. Bring in big shapes first, then details, then labels, and let things settle gently.',
+`- Legibility in ${S.fmt}: ${f[1]}. Put text on a calm area or a soft panel.`,
+'- In the HTML, load libraries only from cdnjs, jsDelivr or unpkg; in the workspace, install with npm or pip. If one fails, fall back to built-in code instead of retrying. Wait for web fonts before drawing.','',
+'## MIX',
+nv?'- The music carries the video; let its pulse mark beat changes. Fade in over a second and resolve at the end.':'- The voice leads. Playback, seeking and export all follow it.',
+S.music&&!nv?'- Music sits about 20 dB under the voice, dips further while words are spoken, fades in over the first second and resolves at the end. In longer videos it is one continuous piece across parts.':null,
+S.sfx?'- Effects stay subtle and are scheduled from the beat sheet (never fired from inside drawFrame), only on reveals, connections and transitions. They are never louder than the voice, and seeking never replays earlier ones.':null,
+'- Final level about −14 LUFS with peaks no higher than −1 dBTP and no clipping. Measure it if you can.');
+if(S.cap!=='Off')add('','## CAPTIONS',`The narration word for word, timed from the beat sheet (or the SRT). Show one or two short lines of about ${S.fmt==='16:9'?'38':'24'} characters, broken where a speaker would pause, on a soft backing or a clean outline unless the look says otherwise. ${S.cap==='Word-by-word'?'Show 2–5 words at a time and light up the spoken word in the look’s accent, about 50 ms ahead of the voice. ':''}Keep them in the lower part of the frame (around 62–70% of the height in tall frames) and move them up if they would cover the key visual.`);
+if(S.brand)add('','## BRAND MARK',`A small corner mark that appears after the first 2 seconds: my attached logo, or ${br?'“'+br+'”':'the brand name'} in the look’s typeface, at about 70% opacity. Never redraw, recolour or invent a logo.${bn?' Brand notes: '+bn+'.':''}`);
+if(S.brand||S.cta!=='None'||S.ysdc)add('','## END CARD',`A ${S.cta!=='None'?3:2}-second card after the narration, drawn in the look${S.brand?', with the brand name and logo':''}. The music carries it.`,
+...(S.cta!=='None'?[`- Call to action: “${CTA[S.cta]}”${ct?' with “'+ct+'”':''}, as one large, readable line with a simple icon drawn in code (no platform logos unless I attach them).`+((S.cta==='WhatsApp'||S.cta==='Website')&&!ct?' Ask me for the exact number or address; never invent one.':'')]:[]),
+...(S.ysdc?['- A small credit line: “Made by Your Social Dost”.']:[]));
+add('','## RENDER',
+'**Plan A, when this chat can run code:** open the same HTML in headless Chromium, render the audio mix offline, step through every frame at t = n/30 and pipe the canvas into ffmpeg: H.264 (yuv420p, CRF 18–20, preset veryfast) with AAC at 192 kbps / 48 kHz and +faststart. Write to a temporary name and rename only when ffmpeg finishes cleanly. Check the result with ffprobe: codecs, size, 30 fps, length within 0.1 s of the audio, audio present.',
+'**Plan B, with no workspace:** export from the page with WebCodecs and an MP4 muxer from a CDN, frame by frame. Failing that, use MediaRecorder only if it reports MP4 support; as a last resort record WebM and call it WebM (never give a WebM file an .mp4 name). If the browser blocks the download, say so and tell me how to get the file.',
+`**Thumbnail${S.thumbs?'s':''}:** ${S.thumbs?'three different hero frames or layouts':'one hero frame'} at ${S.fmt==='16:9'?'1280×720':f[0]} as PNG, from the clearest, least cluttered moment, with a 2–5 word title taken from the script. No captions or brand mark.`,'',
+'## QUALITY PASS',
+'Look at 4–6 full-size frames from the busiest moments (text readable, nothing cut off, margins respected, the look recognisable). Scrub for blank frames or jumps where beats and parts meet. Check three beats for sync. Listen that the voice sits clearly above the music. Fix what is actually wrong, then stop.');
+if(ex.length){add('','## ADD-ONS',
+S.story?'- Storyboard first: before building, show me the beat sheet in brief, one row per scene (time, words, what we see, how it moves, on-screen text, sound), with a real frame for each scene rendered by the same engine. Then wait for “approved”.':null,
+S.draft?'- Draft preview first: deliver a 640 px wide, 15 fps preview for a quick check, and do the full render only after I reply “go”.':null,
+S.hook?'- Teaser cut: also deliver a 20–30 second 9:16 teaser from the strongest self-contained moments, so it makes sense on its own, ending on a held frame. No call to action unless the end card has one.':null,
+S.pack?'- Publish pack: 5 title options (60 characters or fewer), a 2-sentence description, chapter timestamps from the beat sheet, 8 tags and a clean .srt of the script. Use only what the script supports.':null,
+S.plan?'- Series plan: propose 10 follow-up episodes in the same look, each with a title, a one-line hook and the key visual idea, plus the recurring elements (intro, palette, characters) that tie them together.':null,
+S.score?'- Title and thumbnail check: write 5 title options (even without the publish pack) and score them and the thumbnail'+(S.thumbs?'s':'')+' with vidIQ. Report the scores exactly as vidIQ gives them and recommend the best pair. If vidIQ is not connected, say so and skip the scoring.':null,
+S.shorts?'- Shorts: cut 2–3 vertical Shorts of 20–45 seconds from the strongest self-contained moments, re-laid-out for 9:16 by re-rendering the scenes (never a blind crop), each opening on its most striking frame. If the video is already 9:16, trim and re-time. For videos over 2 minutes you may use the OpusClip connector if it is available.':null,
+S.post?'- Post it: once everything is delivered, offer to upload through vidIQ (YouTube'+(S.fmt!=='16:9'?' and Instagram Reels':'')+'). Ask me for the title, description, visibility (private by default) and schedule, show me a summary, and upload only after I reply “post”.':null,
+S.series?'- Series bible: finish with the palette hex values, fonts, recurring characters and objects, intro and outro pattern, and music key and tempo, ready to paste at the top of the next episode’s chat so the look stays identical.':null);}
+if(xl.length)add('','## MORE LANGUAGES',`After I approve the main video, make the ${xl.join(' and ')} version${xl.length>1?'s':''}.`,
+'- Adapt the script rather than translating word for word: keep the meaning, every number and about the same length. Hinglish is Hindi in Roman letters mixed with English; Hindi uses Devanagari.',
+gv?'- Make a new ElevenLabs voiceover for each, chosen the same way, with a similar voice character.':'- Ask me to attach a narration MP3 for each language.',
+'- Reuse the engine and visuals; swap the on-screen text and captions, rebuild the beat sheet from the new audio, and check that nothing overflows.','- Deliver each as its own MP4 and thumbnail.');
+add('','## HANDOVER',
+'Give me the MP4'+(xl.length||S.shorts||S.hook?'s':'')+', the thumbnail'+(S.thumbs?'s':'')+(gv?', the voiceover MP3, the name of the voice you chose, the ElevenLabs flow link':'')+' and the player, plus a note of no more than 6 lines: how you rendered, final length, exact or estimated timing, the parts and how to join them, and any script line you doubted.'+(ws?' Also list every number, date and name in the script so I can check them.':''),'',
+'## SCRIPT','=== SCRIPT START ===',sc,'=== SCRIPT END ===');
+return o.join('\n');}
+function update(){
+document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.style));
+document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.g]===b.dataset.v));
+document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',!!S[b.dataset.t]));
+const sh=(id,v)=>{$('row-'+id).style.display=v?'':'none'};sh('voice',S.vo.startsWith('ElevenLabs'));sh('vlang',!S.vo.startsWith('None'));sh('tone',S.vo.startsWith('ElevenLabs'));sh('src',!!(S.music||S.sfx));sh('len',!$('script').value.trim());sh('mood',!!S.music);const tr=S.tmode.startsWith('Find');sh('topicin',!tr);sh('niche',tr);sh('ctatext',S.cta!=='None');sh('ccap',!!usesEL());sh('hk',!$('script').value.trim());XL.forEach(([k,l])=>{const x=document.querySelector('[data-t='+k+']');if(x)x.style.display=S.lang.startsWith(l)?'none':''});
+const st=ST.find(x=>x.k===S.style);
+$('info').innerHTML=`<p><em>${st.t.toUpperCase()}</em>${st.lk}</p><p><em>${L('bestfor','BEST FOR')}</em>${st.bs}</p><p class="note">${L('live','Live sample in 16:9. Your video follows your own script and format. Tap Next when you’ve picked one.')}</p>`;if(!FREE.includes(st.k))$('info').innerHTML+=`<p class="note" style="color:var(--pk)">This style is part of YSD Pro. You can preview it here; the prompt unlocks in Pro.</p>`;
+const p=build();$('out').value=p;$('copy').disabled=!FREE.includes(S.style);$('meta').textContent='About '+p.split(/\s+/).length+' words.';$('sum').innerHTML=summary();$('need').innerHTML=needs();$('est').textContent=estimate();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.s){S.style=b.dataset.s;T0=performance.now()}else if(b.dataset.g)S[b.dataset.g]=b.dataset.v;else if(b.dataset.t)S[b.dataset.t]^=1;else return;update();});
+['brand','cols','font','bnote','ctatext','ccap','niche','topic','script'].forEach(i=>$(i).addEventListener('input',update));
+$('copy').addEventListener('click',async()=>{const t=$('out').value,b=$('copy');let ok=false;
+try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{$('out').select();ok=document.execCommand('copy')}catch(e2){}}
+b.textContent=ok?L('copied','COPIED'):L('selcopy','SELECT ALL AND COPY');setTimeout(()=>b.textContent=L('copy','COPY PROMPT'),1800);});
+thumbs();Promise.all(['44px Archivo Black','18px Bangers','24px Caveat','8px "Press Start 2P"','28px Kalam','700 14px Mukta','700 24px Oswald','700 15px "Baloo 2"'].map(f=>document.fonts.load(f))).then(thumbs).catch(()=>{});requestAnimationFrame(tick);
+document.querySelectorAll('[data-t]').forEach(b=>{if(LOCK.includes(b.dataset.t))b.classList.add('lk')});
+$('upbar').href=SALES;document.querySelectorAll('.salesl').forEach(a=>a.href=SALES);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t&&LOCK.includes(b.dataset.t)){e.stopImmediatePropagation();toast(b.dataset.t==='ysdc'?'Removing the “Made by YSD” credit is part of YSD Pro.':'This option is part of YSD Pro.')}},true);
+relabel();update();
+</script></body></html>
