@@ -278,3 +278,15 @@ create trigger email_payment_received
   for each row
   when (new.status = 'paid' and old.status is distinct from 'paid')
   execute function public.notify_owner();
+
+-- New tables in this project start closed. Open them column by column, like the rest of the schema.
+-- (Added 15 Dec 2026 after "permission denied for table pay_links" in admin.)
+grant select on public.pay_links to authenticated;
+grant insert (title, amount, email, name, phone, td_months, note) on public.pay_links to authenticated;
+grant update (status) on public.pay_links to authenticated;
+grant select on public.pay_orders to authenticated;
+grant select on public.biz_settings to authenticated;
+grant update (legal_name, address, state, gstin, email, phone, updated_at) on public.biz_settings to authenticated;
+grant select, insert, update on public.pay_orders to service_role;
+grant select on public.pay_links to service_role;
+grant select on public.biz_settings to service_role;
