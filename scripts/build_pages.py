@@ -156,7 +156,7 @@ PAGES = [
         "We know the area because we live and work here. That means ads targeted to the right parts of Vasai-Virar, offers that fit local festivals and seasons, and messages written the way your customers actually talk, in English, Hindi or both.",
         "Everything runs on WhatsApp: you send your order, we confirm the scope and price, and you get updates in the same chat. No long contracts, and prices are listed upfront.",
       ]},
-      {"type": "pricing", "h2": "Popular packages in Vasai-Virar", "intro": "Clear prices. Final scope is confirmed on WhatsApp before you pay.", "ids": ["meta", "google", "wafunnel", "posts", "reels", "site"],
+      {"type": "pricing", "h2": "Popular packages in Vasai-Virar", "intro": "Clear prices. Final scope is confirmed on WhatsApp before you pay.", "ids": ["meta", "google", "wafunnel", "festival", "posts", "reels", "site"],
        "note": "Ad spend is paid by you directly to Meta or Google and isn't included in package prices."},
     ],
     "faq": [
