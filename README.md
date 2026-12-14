@@ -24,3 +24,7 @@ After changing `PRODUCTS`, `WORK` or `FAQ` in `index.html`, run:
     python3 scripts/seo_sync.py
 
 `robots.txt` welcomes search and AI crawlers and keeps `/admin` and `/tickdost` out. Every page has a canonical URL on https://www.yoursocialdost.in.
+
+### Service landing pages
+
+`scripts/build_pages.py` holds the content of the five service pages (WhatsApp Business API, WhatsApp marketing, Vasai-Virar, real estate, Instagram comment-to-DM) and builds them as static HTML with `pages.css`. Prices come from `PRODUCTS`. After editing it or `PRODUCTS`, run `python3 scripts/build_pages.py` and then `python3 scripts/seo_sync.py`. TickDost prices stay off these pages, the structured data and `llms.txt` while it's in early access (`PRIVATE_PRICES`).

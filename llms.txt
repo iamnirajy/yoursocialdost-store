@@ -13,7 +13,7 @@
 - **Google Ads search campaign** (Ads): Show up when nearby customers search for you. Includes: Keyword research, Ad copy + extensions, Monthly management. Plans: 1 month ₹6,999; 3 months ₹18,999.
 - **Tracking setup (GTM + Pixel)** (Ads): Know which ads bring real leads and sales. Includes: Google Tag Manager, Meta Pixel + conversions, Lead form tracking. Plans: One-time ₹2,999.
 - **WhatsApp funnel automation** (Automation): Auto-reply, qualify and follow up with every lead. Includes: Welcome + menu flow, Lead capture, Follow-up sequence. Plans: Starter flow ₹9,999; Full funnel ₹17,999.
-- **TickDost: WhatsApp API inbox** (Apps): Your own WhatsApp Business API inbox for team chats, broadcasts and templates. Includes: Official Cloud API on your number, Team inbox + Chrome side panel, Broadcasts to opted-in contacts, Meta message charges billed to you by Meta. Plans: 1 month ₹999; 3 months ₹2,699; 12 months ₹9,999.
+- **TickDost: WhatsApp API inbox** (Apps): Your own WhatsApp Business API inbox for team chats, broadcasts and templates. Includes: Official Cloud API on your number, Team inbox + Chrome side panel, Broadcasts to opted-in contacts, Meta message charges billed to you by Meta. Early access: ask on WhatsApp for pricing.
 - **Instagram comment-to-DM** (Automation): Comment a keyword, get your link in DM instantly. Includes: Keyword triggers, Custom DM message, Setup on one reel or post. Plans: One-time ₹3,999.
 - **Social post pack** (Design): Scroll-stopping posts and carousels in your brand style. Includes: Captions included, 2 revision rounds, Ready to post sizes. Plans: 10 posts ₹2,499; 20 posts ₹4,499.
 - **Festival post pack** (Design): Ready posts for the month's festivals and special days. Includes: Up to 5 festival posts, Offer versions, Your logo + contact. Plans: 1 month ₹1,499.
@@ -34,6 +34,11 @@ TickDost is Your Social Dost's own WhatsApp Business API inbox for Indian busine
 ## Pages
 
 - [Your Social Dost: digital marketing packages](https://www.yoursocialdost.in/): Services, prices, TickDost, lead estimator, portfolio and FAQ
+- [WhatsApp Business API Provider in India](https://www.yoursocialdost.in/whatsapp-business-api): TickDost is a WhatsApp Business API inbox for Indian businesses on Meta's official Cloud API: team inbox, broadcasts to opted-in customers, templates and a Chrome side panel.
+- [WhatsApp Marketing Agency in Mumbai](https://www.yoursocialdost.in/whatsapp-marketing-agency): Your Social Dost is a WhatsApp marketing agency in Mumbai. We set up click-to-WhatsApp ads, auto-replies, lead capture and follow-ups so every enquiry gets an answer.
+- [Digital Marketing Agency in Vasai-Virar](https://www.yoursocialdost.in/digital-marketing-agency-vasai-virar): Your Social Dost is a digital marketing agency in Vasai-Virar, based in Nalasopara East. Meta and Google Ads, WhatsApp funnels, posts, reels and websites for local businesses.
+- [Digital Marketing for Real Estate Agents & Builders](https://www.yoursocialdost.in/real-estate-digital-marketing): Digital marketing for real estate agents and builders in Mumbai and Vasai-Virar: Meta lead ads for projects, WhatsApp follow-ups, landing pages, creatives and reels.
+- [Instagram Comment to DM Automation in India](https://www.yoursocialdost.in/instagram-comment-to-dm): Instagram comment-to-DM automation: when someone comments your keyword on a reel or post, they get your link in their DMs instantly. Done-for-you setup by Your Social Dost.
 - [Book a free 15-minute growth call](https://www.yoursocialdost.in/book): Pick a day and slot; Niraj WhatsApp-calls you
 - [Free explainer video prompt library](https://www.yoursocialdost.in/prompts): Prompts that turn a topic into an animated explainer video with Claude; 4 styles free, 16 in Pro
 - [Field notes](https://www.yoursocialdost.in/story): How Your Social Dost turns attention into enquiries for local brands
@@ -75,7 +80,7 @@ Meta Ads management (Facebook and Instagram) is ₹7,999 for 1 month or ₹21,99
 
 ### Do you provide the WhatsApp Business API?
 
-Yes. TickDost, our own app, connects your WhatsApp Business number to Meta's official Cloud API, with a team inbox, broadcasts to opted-in customers and a Chrome side panel. Plans start at ₹999 a month. Meta bills message charges to your own account.
+Yes. TickDost, our own app, connects your WhatsApp Business number to Meta's official Cloud API, with a team inbox, broadcasts to opted-in customers and a Chrome side panel. It's in early access: message us on WhatsApp for early-access pricing. Meta bills message charges to your own account.
 
 ### Do you do digital marketing for real estate agents?
 

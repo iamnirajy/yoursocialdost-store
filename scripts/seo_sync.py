@@ -28,6 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.yoursocialdost.in/"
 INDEX = ROOT / "index.html"
 TODAY = datetime.date.today().isoformat()
+PRIVATE_PRICES = {"tickdost"}  # products whose prices stay off structured data and llms.txt (pre-launch)
 PAGES = [  # path, change frequency, priority, title, what it is
     ("", "weekly", "1.0", "Your Social Dost: digital marketing packages",
      "Services, prices, TickDost, lead estimator, portfolio and FAQ"),
@@ -40,6 +41,11 @@ PAGES = [  # path, change frequency, priority, title, what it is
     ("privacy", "yearly", "0.3", "Privacy policy",
      "How Your Social Dost, its Instagram DM assistant and TickDost handle data"),
 ]
+# The service landing pages built by build_pages.py
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build_pages import PAGES as _LANDING  # noqa: E402
+PAGES[1:1] = [(p["slug"], "monthly", "0.9", p["title"].split(" | ")[0], p["desc"]) for p in _LANDING]
 
 
 def serve():
@@ -111,6 +117,10 @@ def jsonld(products, faq):
             "areaServed": {"@type": "Country", "name": "India"},
         }
         prices = sorted(pl[1] for pl in p["plans"])
+        if p["id"] in PRIVATE_PRICES:
+            offers.append({"@type": "Offer", "itemOffered": service, "url": SITE + "#catalog",
+                           "description": "Early access. Ask on WhatsApp for pricing."})
+            continue
         if len(prices) > 1:
             offer = {"@type": "AggregateOffer", "lowPrice": prices[0], "highPrice": prices[-1],
                      "offerCount": len(prices), "priceCurrency": "INR"}
@@ -119,6 +129,7 @@ def jsonld(products, faq):
         offer.update({"itemOffered": service, "url": SITE + "#catalog", "description": "Plans: " + plans_text(p)})
         offers.append(offer)
     td = next((p for p in products if p["id"] == "tickdost"), None)
+    public = [p for p in products if p["id"] not in PRIVATE_PRICES]
     graph = [
         {
             "@type": "ProfessionalService",
@@ -134,7 +145,7 @@ def jsonld(products, faq):
             "image": SITE + "og.png",
             "telephone": "+91 97672 42478",
             "email": "yoursocialdost@gmail.com",
-            "priceRange": f"{rupees(min(low(p) for p in products))} – {rupees(max(max(pl[1] for pl in p['plans']) for p in products))}",
+            "priceRange": f"{rupees(min(low(p) for p in public))} – {rupees(max(max(pl[1] for pl in p['plans']) for p in public))}",
             "currenciesAccepted": "INR",
             "address": {"@type": "PostalAddress", "addressLocality": "Nalasopara East",
                         "addressRegion": "Maharashtra", "postalCode": "401209", "addressCountry": "IN"},
@@ -206,9 +217,6 @@ def jsonld(products, faq):
                            "for WhatsApp Web. Meta message charges are billed by Meta to the customer's own account.",
             "url": SITE + "#tickdost",
             "publisher": {"@id": org},
-            "offers": {"@type": "AggregateOffer", "priceCurrency": "INR",
-                       "lowPrice": low(td), "highPrice": max(pl[1] for pl in td["plans"]),
-                       "offerCount": len(td["plans"])},
         })
     body = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     return '<script type="application/ld+json">' + body.replace("</", "<\\/") + "</script>"
@@ -245,8 +253,8 @@ def llms_txt(products, faq):
         "",
     ]
     for p in products:
-        lines.append(f"- **{p['name']}** ({p['cat']}): {p['desc']} Includes: {', '.join(p['pts'])}. "
-                     f"Plans: {plans_text(p)}.")
+        price = "Early access: ask on WhatsApp for pricing" if p["id"] in PRIVATE_PRICES else "Plans: " + plans_text(p)
+        lines.append(f"- **{p['name']}** ({p['cat']}): {p['desc']} Includes: {', '.join(p['pts'])}. {price}.")
     lines += [
         "",
         "Prices are listed on the website as sample prices; final scope and price are confirmed on WhatsApp.",
