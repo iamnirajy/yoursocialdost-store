@@ -39,6 +39,7 @@ TickDost is Your Social Dost's own WhatsApp Business API inbox for Indian busine
 - [Digital Marketing Agency in Vasai-Virar](https://www.yoursocialdost.in/digital-marketing-agency-vasai-virar): Your Social Dost is a digital marketing agency in Vasai-Virar, based in Nalasopara East. Meta and Google Ads, WhatsApp funnels, posts, reels and websites for local businesses.
 - [Digital Marketing for Real Estate Agents & Builders](https://www.yoursocialdost.in/real-estate-digital-marketing): Digital marketing for real estate agents and builders in Mumbai and Vasai-Virar: Meta lead ads for projects, WhatsApp follow-ups, landing pages, creatives and reels.
 - [Instagram Comment to DM Automation in India](https://www.yoursocialdost.in/instagram-comment-to-dm): Instagram comment-to-DM automation: when someone comments your keyword on a reel or post, they get your link in their DMs instantly. Done-for-you setup by Your Social Dost.
+- [TickDost: WhatsApp Business API inbox](https://www.yoursocialdost.in/tickdost): TickDost homepage: team inbox, broadcasts, ad-lead tagging and early access
 - [Book a free 15-minute growth call](https://www.yoursocialdost.in/book): Pick a day and slot; Niraj WhatsApp-calls you
 - [Free explainer video prompt library](https://www.yoursocialdost.in/prompts): Prompts that turn a topic into an animated explainer video with Claude; 4 styles free, 16 in Pro
 - [Field notes](https://www.yoursocialdost.in/story): How Your Social Dost turns attention into enquiries for local brands

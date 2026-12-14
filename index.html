@@ -466,7 +466,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
       <button class="heart" type="button" data-fav="tickdost" aria-pressed="false" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
       <div class="meta"><b>Apps</b><span>3 plans</span></div>
       <h3>TickDost: WhatsApp API inbox</h3><p>Your own WhatsApp Business API inbox for team chats, broadcasts and templates.</p>
-      <div class="pr"><small>from </small>₹999<s>₹1,499</s></div>
+      <div class="pr">Early access<small> · price on WhatsApp</small></div>
       <div class="acts"><button class="cartadd" type="button" data-quick="tickdost" aria-label="Add to cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg></button><button class="buy" type="button" data-open="tickdost">Buy now →</button></div>
     </article><article class="card">
       <button class="art" type="button" data-open="posts" aria-label="View Social post pack"><svg class="ill" viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="240" height="150" fill="#161618"></rect><circle class="abg" cx="205" cy="128" r="70" fill="#CCFF00" opacity=".10"></circle><circle class="abg2" cx="20" cy="10" r="40" fill="#CCFF00" opacity=".06"></circle><g class="apop" style="animation-delay:0s"><rect x="58" y="12" width="38" height="38" rx="6" fill="#CCFF00"></rect><circle cx="77" cy="31" r="10" fill="#0D0D0B"></circle></g><g class="apop" style="animation-delay:0.15s"><rect x="100" y="12" width="38" height="38" rx="6" fill="#F5F2EA"></rect><rect x="108" y="22" width="22" height="5" rx="2" fill="#0D0D0B"></rect><rect x="108" y="31" width="14" height="4" rx="2" fill="#999"></rect></g><g class="apop" style="animation-delay:0.3s"><rect x="142" y="12" width="38" height="38" rx="6" fill="#ff8a5b"></rect><path d="M148 42l10-12 8 8 6-6 8 10z" fill="#0D0D0B"></path></g><g class="apop" style="animation-delay:0.44999999999999996s"><rect x="58" y="54" width="38" height="38" rx="6" fill="#7bd3ff"></rect><rect x="66" y="64" width="22" height="5" rx="2" fill="#0D0D0B"></rect><rect x="66" y="73" width="14" height="4" rx="2" fill="#999"></rect></g><g class="apop" style="animation-delay:0.6s"><rect x="100" y="54" width="38" height="38" rx="6" fill="#CCFF00"></rect><path d="M106 84l10-12 8 8 6-6 8 10z" fill="#0D0D0B"></path></g><g class="apop" style="animation-delay:0.75s"><rect x="142" y="54" width="38" height="38" rx="6" fill="#b9f18c"></rect><circle cx="161" cy="73" r="10" fill="#0D0D0B"></circle></g><g class="apop" style="animation-delay:0.8999999999999999s"><rect x="58" y="96" width="38" height="38" rx="6" fill="#F5F2EA"></rect><path d="M64 126l10-12 8 8 6-6 8 10z" fill="#0D0D0B"></path></g><g class="apop" style="animation-delay:1.05s"><rect x="100" y="96" width="38" height="38" rx="6" fill="#ff8a5b"></rect><circle cx="119" cy="115" r="10" fill="#0D0D0B"></circle></g><g class="apop" style="animation-delay:1.2s"><rect x="142" y="96" width="38" height="38" rx="6" fill="#CCFF00"></rect><rect x="150" y="106" width="22" height="5" rx="2" fill="#0D0D0B"></rect><rect x="150" y="115" width="14" height="4" rx="2" fill="#999"></rect></g></svg></button>
@@ -775,7 +775,7 @@ const PRODUCTS = [
   {id:"google",cat:"Ads",name:"Google Ads search campaign",desc:"Show up when nearby customers search for you.",pts:["Keyword research","Ad copy + extensions","Monthly management"],plans:[["1 month",6999],["3 months",18999]],unit:"/month",pop:7},
   {id:"gtm",cat:"Ads",name:"Tracking setup (GTM + Pixel)",desc:"Know which ads bring real leads and sales.",pts:["Google Tag Manager","Meta Pixel + conversions","Lead form tracking"],plans:[["One-time",2999]],pop:5},
   {id:"wafunnel",cat:"Automation",name:"WhatsApp funnel automation",desc:"Auto-reply, qualify and follow up with every lead.",pts:["Welcome + menu flow","Lead capture","Follow-up sequence"],plans:[["Starter flow",9999],["Full funnel",17999]],mrp:14999,badge:"Best value",pop:9},
-  {id:"tickdost",cat:"Apps",name:"TickDost: WhatsApp API inbox",desc:"Your own WhatsApp Business API inbox for team chats, broadcasts and templates.",pts:["Official Cloud API on your number","Team inbox + Chrome side panel","Broadcasts to opted-in contacts","Meta message charges billed to you by Meta"],plans:[["1 month",999],["3 months",2699],["12 months",9999]],mrp:1499,badge:"New app",pop:9},
+  {id:"tickdost",early:true,cat:"Apps",name:"TickDost: WhatsApp API inbox",desc:"Your own WhatsApp Business API inbox for team chats, broadcasts and templates.",pts:["Official Cloud API on your number","Team inbox + Chrome side panel","Broadcasts to opted-in contacts","Meta message charges billed to you by Meta"],plans:[["1 month",999],["3 months",2699],["12 months",9999]],mrp:1499,badge:"New app",pop:9},
   {id:"igdm",cat:"Automation",name:"Instagram comment-to-DM",desc:"Comment a keyword, get your link in DM instantly.",pts:["Keyword triggers","Custom DM message","Setup on one reel or post"],plans:[["One-time",3999]],pop:6},
   {id:"posts",cat:"Design",name:"Social post pack",desc:"Scroll-stopping posts and carousels in your brand style.",pts:["Captions included","2 revision rounds","Ready to post sizes"],plans:[["10 posts",2499],["20 posts",4499]],pop:8},
   {id:"festival",cat:"Design",name:"Festival post pack",desc:"Ready posts for the month's festivals and special days.",pts:["Up to 5 festival posts","Offer versions","Your logo + contact"],plans:[["1 month",1499]],unit:"/month",pop:6},
@@ -918,12 +918,14 @@ let cat="All", sort="pop", view=load("ysd-view","grid"), favOnly=false, cur=load
 let cart = load("ysd-cart2",{}), favs = load("ysd-favs",[]);
 if (typeof cart!=="object"||Array.isArray(cart)) cart={}; if(!Array.isArray(favs)) favs=[];
 const money = n => cur==="USD" ? "$"+(n/USD_RATE).toFixed(n/USD_RATE<100?2:0) : "₹"+n.toLocaleString("en-IN");
+// Early-access products (TickDost) show no public price; it is shared on WhatsApp.
+const pmoney = (p,n) => p.early ? "Early access" : money(n);
 // cart keys: id|planIndex
 const lineOf = k => { const [id,pi]=k.split("|"); const p=P(id); const pl=p&&p.plans[+pi]; return p&&pl?{p,pl,k}:null; };
 
 function marquee(){
   const a = PRODUCTS.slice(0,7), b = PRODUCTS.slice(7);
-  const chip = p => `<button class="mini" type="button" data-open="${p.id}"><span class="ic">${ART[p.id]}</span><span><b>${esc(p.name)}</b><small>${money(from(p))}${p.badge?`<em>${esc(p.badge)}</em>`:""}</small></span></button>`;
+  const chip = p => `<button class="mini" type="button" data-open="${p.id}"><span class="ic">${ART[p.id]}</span><span><b>${esc(p.name)}</b><small>${pmoney(p,from(p))}${p.badge?`<em>${esc(p.badge)}</em>`:""}</small></span></button>`;
   $("#row1").innerHTML = [...a,...a].map(chip).join("");
   $("#row2").innerHTML = [...b,...b].map(chip).join("");
 }
@@ -943,32 +945,34 @@ function renderGrid(){
       <button class="heart" type="button" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Save to favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
       <div class="meta"><b>${esc(p.cat)}</b><span>${p.plans.length>1?p.plans.length+" plans":esc(p.plans[0][0])}</span></div>
       <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-      <div class="pr"><small>from </small>${money(from(p))}${p.unit?`<small>${esc(p.unit)}</small>`:""}${p.mrp?`<s>${money(p.mrp)}</s>`:""}</div>
+      <div class="pr">${p.early?`Early access<small> · price on WhatsApp</small>`:`<small>from </small>${money(from(p))}${p.unit?`<small>${esc(p.unit)}</small>`:""}${p.mrp?`<s>${money(p.mrp)}</s>`:""}`}</div>
       <div class="acts"><button class="cartadd${inCart?" in":""}" type="button" data-quick="${p.id}" aria-label="Add to cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></button><button class="buy" type="button" data-open="${p.id}">Buy now →</button></div>
     </article>`;}).join("") : `<div class="empty">${favOnly?"No favorites yet. Tap the heart on any package to save it.":"Nothing here yet."}</div>`;
 }
-function total(){ return Object.keys(cart).reduce((s,k)=>{const l=lineOf(k);return s+(l?l.pl[1]*cart[k]:0);},0); }
+const hasEarly = () => Object.keys(cart).some(k=>{const l=lineOf(k);return l&&l.p.early;});
+const totalText = () => money(total())+(hasEarly()?" + early-access price":"");
+function total(){ return Object.keys(cart).reduce((s,k)=>{const l=lineOf(k);return s+(l&&!l.p.early?l.pl[1]*cart[k]:0);},0); }
 function orderText(){
-  const lines = Object.keys(cart).map(k=>{const l=lineOf(k);return `• ${cart[k]} × ${l.p.name} (${l.pl[0]}) — ${money(l.pl[1]*cart[k])}`;});
+  const lines = Object.keys(cart).map(k=>{const l=lineOf(k);return `• ${cart[k]} × ${l.p.name} (${l.pl[0]}) — ${l.p.early?"early-access price, please share":money(l.pl[1]*cart[k])}`;});
   const note = $("#biz").value.trim();
   const nm = $("#cname") ? $("#cname").value.trim() : "";
-  return `Hi Your Social Dost! I'd like to order:\n${lines.join("\n")}\nTotal: ${money(total())}${nm?`\n\nName: ${nm}`:""}${note?`${nm?"\n":"\n\n"}Business / note: ${note}`:""}`;
+  return `Hi Your Social Dost! I'd like to order:\n${lines.join("\n")}\nTotal: ${totalText()}${nm?`\n\nName: ${nm}`:""}${note?`${nm?"\n":"\n\n"}Business / note: ${note}`:""}`;
 }
 function renderCart(){
   for (const k of Object.keys(cart)) if(!lineOf(k)||cart[k]<=0) delete cart[k];
   const ks = Object.keys(cart);
   $("#count").textContent = ks.reduce((s,k)=>s+cart[k],0);
   $("#items").innerHTML = ks.length ? ks.map(k=>{const l=lineOf(k);return `<div class="it">
-      <b>${esc(l.p.name)}<br><span class="note">${esc(l.pl[0])}</span></b><span class="p">${money(l.pl[1]*cart[k])}</span>
+      <b>${esc(l.p.name)}<br><span class="note">${esc(l.pl[0])}</span></b><span class="p">${l.p.early?"Price on WhatsApp":money(l.pl[1]*cart[k])}</span>
       <div class="qty"><button type="button" data-d="-1" data-k="${k}" aria-label="Decrease">−</button><span>${cart[k]}</span><button type="button" data-d="1" data-k="${k}" aria-label="Increase">+</button></div>
       <button type="button" class="rm" data-rm="${k}">Remove</button></div>`;}).join("") : `<div class="empty" style="margin-top:16px">Your cart is empty. Add a package to get started.</div>`;
-  $("#total").textContent = money(total());
+  $("#total").textContent = totalText();
   $("#waBtn").href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderText())}` : "https://instagram.com/yoursocialdost";
   $("#waBtn").textContent = WHATSAPP ? "Order on WhatsApp" : "Send order via Instagram DM";
   store("ysd-cart2",cart);
   if(window.__ready){ crossSell(); renderHint(); }
   const n=ks.reduce((s,k)=>s+cart[k],0); $("#sbar").classList.toggle("on",n>0); document.body.classList.toggle("has-bar",n>0);
-  $("#sbN").textContent=n+(n>1?" items":" item"); $("#sbT").textContent=money(total());
+  $("#sbN").textContent=n+(n>1?" items":" item"); $("#sbT").textContent=totalText();
 }
 function addToCart(id,pi=0){ const k=id+"|"+pi; cart[k]=(cart[k]||0)+1; renderCart(); renderGrid(); const c=$("#openCart"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); mood("happy jump"); tip(`Nice pick! ${P(id).name} is in your cart. Open the cart when you're ready.`,4500,true); }
 function renderAll(){ marquee(); renderGrid(); renderCart(); }
@@ -982,8 +986,8 @@ function openProduct(id){
   const draw=()=>{ $("#pm").innerHTML = `<div class="mhero"><button class="x" data-close aria-label="Close">×</button><div class="mart">${ART[p.id]}</div><div style="font-size:13px;font-weight:600;margin-top:12px">${esc(p.cat)}</div><h2 id="pmTitle">${esc(p.name)}</h2></div>
     <div class="mbody"><p style="margin:0">${esc(p.desc)}</p><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <div class="eyebrow" style="margin:4px 0 0">Choose a plan</div>
-    <div class="opts">${p.plans.map((pl,i)=>`<button type="button" class="opt" data-pl="${i}" aria-pressed="${i===sel}"><span>${esc(pl[0])}</span><b>${money(pl[1])}</b></button>`).join("")}</div>
-    <button class="buy" type="button" id="pmAdd" style="height:48px">Add to cart · ${money(p.plans[sel][1])}</button>
+    <div class="opts">${p.plans.map((pl,i)=>`<button type="button" class="opt" data-pl="${i}" aria-pressed="${i===sel}"><span>${esc(pl[0])}</span><b>${p.early?"":money(pl[1])}</b></button>`).join("")}</div>
+    <button class="buy" type="button" id="pmAdd" style="height:48px">${p.early?"Add to cart · price on WhatsApp":`Add to cart · ${money(p.plans[sel][1])}`}</button>
     ${p.id==="prompts"?`<a class="ghost" href="/prompts" style="display:flex;justify-content:center;align-items:center;min-height:46px;text-decoration:none">Try 4 styles free →</a>`:""}
     ${from(p)>=5000?`<a class="wa" style="min-height:46px" href="${callLink(p.name)}">Not sure? Book a free 15-min call</a>`:""}<div class="share"><button class="ghost" style="flex:1" type="button" id="pmNow">Add &amp; checkout</button><button class="ghost" style="flex:1" type="button" id="pmShare">Copy link</button></div></div>`; };
   draw(); show($("#pm"));
@@ -995,7 +999,7 @@ function openProduct(id){
 }
 function search(){ const t=$("#sq").value.trim().toLowerCase();
   const r = PRODUCTS.filter(p=>!t||(p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(t));
-  $("#sres").innerHTML = r.length ? r.map(p=>`<button type="button" data-open="${p.id}"><span><b>${esc(p.name)}</b><br><span class="note">${esc(p.cat)}</span></span><b>${money(from(p))}</b></button>`).join("") : `<div class="empty">No match. Try "ads", "reel" or "website".</div>`; }
+  $("#sres").innerHTML = r.length ? r.map(p=>`<button type="button" data-open="${p.id}"><span><b>${esc(p.name)}</b><br><span class="note">${esc(p.cat)}</span></span><b>${pmoney(p,from(p))}</b></button>`).join("") : `<div class="empty">No match. Try "ads", "reel" or "website".</div>`; }
 
 // ===== Customer accounts (Supabase) =====
 // Paste these from Supabase → Project Settings → API. The anon key is safe to publish; Row Level Security protects data.
@@ -1167,7 +1171,7 @@ let idleT, idleDone=false; const resetIdle=()=>{ if(idleDone) return; clearTimeo
 let hoverT, seen=new Set();
 if(matchMedia("(hover:hover)").matches) $("#grid").addEventListener("pointerover", e=>{ const c=e.target.closest(".card"); if(!c) return; clearTimeout(hoverT);
   hoverT=setTimeout(()=>{ const id=c.querySelector("[data-open]").dataset.open, p=P(id); if(seen.has(id)||seen.size>=2||Date.now()-lastTip<8000) return; seen.add(id);
-    tip(`${p.name}: ${p.pts[0].toLowerCase()} and more. Starts at ${money(from(p))}.`); },900); });
+    tip(`${p.name}: ${p.pts[0].toLowerCase()} and more. ${p.early?"In early access: ask us on WhatsApp for the price.":`Starts at ${money(from(p))}.`}`); },900); });
 new IntersectionObserver((en,o)=>{ if(en[0].isIntersecting){ o.disconnect(); setTimeout(()=>tip("Tap the heart to save packages, or switch to list view to compare."),600); } },{threshold:.3}).observe($("#catalog"));
 
 // chat
@@ -1175,7 +1179,7 @@ const callLink = (topic) => "/book?src=" + (topic ? "site_package" : "site");   
 const contactLink = () => `<a class="wa" style="min-height:40px;padding:0 14px;border-radius:999px;font-size:13px;max-width:94%" href="${WHATSAPP?"https://wa.me/"+WHATSAPP:"https://instagram.com/yoursocialdost"}">${WHATSAPP?"Chat on WhatsApp":"DM us on Instagram"}</a>`;
 function say(t,me){ const d=document.createElement("div"); d.className="bub"+(me?" me":""); d.textContent=t; $("#msgs").appendChild(d); $("#msgs").scrollTop=1e6; return d; }
 function addHTML(h){ $("#msgs").insertAdjacentHTML("beforeend",h); $("#msgs").scrollTop=1e6; }
-const pcard = id => { const p=P(id); return `<div class="pc"><span class="pt">${ART[p.id]}</span><b>${esc(p.name)}</b><span class="pp">${money(from(p))}</span><div><button type="button" data-open="${p.id}">View</button><button type="button" class="add2" data-quick="${p.id}">Add to cart</button></div></div>`; };
+const pcard = id => { const p=P(id); return `<div class="pc"><span class="pt">${ART[p.id]}</span><b>${esc(p.name)}</b><span class="pp">${pmoney(p,from(p))}</span><div><button type="button" data-open="${p.id}">View</button><button type="button" class="add2" data-quick="${p.id}">Add to cart</button></div></div>`; };
 let busy=false;
 function botSay(text, ids=[], extra=""){ busy=true; const t=document.createElement("div"); t.className="bub typing"; t.innerHTML="<i></i><i></i><i></i>"; $("#msgs").appendChild(t); $("#msgs").scrollTop=1e6;
   setTimeout(()=>{ t.remove(); say(text); if(ids.length) addHTML(ids.map(pcard).join("")); if(extra) addHTML(extra); busy=false; }, 550+Math.min(900,text.length*8)); }
@@ -1189,7 +1193,7 @@ const RULES = [
   [/lead|customer|enquir|sale|client|grahak|order/i,"For more customers, ads plus a page that converts work best together, and a WhatsApp funnel makes sure no lead goes cold:",["meta","landing","wafunnel"]],
   [/insta|follower|reel|video|content|youtube|viral/i,"To grow on Instagram, consistent reels win. These help most:",["reels","motion","igdm"]],
   [/web|site|landing|page/i,"Running ads? A landing page is enough. Want a full online home? Go for the business website:",["landing","site"]],
-  [/tickdost|whats ?app api|api inbox|broadcast|team inbox|aisensy|wati|interakt/i,"TickDost is our own WhatsApp API inbox: team chats, broadcasts and templates on your own number. Plans start at ₹999 a month:",["tickdost"],0,"#tickdost"],
+  [/tickdost|whats ?app api|api inbox|broadcast|team inbox|aisensy|wati|interakt/i,"TickDost is our own WhatsApp API inbox: team chats, broadcasts and templates on your own number. It's in early access: ask us on WhatsApp for the early-access price.",["tickdost"],0,"#tickdost"],
   [/whats ?app|automat|dm|auto.?reply|chatbot/i,"Automation saves hours and replies to leads instantly:",["wafunnel","tickdost","igdm"]],
   [/google|search|seo|track|pixel|gtm/i,"Get found on Google and track what's working:",["google","gtm"]],
   [/logo|brand|design|post|festival|diwali|holi|creative/i,"Here's what fits for design:",["posts","festival","brand"]],

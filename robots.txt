@@ -4,7 +4,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /tickdost
+Allow: /tickdost$
+Allow: /tickdost/_next/
+Disallow: /tickdost/
 
 # AI search and assistant crawlers: same rules, listed so they're explicit.
 User-agent: GPTBot
@@ -21,6 +23,8 @@ User-agent: Meta-ExternalAgent
 User-agent: CCBot
 Allow: /
 Disallow: /admin
-Disallow: /tickdost
+Allow: /tickdost$
+Allow: /tickdost/_next/
+Disallow: /tickdost/
 
 Sitemap: https://www.yoursocialdost.in/sitemap.xml

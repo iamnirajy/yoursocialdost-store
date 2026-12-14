@@ -32,6 +32,8 @@ PRIVATE_PRICES = {"tickdost"}  # products whose prices stay off structured data 
 PAGES = [  # path, change frequency, priority, title, what it is
     ("", "weekly", "1.0", "Your Social Dost: digital marketing packages",
      "Services, prices, TickDost, lead estimator, portfolio and FAQ"),
+    ("tickdost", "weekly", "0.9", "TickDost: WhatsApp Business API inbox",
+     "TickDost homepage: team inbox, broadcasts, ad-lead tagging and early access"),
     ("book", "monthly", "0.8", "Book a free 15-minute growth call",
      "Pick a day and slot; Niraj WhatsApp-calls you"),
     ("prompts", "monthly", "0.7", "Free explainer video prompt library",
