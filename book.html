@@ -1,16 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book a free growth call · Your Social Dost</title>
-<meta name="description" content="Pick a day and a 15-minute slot. Niraj from Your Social Dost will WhatsApp-call you to talk about growing your business.">
+<title>Book a Free 15-Minute Marketing Call | Your Social Dost</title>
+<meta name="description" content="Book a free 15-minute growth call with Niraj from Your Social Dost, a digital marketing agency in Vasai-Virar, Mumbai. Pick a day and slot and get a WhatsApp call.">
+<link rel="canonical" href="https://www.yoursocialdost.in/book">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Your Social Dost">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://www.yoursocialdost.in/book">
 <meta property="og:title" content="Book a free 15-min growth call">
 <meta property="og:description" content="Pick your day and time. Niraj will WhatsApp-call you.">
-<meta property="og:image" content="https://yoursocialdost.vercel.app/og.png">
+<meta property="og:image" content="https://www.yoursocialdost.in/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.yoursocialdost.in/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.yoursocialdost.in/book#webpage","url":"https://www.yoursocialdost.in/book","name":"Book a Free 15-Minute Marketing Call | Your Social Dost","description":"Book a free 15-minute growth call with Your Social Dost.","inLanguage":"en-IN","isPartOf":{"@id":"https://www.yoursocialdost.in/#website"},"publisher":{"@id":"https://www.yoursocialdost.in/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.yoursocialdost.in/"},{"@type":"ListItem","position":2,"name":"Book a free call","item":"https://www.yoursocialdost.in/book"}]}]}</script>
 <meta name="theme-color" content="#0D0D0B">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,700..800&display=swap" rel="stylesheet">
@@ -281,7 +291,7 @@ function showDone(ms, name, num) {
   $("#ticket").innerHTML = `<div><span>When</span><strong>${fmtLong(ms)}</strong></div><div><span>Call on</span><strong>WhatsApp ${num.startsWith('91')&&num.length===12?'+91 '+num.slice(2,7)+' '+num.slice(7):'+'+num}</strong></div><div><span>Name</span><strong>${esc(name)}</strong></div><div><span>Length</span><strong>15 min</strong></div>`;
   const z = t => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Growth call with Your Social Dost") +
-    "&dates=" + z(ms) + "/" + z(ms + 15 * 60000) + "&details=" + encodeURIComponent("Niraj will WhatsApp-call you. Book again: https://yoursocialdost.vercel.app/book");
+    "&dates=" + z(ms) + "/" + z(ms + 15 * 60000) + "&details=" + encodeURIComponent("Niraj will WhatsApp-call you. Book again: https://www.yoursocialdost.in/book");
   if (WHATSAPP) {
     const b = $("#waBtn"); b.classList.remove("hide");
     b.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hi Niraj! I've booked a growth call for ${fmtLong(ms)}. My name is ${name}.`);

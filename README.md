@@ -13,3 +13,14 @@ Prices, plans and the WhatsApp number are set at the top of the script in `index
   forwards `/tickdost` to the separate TickDost Vercel project at https://tickdost.vercel.app.
 - It uses this same Supabase project and login. Its tables all start with `td_` (setup SQL lives in the TickDost repo).
 - Marking a TickDost order **Delivered** in /admin switches the customer's plan on for the months they bought.
+
+## SEO and AI search
+
+Search engines and AI crawlers mostly read raw HTML, but the catalogue, portfolio and FAQ are drawn by JavaScript. `scripts/seo_sync.py` writes HTML copies of them into `index.html` (between the `seo:*` comments), rebuilds the JSON-LD structured data, `llms.txt` and `sitemap.xml`.
+
+After changing `PRODUCTS`, `WORK` or `FAQ` in `index.html`, run:
+
+    pip install playwright && python -m playwright install chromium
+    python3 scripts/seo_sync.py
+
+`robots.txt` welcomes search and AI crawlers and keeps `/admin` and `/tickdost` out. Every page has a canonical URL on https://www.yoursocialdost.in.

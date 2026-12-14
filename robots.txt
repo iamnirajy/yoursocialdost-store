@@ -1,0 +1,26 @@
+# Your Social Dost: search engines and AI assistants are welcome to read this site.
+# A summary for AI assistants is at https://www.yoursocialdost.in/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /tickdost
+
+# AI search and assistant crawlers: same rules, listed so they're explicit.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /tickdost
+
+Sitemap: https://www.yoursocialdost.in/sitemap.xml
