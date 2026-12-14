@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Receipt · Your Social Dost</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--ink:#0D0D0B;--mute:#6b6b63;--line:#e3e1d8;--fd:"New York",ui-serif,"Source Serif 4",Georgia,serif;--ft:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#efede6;color:var(--ink);font:15px/1.5 var(--ft)}
+.bar{max-width:760px;margin:20px auto 0;padding:0 16px;display:flex;gap:10px;justify-content:flex-end}
+.bar button,.bar a{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px var(--ft);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.bar button{background:#0D0D0B;color:#CCFF00;border-color:#0D0D0B}
+.paper{max-width:760px;margin:12px auto 40px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:40px 44px}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.brand{font:700 30px var(--fd)}.brand span{color:#7a9a00}
+.from{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.55}
+.doc{text-align:right}.doc h1{font:600 24px var(--fd);margin:0}
+.doc .paid{display:inline-block;margin-top:8px;background:#CCFF00;color:#0D0D0B;font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.meta h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.meta p{margin:0}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);padding:8px 6px}
+td{padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.r{text-align:right;white-space:nowrap}
+.total td{border-bottom:0;font-weight:800;font-size:18px;padding-top:16px}
+.note{margin-top:26px;font-size:12.5px;color:var(--mute);line-height:1.6}
+.msg{max-width:520px;margin:80px auto;text-align:center;font-size:16px}
+@media (max-width:600px){.paper{padding:24px 18px;border-radius:0;border-left:0;border-right:0}.top{flex-direction:column}.doc{text-align:left}.meta{grid-template-columns:1fr}}
+@media print{body{background:#fff}.bar{display:none}.paper{border:0;margin:0;max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="/">Store</a><button type="button" onclick="print()">Print / Save as PDF</button></div>
+<div id="out"><p class="msg">Loading receipt…</p></div>
+<script>
+/* Receipt for a paid order: /receipt?o=<order id>. The order id is long and random;
+   only someone given this link (the customer, or the owner from admin) can open it. */
+const SB = "https://kicfxjxauadhbeqaiqpx.supabase.co";
+const KEY = "sb_publishable_ZjIxvMuRnUQVftAm0HppWw_fNaFWsXi";
+const o = new URLSearchParams(location.search).get("o") || "";
+const out = document.getElementById("out");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const when = d => new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+const METHODS = { upi: "UPI", credit_card: "Credit card", debit_card: "Debit card", net_banking: "Netbanking", wallet: "Wallet", pay_later: "Pay later", cardless_emi: "EMI", credit_card_emi: "Card EMI", debit_card_emi: "Card EMI", prepaid_card: "Prepaid card" };
+
+(async () => {
+  if (!/^[A-Za-z0-9_-]{3,45}$/.test(o)) { out.innerHTML = `<p class="msg">Receipt not found. Please use the receipt link from your payment page.</p>`; return; }
+  let d = null;
+  try {
+    const r = await fetch(SB + "/rest/v1/rpc/receipt_get", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: o }) });
+    d = await r.json();
+  } catch (e) { out.innerHTML = `<p class="msg">Couldn't load the receipt. Check your internet and refresh.</p>`; return; }
+  if (!d || !d.order) { out.innerHTML = `<p class="msg">Receipt not found. It appears here once the payment is confirmed.</p>`; return; }
+  const ord = d.order, b = d.biz || {};
+  document.title = `Receipt ${ord.receipt_no} · Your Social Dost`;
+  const rows = (ord.items || []).map(i => `<tr><td><b>${esc(i.name)}</b>${i.plan ? `<br><span style="color:var(--mute)">${esc(i.plan)}</span>` : ""}</td>
+    <td class="r">${esc(i.qty || 1)}</td><td class="r">${inr(i.price)}</td><td class="r">${inr((+i.price || 0) * (+i.qty || 1))}</td></tr>`).join("");
+  out.innerHTML = `<div class="paper">
+    <div class="top">
+      <div><div class="brand">dost<span>.</span></div>
+        <div class="from"><b style="color:var(--ink)">${esc(b.legal_name || "Your Social Dost")}</b><br>${esc(b.address || "")}<br>${esc(b.email || "")} · ${esc(b.phone || "")}${b.gstin ? `<br>GSTIN: ${esc(b.gstin)}` : ""}</div></div>
+      <div class="doc"><h1>Payment receipt</h1><div style="margin-top:4px">${esc(ord.receipt_no)}</div><span class="paid">PAID</span></div>
+    </div>
+    <div class="meta">
+      <div><h3>Billed to</h3><p><b>${esc(ord.name || "Customer")}</b><br>${esc(ord.email || "")}${ord.phone ? `<br>+91 ${esc(ord.phone)}` : ""}</p></div>
+      <div><h3>Payment</h3><p>${esc(when(ord.paid_at))}<br>${esc(METHODS[String(ord.method || "").toLowerCase()] || ord.method || "Online")} via Cashfree Payments${ord.cf_payment_id ? `<br><span style="color:var(--mute)">Ref ${esc(ord.cf_payment_id)}</span>` : ""}<br><span style="color:var(--mute)">Order ${esc(ord.id)}</span></p></div>
+    </div>
+    <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead>
+      <tbody>${rows}<tr class="total"><td colspan="3">Total paid</td><td class="r">${inr(ord.amount)}</td></tr></tbody></table>
+    ${ord.note ? `<p class="note"><b>Note:</b> ${esc(ord.note)}</p>` : ""}
+    <p class="note">Thank you for your business. Ad spend, where relevant, is paid by you directly to Meta or Google and isn't part of this amount.
+      Questions about this receipt: ${esc(b.email || "yoursocialdost@gmail.com")}. Refunds follow our policy at yoursocialdost.in/refunds.</p>
+  </div>`;
+})();
+</script>
+</body>
+</html>

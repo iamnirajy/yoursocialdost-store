@@ -1,0 +1,203 @@
+{
+ "updated": "2026-12-15",
+ "currency": "INR",
+ "products": [
+  {
+   "id": "meta",
+   "name": "Meta Ads management",
+   "early": false,
+   "plans": [
+    [
+     "1 month",
+     7999
+    ],
+    [
+     "3 months",
+     21999
+    ]
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google Ads search campaign",
+   "early": false,
+   "plans": [
+    [
+     "1 month",
+     6999
+    ],
+    [
+     "3 months",
+     18999
+    ]
+   ]
+  },
+  {
+   "id": "gtm",
+   "name": "Tracking setup (GTM + Pixel)",
+   "early": false,
+   "plans": [
+    [
+     "One-time",
+     2999
+    ]
+   ]
+  },
+  {
+   "id": "wafunnel",
+   "name": "WhatsApp funnel automation",
+   "early": false,
+   "plans": [
+    [
+     "Starter flow",
+     9999
+    ],
+    [
+     "Full funnel",
+     17999
+    ]
+   ]
+  },
+  {
+   "id": "tickdost",
+   "name": "TickDost: WhatsApp API inbox",
+   "early": true,
+   "plans": [
+    [
+     "1 month",
+     null
+    ],
+    [
+     "3 months",
+     null
+    ],
+    [
+     "12 months",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "igdm",
+   "name": "Instagram comment-to-DM",
+   "early": false,
+   "plans": [
+    [
+     "One-time",
+     3999
+    ]
+   ]
+  },
+  {
+   "id": "posts",
+   "name": "Social post pack",
+   "early": false,
+   "plans": [
+    [
+     "10 posts",
+     2499
+    ],
+    [
+     "20 posts",
+     4499
+    ]
+   ]
+  },
+  {
+   "id": "festival",
+   "name": "Festival post pack",
+   "early": false,
+   "plans": [
+    [
+     "1 month",
+     1499
+    ]
+   ]
+  },
+  {
+   "id": "brand",
+   "name": "Brand identity kit",
+   "early": false,
+   "plans": [
+    [
+     "Full kit",
+     7999
+    ]
+   ]
+  },
+  {
+   "id": "reels",
+   "name": "Reel editing pack",
+   "early": false,
+   "plans": [
+    [
+     "5 reels",
+     2999
+    ],
+    [
+     "10 reels",
+     5499
+    ]
+   ]
+  },
+  {
+   "id": "motion",
+   "name": "Premium motion reel",
+   "early": false,
+   "plans": [
+    [
+     "1 reel",
+     4999
+    ],
+    [
+     "4 reels",
+     17999
+    ]
+   ]
+  },
+  {
+   "id": "explainer",
+   "name": "Animated explainer video",
+   "early": false,
+   "plans": [
+    [
+     "Up to 90 sec",
+     9999
+    ]
+   ]
+  },
+  {
+   "id": "landing",
+   "name": "Landing page",
+   "early": false,
+   "plans": [
+    [
+     "One page",
+     5999
+    ]
+   ]
+  },
+  {
+   "id": "site",
+   "name": "Business website",
+   "early": false,
+   "plans": [
+    [
+     "Up to 5 pages",
+     14999
+    ]
+   ]
+  },
+  {
+   "id": "prompts",
+   "name": "Explainer video prompt library",
+   "early": false,
+   "plans": [
+    [
+     "Lifetime",
+     499
+    ]
+   ]
+  }
+ ]
+}

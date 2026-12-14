@@ -1,0 +1,29 @@
+/* Shared look for /pay and /paid (dost. brand, dark). */
+:root{color-scheme:dark;--bg:#0D0D0B;--card:#171714;--ink:#F5F2EA;--mute:#A3A39A;--line:#33332E;--y:#CCFF00;--pink:#FF3D9A;--wa:#1FAA59;
+--fd:"New York",ui-serif,"Source Serif 4",Georgia,serif;--ft:"SF Pro Text",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ft);min-height:100dvh}
+main{max-width:520px;margin:0 auto;padding:32px 20px 60px;display:grid;gap:18px}
+a{color:var(--y)}
+.logo{font:700 24px var(--fd);text-decoration:none;color:var(--ink)}.logo span{color:var(--y)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;display:grid;gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+h1{font:600 30px/1.15 var(--fd);margin:0}
+.amt{font:700 40px/1 var(--ft);letter-spacing:-.02em}
+.mute{color:var(--mute)}.small{font-size:13px}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#0f0f0d;color:var(--ink);font-size:16px}
+input:focus{outline:2px solid var(--y);outline-offset:1px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--y);color:#0D0D0B;font:700 17px var(--ft);text-decoration:none;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600;min-height:48px;font-size:15px}
+.btn.wa{background:var(--wa);color:#fff}
+.err{color:#ff8a8a;font-size:14px;margin:0}
+.test{background:var(--pink);color:#0D0D0B;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;text-align:center}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--y);display:grid;place-items:center}
+.tick.bad{background:#ff8a8a}.tick.wait{background:var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.row b{text-align:right}
+.foot{font-size:13px;color:var(--mute);text-align:center}
+.foot a{color:var(--mute);margin:0 6px}
+@media (prefers-reduced-motion:no-preference){.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}

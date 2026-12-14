@@ -40,6 +40,12 @@ PAGES = [  # path, change frequency, priority, title, what it is
      "Prompts that turn a topic into an animated explainer video with Claude; 4 styles free, 16 in Pro"),
     ("story", "monthly", "0.6", "Field notes",
      "How Your Social Dost turns attention into enquiries for local brands"),
+    ("contact", "yearly", "0.5", "Contact Your Social Dost",
+     "WhatsApp, email, address and working hours"),
+    ("terms", "yearly", "0.3", "Terms of service",
+     "How orders, online payments, delivery and revisions work"),
+    ("refunds", "yearly", "0.3", "Refund and cancellation policy",
+     "When you can cancel, how refunds work and how long they take"),
     ("privacy", "yearly", "0.3", "Privacy policy",
      "How Your Social Dost, its Instagram DM assistant and TickDost handle data"),
 ]
@@ -299,6 +305,19 @@ def sitemap():
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
 
 
+def catalog(products):
+    """Prices the payment server charges. Built from PRODUCTS so the store and checkout never
+    disagree. Early-access products keep their prices private and can't be paid from the cart."""
+    out = []
+    for p in products:
+        early = bool(p.get("early"))
+        out.append({
+            "id": p["id"], "name": p["name"], "early": early,
+            "plans": [[pl[0], None if early else int(pl[1])] for pl in p["plans"]],
+        })
+    return json.dumps({"updated": TODAY, "currency": "INR", "products": out}, ensure_ascii=False, indent=1) + "\n"
+
+
 def main():
     data = read_page()
     products, faq = data["products"], data["faq"]
@@ -310,7 +329,8 @@ def main():
     INDEX.write_text(src, encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(products, faq), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
-    print(f"Updated index.html ({len(products)} services, {len(faq)} FAQs), llms.txt and sitemap.xml")
+    (ROOT / "catalog.json").write_text(catalog(products), encoding="utf-8")
+    print(f"Updated index.html ({len(products)} services, {len(faq)} FAQs), llms.txt, sitemap.xml and catalog.json")
 
 
 if __name__ == "__main__":

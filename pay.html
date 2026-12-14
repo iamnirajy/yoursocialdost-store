@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pay · Your Social Dost</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/pay.css">
+<script src="/pay.js" defer></script>
+</head>
+<body>
+<main>
+<a class="logo" href="/">dost<span>.</span></a>
+<div id="test" class="test" hidden>TEST MODE: no real money moves</div>
+<section class="card" id="card" aria-live="polite"><p class="mute">Loading your payment…</p></section>
+<p class="foot">Secure payment by Cashfree · UPI, cards, netbanking<br><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></p>
+</main>
+<script>
+/* Private payment link from Your Social Dost: /pay?l=<link id>. The link is created in admin;
+   the price, and the email TickDost is switched on for, are fixed by the link. */
+const SB = "https://kicfxjxauadhbeqaiqpx.supabase.co";
+const KEY = "sb_publishable_ZjIxvMuRnUQVftAm0HppWw_fNaFWsXi";
+const WA = "919767242478";
+const id = new URLSearchParams(location.search).get("l") || "";
+const card = document.getElementById("card");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const digits = s => { let d = String(s || "").replace(/\D/g, ""); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); if (d.length === 11 && d.startsWith("0")) d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
+
+function stop(title, text, btn) {
+  card.innerHTML = `<h1>${esc(title)}</h1><p class="mute" style="margin:0">${text}</p>${btn || ""}`;
+}
+
+async function load() {
+  fetch(SB + "/functions/v1/pay").then(r => r.json()).then(h => { if (h && h.mode !== "production") document.getElementById("test").hidden = false; }).catch(() => {});
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return stop("Link not found", "This payment link isn't complete. Please open the exact link we sent you.",
+      `<a class="btn wa" href="${waLink("Hi! My payment link isn't opening.")}">Message us on WhatsApp</a>`);
+  }
+  let l = null;
+  try {
+    const r = await fetch(SB + "/rest/v1/rpc/pay_link_public", {
+      method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_id: id })
+    });
+    const rows = await r.json(); l = Array.isArray(rows) ? rows[0] : null;
+  } catch (e) {
+    return stop("Couldn't load", "Check your internet connection and refresh this page.");
+  }
+  if (!l) return stop("Link not found", "This payment link doesn't exist. Please message us for a new one.",
+    `<a class="btn wa" href="${waLink("Hi! My payment link isn't working.")}">Message us on WhatsApp</a>`);
+  if (l.status === "paid") return stop("Already paid", `This link has been paid. Thank you${l.name ? ", " + esc(l.name.split(" ")[0]) : ""}!`,
+    l.td_months ? `<a class="btn" href="/tickdost/login">Open TickDost</a>` : `<a class="btn ghost" href="/">Back to the store</a>`);
+  if (l.status !== "open") return stop("Link cancelled", "This payment link was cancelled. Message us and we'll send you a new one.",
+    `<a class="btn wa" href="${waLink("Hi! My payment link was cancelled. Can you send a new one?")}">Message us on WhatsApp</a>`);
+
+  card.innerHTML = `
+    <div class="eyebrow">Payment to Your Social Dost</div>
+    <h1>${esc(l.title)}</h1>
+    <div class="amt">${inr(l.amount)}</div>
+    ${l.td_months ? `<p class="mute" style="margin:0">TickDost switches on for <b style="color:var(--ink)">${esc(l.email_hint)}</b> the moment you pay. Log in to TickDost with that email.</p>`
+                  : `<p class="mute" style="margin:0">For ${esc(l.email_hint)}. Your receipt opens right after you pay.</p>`}
+    <form id="f" style="display:grid;gap:12px" novalidate>
+      <label>Your name<input id="nm" autocomplete="name" maxlength="80" value="${esc(l.name || "")}"></label>
+      <label>WhatsApp number<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10-digit mobile" value="${esc(l.phone || "")}"></label>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn" id="go" type="submit">Pay ${inr(l.amount)}</button>
+    </form>
+    <a class="small" href="${waLink("Hi! I have a question about my payment link: " + l.title)}">Questions? Ask on WhatsApp</a>`;
+
+  document.getElementById("f").addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = document.getElementById("err"), go = document.getElementById("go");
+    const phone = digits(document.getElementById("ph").value);
+    if (!phone) { err.textContent = "Enter your 10-digit WhatsApp number."; err.hidden = false; document.getElementById("ph").focus(); return; }
+    err.hidden = true; go.disabled = true; go.textContent = "Opening secure payment…";
+    try {
+      await window.ysdPay.start("link", { link: id, name: document.getElementById("nm").value.trim(), phone });
+    } catch (x) {
+      err.textContent = x.message || "Payment couldn't start. Please try again."; err.hidden = false;
+    }
+    go.disabled = false; go.textContent = "Pay " + inr(l.amount);
+  });
+}
+load();
+</script>
+</body>
+</html>

@@ -13,20 +13,57 @@
     {
       "source": "/(llms.txt|robots.txt)",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/admin(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(pay|paid|receipt)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/catalog.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
       ]
     }
   ],
   "redirects": [
     {
       "source": "/:path((?!tickdost/api(?:/|$)).*)",
-      "has": [{ "type": "host", "value": "yoursocialdost.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "yoursocialdost.vercel.app"
+        }
+      ],
       "destination": "https://www.yoursocialdost.in/:path",
       "permanent": true
     }

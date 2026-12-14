@@ -43,6 +43,9 @@ TickDost is Your Social Dost's own WhatsApp Business API inbox for Indian busine
 - [Book a free 15-minute growth call](https://www.yoursocialdost.in/book): Pick a day and slot; Niraj WhatsApp-calls you
 - [Free explainer video prompt library](https://www.yoursocialdost.in/prompts): Prompts that turn a topic into an animated explainer video with Claude; 4 styles free, 16 in Pro
 - [Field notes](https://www.yoursocialdost.in/story): How Your Social Dost turns attention into enquiries for local brands
+- [Contact Your Social Dost](https://www.yoursocialdost.in/contact): WhatsApp, email, address and working hours
+- [Terms of service](https://www.yoursocialdost.in/terms): How orders, online payments, delivery and revisions work
+- [Refund and cancellation policy](https://www.yoursocialdost.in/refunds): When you can cancel, how refunds work and how long they take
 - [Privacy policy](https://www.yoursocialdost.in/privacy): How Your Social Dost, its Instagram DM assistant and TickDost handle data
 
 ## Frequently asked questions
@@ -53,7 +56,7 @@ No. Package prices cover setup and management. Your ad spend goes directly to Me
 
 ### How do I pay?
 
-No payment on the website. Send your cart on WhatsApp, we confirm the scope, then share payment details.
+Pay online at checkout with UPI, cards or netbanking through Cashfree's secure payment page, and you get a receipt by email. If you'd rather talk first, send your cart on WhatsApp and we'll confirm the scope before you pay.
 
 ### Can I get a custom package?
 
@@ -65,11 +68,11 @@ Mostly local businesses: shops, clinics, real estate, coaching, restaurants and 
 
 ### How does TickDost billing work?
 
-The TickDost plan covers the software. Messages are charged by Meta to your own WhatsApp Business account at Meta's rates. Log in before you order so we can switch TickDost on for your account.
+The TickDost plan covers the software. Message us on WhatsApp and we'll send you a private payment link; TickDost switches on for your email the moment you pay. Messages are charged by Meta to your own WhatsApp Business account at Meta's rates.
 
 ### What about refunds and revisions?
 
-Refund and revision terms are agreed in writing before work starts, so you know exactly what you're getting.
+Cancel within 48 hours of paying, before work starts, for a full refund. After that, see our refund policy at yoursocialdost.in/refunds. Revisions are listed in each package.
 
 ### Where is Your Social Dost based, and which areas do you serve?
 

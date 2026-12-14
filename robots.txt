@@ -4,6 +4,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /pay
+Disallow: /receipt
 Allow: /tickdost$
 Allow: /tickdost/_next/
 Disallow: /tickdost/
@@ -23,6 +25,8 @@ User-agent: Meta-ExternalAgent
 User-agent: CCBot
 Allow: /
 Disallow: /admin
+Disallow: /pay
+Disallow: /receipt
 Allow: /tickdost$
 Allow: /tickdost/_next/
 Disallow: /tickdost/

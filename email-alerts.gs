@@ -1,7 +1,8 @@
-// Your Social Dost: email alerts for new call bookings and order enquiries.
+// Your Social Dost: email alerts for new call bookings, order enquiries and online payments.
 // Supabase posts each new row here; this script emails you from your own Gmail.
 const OWNER = 'yoursocialdost@gmail.com';
-const ADMIN = 'https://yoursocialdost.vercel.app/admin';
+const ADMIN = 'https://www.yoursocialdost.in/admin';
+const SITE = 'https://www.yoursocialdost.in';
 
 function doPost(e) {
   let d = {};
@@ -16,6 +17,7 @@ function doPost(e) {
   cache.put(key, '1', 21600);
   if (d.table === 'bookings') bookingMail_(d.record);
   else if (d.table === 'enquiries') enquiryMail_(d.record);
+  else if (d.table === 'pay_orders' && d.record.status === 'paid') paymentMail_(d.record);
   return done_();
 }
 
@@ -72,6 +74,29 @@ function enquiryMail_(r) {
       ['Total', '<b style="font-size:18px">' + inr_(r.total) + '</b>'], ['Packages', items],
       ['Name', esc_(r.name)], ['WhatsApp', num ? '+' + esc_(num) : ''], ['Email', esc_(r.email)], ['Business / note', esc_(r.business)],
       ['When', esc_(ist_(r.created_at || new Date(), "EEE d MMM, h:mm a"))]
+    ], btns)
+  });
+}
+
+function paymentMail_(r) {
+  const items = (r.items || []).map(function (i) {
+    return esc_((i.qty || 1) + ' × ' + i.name + (i.plan ? ' (' + i.plan + ')' : '')) + ' — ' + inr_((+i.price || 0) * (+i.qty || 1));
+  }).join('<br>');
+  const num = r.phone ? num_(r.phone) : '';
+  const who = r.name || r.email || 'A customer';
+  const tick = (r.items || []).some(function (i) { return i.id === 'tickdost'; });
+  const btns = [['View receipt', SITE + '/receipt?o=' + encodeURIComponent(r.id), '#ccff00', '#0d0d0b'], ['Open admin', ADMIN + '#orders']];
+  if (num) btns.unshift(['WhatsApp them', 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hi ' + String(r.name || '').split(' ')[0] + ', thank you for your payment! Your receipt: ' + SITE + '/receipt?o=' + r.id), '#1faa59']);
+  MailApp.sendEmail({
+    to: OWNER, name: 'dost. alerts',
+    subject: '💰 Payment received: ' + inr_(r.amount) + ' · ' + who,
+    body: 'Payment received: ' + inr_(r.amount) + '\n' + who + (r.email ? '\n' + r.email : '') + (num ? '\n+' + num : '') + '\nReceipt ' + (r.receipt_no || '') + '\n\nAdmin: ' + ADMIN,
+    htmlBody: card_('Payment received', [
+      ['Amount', '<b style="font-size:18px">' + inr_(r.amount) + '</b>'], ['For', items],
+      ['Name', esc_(r.name)], ['Email', esc_(r.email)], ['WhatsApp', num ? '+' + esc_(num) : ''],
+      ['Receipt', esc_(r.receipt_no)], ['Paid by', esc_(r.method)],
+      ['TickDost', tick ? 'Switched on automatically for ' + esc_(r.email) : ''],
+      ['Note', esc_(r.note)], ['When', esc_(ist_(r.paid_at || new Date(), "EEE d MMM, h:mm a"))]
     ], btns)
   });
 }

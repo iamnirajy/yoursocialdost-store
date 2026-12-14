@@ -56,8 +56,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 #gBtn{min-height:44px;display:flex;justify-content:center}
 .lnk{background:none;border:0;color:var(--y);font-size:14px;padding:12px 0 0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
 /* bottom tab bar (phone) / top tabs (desktop) */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(13,13,11,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 2px calc(4px + var(--sb))}
-.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;min-height:54px;color:var(--mute);font-size:11px;position:relative;border-radius:12px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(7,1fr);background:rgba(13,13,11,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px 2px calc(4px + var(--sb))}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;min-height:54px;color:var(--mute);font-size:10.5px;position:relative;border-radius:12px;white-space:nowrap}
 .nav button svg{width:23px;height:23px}
 .nav button.on{color:var(--y);font-weight:600}
 .nav i{position:absolute;top:2px;left:calc(50% + 5px);font-style:normal;background:var(--pink);color:#0D0D0B;border-radius:999px;min-width:18px;height:18px;padding:0 5px;font-size:11px;font-weight:700;line-height:18px;text-align:center}
@@ -87,7 +87,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .st em.up{color:var(--ok)}.st em.down{color:var(--warn)}
 .st.hot{border-color:#4d5d14}.st.hot b{color:var(--y)}
 .st.wide{grid-column:1/-1}
-@media (min-width:700px){.stats{grid-template-columns:repeat(5,1fr)}.st.wide{grid-column:auto}}
+@media (min-width:700px){.stats{grid-template-columns:repeat(3,1fr)}.st.wide{grid-column:auto}.stats.s4{grid-template-columns:repeat(4,1fr)}}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
 .sec h2{font:600 20px var(--fd);margin:0}
 .sec button{background:none;border:0;color:var(--y);font-size:14px;padding:8px 0}
@@ -118,7 +118,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mute);white-space:nowrap}
 .tag.new{background:var(--pink);border-color:var(--pink);color:#0D0D0B;font-weight:700}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;max-width:460px}
+.chips{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;margin-top:10px;max-width:520px}
 .chips .chip{padding:6px 4px;text-align:center}
 .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 13px;min-height:38px;font-size:13px;color:var(--mute);white-space:nowrap}
 .chip:hover{border-color:var(--mute);color:var(--ink)}
@@ -160,6 +160,15 @@ textarea.n{width:100%;background:var(--soft);border:1px solid var(--line);border
 .chart table{width:100%;border-collapse:collapse}
 .chart td,.chart th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
 .chart td.n,.chart th.n{text-align:right;font-variant-numeric:tabular-nums}
+/* tickdost + payments */
+.kst.k4{grid-template-columns:repeat(2,1fr)}
+@media (min-width:700px){.kst.k4{grid-template-columns:repeat(4,1fr)}}
+.linkbox{background:var(--soft);border:1px dashed #4d5d14;border-radius:12px;padding:12px;font:14px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;color:var(--y);margin:10px 0 12px}
+.sum{display:flex;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.sum div b{display:block;font:600 22px var(--fd)}.sum div span{font-size:12px;color:var(--mute)}
+.danger{background:var(--bad)!important;border-color:var(--bad)!important;color:#0D0D0B!important;font-weight:700}
+select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.62)}
@@ -205,6 +214,9 @@ textarea.n{width:100%;background:var(--soft);border:1px solid var(--line);border
   <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4.5 4.5L15 8.5"/><path d="M10.5 16.5l.5.5L21.5 6.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
 </svg>
 <div class="wrap">
@@ -252,6 +264,7 @@ textarea.n{width:100%;background:var(--soft);border:1px solid var(--line);border
       <button type="button" data-t="leads"><svg aria-hidden="true"><use href="#i-inbox"/></svg>Leads</button>
       <button type="button" data-t="orders"><svg aria-hidden="true"><use href="#i-bag"/></svg>Orders</button>
       <button type="button" data-t="people"><svg aria-hidden="true"><use href="#i-users"/></svg>People</button>
+      <button type="button" data-t="tickdost"><svg aria-hidden="true"><use href="#i-tick"/></svg>TickDost</button>
       <button type="button" data-t="bot"><svg aria-hidden="true"><use href="#i-bot"/></svg>Bot</button>
     </nav>
     <div id="view"></div>
@@ -278,6 +291,8 @@ const SUPABASE_URL = "https://kicfxjxauadhbeqaiqpx.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_ZjIxvMuRnUQVftAm0HppWw_fNaFWsXi";
 const BOOK = "https://www.yoursocialdost.in/book";
 const STORE = "https://www.yoursocialdost.in/";
+const SITE = "https://www.yoursocialdost.in";
+const PAY_FN = SUPABASE_URL + "/functions/v1/pay";
 const GOOGLE_CLIENT_ID = "371188138696-fucdqi2m5i755q86utd9qq2glm7vo03j.apps.googleusercontent.com";   // public web client ID from Google Cloud (not a secret)
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -296,17 +311,19 @@ const looksLikeEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
 let sb = null;
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) {}
-const D = { calls: [], enq: [], orders: [], cust: [], kw: [], ev: [] };
+const D = { calls: [], enq: [], orders: [], cust: [], kw: [], ev: [], td: [], links: [], pays: [], biz: [] };
 let P = [];                                  // people, merged from every source
-let tab = "today", range = "up", fLead = "all", fOrder = "all", q = "", timer = null, seenPrev = Date.now(), installEvt = null;
+let tab = "today", range = "up", fLead = "all", fOrder = "all", oView = "orders", fPay = "paid", q = "", timer = null, seenPrev = Date.now(), installEvt = null;
 
 /* statuses: [value, label, colour] */
 const ST = {
   call: [["booked", "Booked", "y"], ["done", "Done", "ok"], ["no-show", "No-show", "warn"], ["cancelled", "Cancelled", "bad"]],
   enq: [["new", "New", "y"], ["contacted", "Contacted", "warn"], ["won", "Won", "ok"], ["lost", "Lost", "bad"]],
-  order: [["Sent on WhatsApp", "New", "y"], ["In progress", "In progress", "warn"], ["Delivered", "Delivered", "ok"], ["Cancelled", "Cancelled", "bad"]]
+  order: [["Sent on WhatsApp", "New", "y"], ["Paid", "Paid", "y"], ["In progress", "In progress", "warn"], ["Delivered", "Delivered", "ok"], ["Cancelled", "Cancelled", "bad"]]
 };
 const stOf = (k, v) => ST[k].find(s => s[0] === v) || ST[k][0];
+const TODO_ORDER = ["Sent on WhatsApp", "Paid"];          // orders waiting for you to start
+const isTodo = o => TODO_ORDER.includes(o.status || ST.order[0][0]);
 
 /* ---------- login ----------
    The page never decides who the owner is. After a Google or password login (last 7 days), it asks the
@@ -349,7 +366,7 @@ async function start() {
     opened = true;
     try { seenPrev = +localStorage.getItem("ysd-admin-seen") || Date.now(); localStorage.setItem("ysd-admin-seen", String(Date.now())); } catch (e) {}
     $("#login").classList.add("hide"); $("#app").classList.remove("hide"); $("#hact").classList.remove("hide");
-    const h = (location.hash || "").slice(1); if (["today", "calls", "leads", "orders", "people", "bot"].includes(h)) tab = h;
+    const h = (location.hash || "").slice(1); if (["today", "calls", "leads", "orders", "people", "tickdost", "bot"].includes(h)) tab = h;
     setNav(); $("#view").innerHTML = `<p class="sub">Loading…</p>`;
     await load();
     clearInterval(timer); timer = setInterval(load, 60000);
@@ -435,18 +452,23 @@ async function load() {
     const { data: { session } } = await sb.auth.getSession();
     if (!session || !pwFresh(session)) { opened = false; return start(); }
     const since60 = new Date(Date.now() - 60 * 864e5).toISOString(), since30 = new Date(Date.now() - 30 * 864e5).toISOString();
-    const [calls, enq, orders, cust, kw, ev] = await Promise.all([
+    const [calls, enq, orders, cust, kw, ev, td, links, pays, biz] = await Promise.all([
       sb.from("bookings").select("id,slot_start,name,whatsapp,business,note,source,status,created_at").gte("slot_start", since60).order("slot_start"),
       sb.from("enquiries").select("*").order("created_at", { ascending: false }).limit(500),
-      sb.from("orders").select("id,user_id,items,total,note,status,created_at").order("created_at", { ascending: false }).limit(300),
+      sb.from("orders").select("id,user_id,items,total,note,status,created_at,pay_order_id").order("created_at", { ascending: false }).limit(300),
       sb.rpc("admin_customers"),
       sb.from("dm_keywords").select(KW_COLS).order("keyword"),
-      sb.from("dm_events").select("kind,keyword,at").gte("at", since30).limit(5000)
+      sb.from("dm_events").select("kind,keyword,at").gte("at", since30).limit(5000),
+      sb.rpc("admin_td_customers"),
+      sb.from("pay_links").select("*").order("created_at", { ascending: false }).limit(200),
+      sb.from("pay_orders").select("id,kind,user_id,link_id,name,email,phone,items,amount,status,method,receipt_no,store_order_id,note,created_at,paid_at").order("created_at", { ascending: false }).limit(400),
+      sb.from("biz_settings").select("*").eq("id", 1).maybeSingle()
     ]);
     if (cust.error && /not allowed|permission|denied/i.test(cust.error.message)) return view("pwForm", "Please log in again.");
-    const bad = [calls, enq, orders, cust, kw, ev].find(r => r.error);
+    const bad = [calls, enq, orders, cust, kw, ev, td, links, pays, biz].find(r => r.error);
     if (bad) toast("Some data didn't load: " + bad.error.message);
     D.calls = calls.data || []; D.enq = enq.data || []; D.orders = orders.data || []; D.cust = cust.data || []; D.kw = kw.data || []; D.ev = ev.data || [];
+    D.td = td.data || []; D.links = links.data || []; D.pays = pays.data || []; D.biz = biz.data || {};
     P = buildPeople();
     badges();
     const typing = document.activeElement && $("#view").contains(document.activeElement) && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
@@ -462,7 +484,7 @@ function buildPeople() {
   const add = (keys, fill) => {
     keys = keys.filter(Boolean); if (!keys.length) return;
     let p = null; for (const k of keys) if (map.has(k)) { p = map.get(k); break; }
-    if (!p) { p = { id: list.length, name: "", phone: "", email: "", business: "", calls: [], leads: [], orders: [], account: null, last: 0 }; list.push(p); }
+    if (!p) { p = { id: list.length, name: "", phone: "", email: "", business: "", calls: [], leads: [], orders: [], pays: [], td: null, account: null, last: 0 }; list.push(p); }
     keys.forEach(k => map.set(k, p)); fill(p);
   };
   for (const c of D.cust) if (String(c.email || "").toLowerCase() !== me) add(["u:" + c.id, c.email && "e:" + c.email.toLowerCase(), p10(c.phone) && "p:" + p10(c.phone)], p => {
@@ -473,7 +495,17 @@ function buildPeople() {
   for (const e of D.enq) add([e.user_id && "u:" + e.user_id, e.email && "e:" + e.email.toLowerCase(), p10(e.phone) && "p:" + p10(e.phone)], p => {
     p.leads.push(e); p.name = p.name || e.name || ""; p.phone = p.phone || e.phone || ""; p.email = p.email || e.email || ""; p.business = p.business || e.business || "";
     p.last = Math.max(p.last, t(e.created_at)); e.__p = p.id; });
-  for (const o of D.orders) add([o.user_id && "u:" + o.user_id], p => { p.orders.push(o); p.last = Math.max(p.last, t(o.created_at)); o.__p = p.id; });
+  const payById = new Map(D.pays.map(x => [x.id, x]));
+  for (const o of D.orders) { const y = o.pay_order_id && payById.get(o.pay_order_id);
+    add([o.user_id && "u:" + o.user_id, y && y.email && "e:" + y.email.toLowerCase(), y && p10(y.phone) && "p:" + p10(y.phone)], p => {
+      p.orders.push(o); if (y) { p.name = p.name || y.name || ""; p.email = p.email || y.email || ""; p.phone = p.phone || y.phone || ""; }
+      p.last = Math.max(p.last, t(o.created_at)); o.__p = p.id; }); }
+  for (const y of D.pays) add([y.user_id && "u:" + y.user_id, y.email && "e:" + y.email.toLowerCase(), p10(y.phone) && "p:" + p10(y.phone)], p => {
+    p.pays.push(y); p.name = p.name || y.name || ""; p.email = p.email || y.email || ""; p.phone = p.phone || y.phone || "";
+    p.last = Math.max(p.last, t(y.created_at)); y.__p = p.id; });
+  for (const c of D.td) if (String(c.email || "").toLowerCase() !== me) add([c.user_id && "u:" + c.user_id, c.email && "e:" + c.email.toLowerCase()], p => {
+    p.td = c; p.email = p.email || c.email || ""; p.business = p.business || c.workspace_name || "";
+    p.last = Math.max(p.last, t(c.last_activity || c.last_sign_in || 0)); c.__p = p.id; });
   return list;
 }
 const person = r => (r && r.__p !== undefined ? P[r.__p] : null);
@@ -485,7 +517,8 @@ function badges() {
   const n = {
     calls: D.calls.filter(c => c.status === "booked" && istDay(c.slot_start) === today && t(c.slot_start) > now - 36e5).length,
     leads: D.enq.filter(e => e.status === "new").length,
-    orders: D.orders.filter(o => (o.status || ST.order[0][0]) === ST.order[0][0]).length
+    orders: D.orders.filter(isTodo).length,
+    tickdost: D.td.filter(c => c.has_access && c.active_until && t(c.active_until) - now < 7 * 864e5).length
   };
   document.querySelectorAll("#nav button").forEach(b => { b.querySelector("i")?.remove(); const c = n[b.dataset.t]; if (c) b.insertAdjacentHTML("beforeend", `<i>${c > 99 ? "99+" : c}</i>`); });
 }
@@ -494,11 +527,12 @@ function setNav() {
 }
 function go(t2, f) {
   tab = t2; q = "";
-  if (t2 === "leads" && f) fLead = f; if (t2 === "orders" && f) fOrder = f; if (t2 === "calls" && f) range = f;
+  if (t2 === "leads" && f) fLead = f; if (t2 === "calls" && f) range = f;
+  if (t2 === "orders" && f) { if (f === "payments") oView = "payments"; else { oView = "orders"; fOrder = f; } }
   try { history.replaceState(history.state, "", "#" + t2); } catch (e) {}
   setNav(); render(); window.scrollTo(0, 0);
 }
-const chips = (k, id, val) => `<div class="chips" role="group" aria-label="Status">${ST[k].map(([v, l, c]) =>
+const chips = (k, id, val) => `<div class="chips" style="--n:${ST[k].length}" role="group" aria-label="Status">${ST[k].map(([v, l, c]) =>
   `<button type="button" class="chip ${c}" data-st="${k}" data-id="${esc(id)}" data-v="${esc(v)}" aria-pressed="${v === (val || ST[k][0][0])}">${esc(l)}</button>`).join("")}</div>`;
 const pbtn = (r, label) => { const p = person(r); return p ? `<button type="button" class="pbtn" data-person="${p.id}">${esc(label)}</button>` : esc(label); };
 const emptyBox = (text, share) => `<div class="empty"><p>${esc(text)}</p>${share ? `<button type="button" class="btn y" data-share>${svg("share")}Share booking link</button>` : ""}</div>`;
@@ -538,10 +572,24 @@ function head() {
     return `<div class="bar">${search}</div><div class="filters" role="group" aria-label="Filter leads">${[["all", "All"]].concat(ST.enq.map(s => [s[0], s[1]])).map(([v, l]) => `<button type="button" class="chip" data-flead="${v}" aria-pressed="${fLead === v}">${esc(l)}<b>${c(v)}</b></button>`).join("")}</div>`;
   }
   if (tab === "orders") {
+    const seg = `<div class="seg" role="group" aria-label="Orders or payments"><button type="button" data-oview="orders" aria-pressed="${oView === "orders"}">Orders</button><button type="button" data-oview="payments" aria-pressed="${oView === "payments"}">Payments</button></div>`;
+    if (oView === "payments") {
+      const c = f => D.pays.filter(x => f === "all" || (f === "paid" ? x.status === "paid" : x.status !== "paid")).length;
+      return `<div class="bar">${seg}${search}</div><div class="filters" role="group" aria-label="Filter payments">${[["paid", "Paid"], ["open", "Not completed"], ["all", "All"]].map(([v, l]) => `<button type="button" class="chip" data-fpay="${v}" aria-pressed="${fPay === v}">${esc(l)}<b>${c(v)}</b></button>`).join("")}</div>`;
+    }
     const c = s => D.orders.filter(o => s === "all" || (o.status || ST.order[0][0]) === s).length;
-    return `<p class="hint">The status you pick here is what the customer sees in “My orders” on your store.</p><div class="bar">${search}</div><div class="filters" role="group" aria-label="Filter orders">${[["all", "All"]].concat(ST.order.map(s => [s[0], s[1]])).map(([v, l]) => `<button type="button" class="chip" data-forder="${esc(v)}" aria-pressed="${fOrder === v}">${esc(l)}<b>${c(v)}</b></button>`).join("")}</div>`;
+    return `<div class="bar">${seg}${search}</div><p class="hint">The status you pick here is what the customer sees in “My orders” on your store.</p><div class="filters" role="group" aria-label="Filter orders">${[["all", "All"]].concat(ST.order.map(s => [s[0], s[1]])).map(([v, l]) => `<button type="button" class="chip" data-forder="${esc(v)}" aria-pressed="${fOrder === v}">${esc(l)}<b>${c(v)}</b></button>`).join("")}</div>`;
   }
-  if (tab === "people") return `<p class="hint">Everyone who booked a call, sent an order enquiry or made an account, joined by phone number or email.</p><div class="bar">${search}</div>`;
+  if (tab === "tickdost") {
+    const now = Date.now(), act = D.td.filter(c => c.has_access && c.plan !== "Owner" && String(c.email).toLowerCase() !== me);
+    const soon = act.filter(c => c.active_until && t(c.active_until) - now < 14 * 864e5).length;
+    const msgs = D.td.reduce((s, c) => s + (+c.msgs_out_30d || 0) + (+c.msgs_in_30d || 0), 0), cost = D.td.reduce((s, c) => s + (+c.est_cost_30d || 0), 0);
+    const tiles = [[act.length, "active customers"], [soon, "plans ending in 14 days"], [msgs.toLocaleString("en-IN"), "messages, last 30 days"], ["₹" + cost.toLocaleString("en-IN", { maximumFractionDigits: 0 }), "est. Meta cost, 30 days"]];
+    return `<div class="stats s4">${tiles.map(([n, l], i) => `<div class="st${i === 1 && soon ? " hot" : ""}"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+      <div class="acts" style="margin:14px 0"><button type="button" class="btn y sm" data-td-give>${svg("plus")}Give access</button><button type="button" class="btn sm" data-td-link>${svg("link")}Payment link</button></div>
+      <div class="bar">${search}</div>`;
+  }
+  if (tab === "people") return `<p class="hint">Everyone who booked a call, sent an order enquiry, paid online, uses TickDost or made an account, joined by phone number or email.</p><div class="bar">${search}</div>`;
   if (tab === "bot") return `<div class="sec" style="margin-top:0"><h2>Instagram bot</h2><button type="button" class="btn y sm" data-kw-new>${svg("plus")}New keyword</button></div>`;
   return "";
 }
@@ -551,7 +599,8 @@ function renderList() {
   const s = q.trim().toLowerCase();
   if (tab === "calls") el.innerHTML = vCalls(s);
   if (tab === "leads") el.innerHTML = vLeads(s);
-  if (tab === "orders") el.innerHTML = vOrders(s);
+  if (tab === "orders") el.innerHTML = oView === "payments" ? vPayments(s) : vOrders(s);
+  if (tab === "tickdost") el.innerHTML = vTickDost(s);
   if (tab === "people") el.innerHTML = vPeople(s);
   if (tab === "bot") el.innerHTML = vBot();
 }
@@ -579,22 +628,28 @@ function vToday() {
   const bot = D.ev.filter(e => e.kind === "delivered");
   const botW = bot.filter(e => inRange(e.at, w1, now)).length, botP = bot.filter(e => inRange(e.at, w2, w1)).length;
   const won = D.enq.filter(e => e.status === "won").reduce((s, e) => s + (+e.total || 0), 0);
+  const mk = d => fmt(d, { year: "numeric", month: "2-digit" });
+  const paidM = D.pays.filter(x => x.status === "paid" && mk(x.paid_at) === mk(now)), paidSum = paidM.reduce((s, x) => s + (+x.amount || 0), 0);
   const tiles = [
     [newLeads, "new leads to reply to", "leads", "new", newLeads > 0, `<em>${leadsW} ${leadsW === 1 ? "lead" : "leads"} this week</em>` + trend(leadsW, leadsP), true],
     [callsToday, "calls today", "calls", "up", callsToday > 0],
     [up.length, "upcoming calls", "calls", "up"],
     [botW, "bot links sent (7 days)", "bot", "", false, trend(botW, botP)],
-    [inr(won), "won from leads", "leads", "won"]
+    [inr(won), "won from leads", "leads", "won"],
+    [inr(paidSum), "paid online this month", "orders", "payments", paidSum > 0, `<em>${plural(paidM.length, "payment")}</em>`, true]
   ];
   out += `<div class="stats">${tiles.map(([n, l, g, f, hot, tr, wide]) => `<button type="button" class="st${hot ? " hot" : ""}${wide ? " wide" : ""}" data-go="${g}" data-f="${f}"><b>${esc(n)}</b><span>${esc(l)}</span>${tr || ""}</button>`).join("")}</div>`;
   const nl = D.enq.filter(e => e.status === "new");
   const later = up.slice(1).filter(c => istDay(c.slot_start) === today);
-  const openOrders = D.orders.filter(o => (o.status || ST.order[0][0]) === ST.order[0][0]);
+  const openOrders = D.orders.filter(isTodo), paidNew = openOrders.filter(o => o.status === "Paid");
+  const tdSoon = D.td.filter(c => c.has_access && c.active_until && t(c.active_until) - now < 7 * 864e5);
   out += `<div class="sec"><h2>Needs you</h2>${nl.length > 3 ? `<button type="button" data-go="leads" data-f="new">See all ${nl.length} →</button>` : ""}</div>`;
-  if (!nl.length && !later.length && !openOrders.length) out += `<div class="allgood">All caught up. Nothing is waiting for you right now.</div>`;
+  if (!nl.length && !later.length && !openOrders.length && !tdSoon.length) out += `<div class="allgood">All caught up. Nothing is waiting for you right now.</div>`;
   out += nl.slice(0, 3).map(leadCard).join("");
   if (later.length) out += `<button type="button" class="line" data-go="calls" data-f="up"><span><b>${later.length}</b>more ${later.length === 1 ? "call" : "calls"} later today</span><span class="chev">›</span></button>`;
-  if (openOrders.length) out += `<button type="button" class="line" data-go="orders" data-f="${esc(ST.order[0][0])}"><span><b>${openOrders.length}</b>new account ${openOrders.length === 1 ? "order" : "orders"} to start</span><span class="chev">›</span></button>`;
+  if (paidNew.length) out += `<button type="button" class="line" data-go="orders" data-f="Paid"><span><b>${paidNew.length}</b>paid ${paidNew.length === 1 ? "order" : "orders"} to start</span><span class="chev">›</span></button>`;
+  if (openOrders.length - paidNew.length) { const n = openOrders.length - paidNew.length; out += `<button type="button" class="line" data-go="orders" data-f="${esc(ST.order[0][0])}"><span><b>${n}</b>new account ${n === 1 ? "order" : "orders"} to confirm</span><span class="chev">›</span></button>`; }
+  if (tdSoon.length) out += `<button type="button" class="line" data-go="tickdost"><span><b>${tdSoon.length}</b>TickDost ${tdSoon.length === 1 ? "plan ends" : "plans end"} this week</span><span class="chev">›</span></button>`;
   out += `<div class="sec"><h2>Leads per week</h2><span class="sub">enquiries + calls booked</span></div>` + chart();
   return out;
 }
@@ -675,13 +730,14 @@ function vLeads(s) {
 
 function vOrders(s) {
   const rows = D.orders.filter(o => (fOrder === "all" || (o.status || ST.order[0][0]) === fOrder) && match([o, person(o) && [person(o).name, person(o).phone, person(o).email]], s));
-  if (!rows.length) return s ? emptyBox("No orders match your search.") : emptyBox(fOrder === "all" ? "No orders from logged-in customers yet." : "Nothing here right now.");
+  if (!rows.length) return s ? emptyBox("No orders match your search.") : emptyBox(fOrder === "all" ? "No orders yet. Paid checkouts and orders from logged-in customers show up here." : "Nothing here right now.");
   return rows.map(o => {
     const p = person(o) || {}, num = p.phone ? waNum(p.phone) : "", st = stOf("order", o.status);
     return `<div class="card ${st[2]}${o.status === "Cancelled" ? " dim" : ""}"><div class="row"><div><div class="nm">${pbtn(o, p.name || p.email || "Customer")}</div>
       <div class="sub">${[p.email, num ? "+" + num : ""].filter(Boolean).map(esc).join(" · ")} · ${esc(fmt(o.created_at, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}</div></div>
-      <div style="text-align:right"><div class="amt">${inr(o.total)}</div><div class="tags">${isNew(o) ? `<span class="tag new">NEW</span>` : ""}</div></div></div>
+      <div style="text-align:right"><div class="amt">${inr(o.total)}</div><div class="tags">${isNew(o) ? `<span class="tag new">NEW</span>` : ""}${o.pay_order_id ? `<span class="tag">paid online</span>` : ""}</div></div></div>
       ${o.note ? `<div class="note">${esc(o.note)}</div>` : ""}${itemsList(o.items)}
+      ${o.pay_order_id ? `<p class="sub" style="margin:8px 0 0"><a href="${SITE}/receipt?o=${encodeURIComponent(o.pay_order_id)}" target="_blank" rel="noopener">View receipt</a></p>` : ""}
       ${num ? `<div class="acts"><button type="button" class="btn wa sm" data-wa="order:${o.id}">${svg("chat")}WhatsApp</button></div>` : ""}
       ${chips("order", o.id, o.status)}<p class="sub" style="margin:8px 0 0">Customer sees: <b>${esc(o.status || ST.order[0][0])}</b></p></div>`;
   }).join("");
@@ -692,7 +748,7 @@ function vPeople(s) {
   if (!rows.length) return s ? emptyBox("Nobody matches your search.") : emptyBox("No one yet. People appear here once they book a call, send an enquiry or make an account.", true);
   return rows.map(p => {
     const nm = p.name || (p.email ? p.email.split("@")[0] : "") || "Guest";
-    const c = [p.calls.length && plural(p.calls.length, "call"), p.leads.length && plural(p.leads.length, "lead"), p.orders.length && plural(p.orders.length, "order"), p.account && "account"].filter(Boolean);
+    const c = [p.calls.length && plural(p.calls.length, "call"), p.leads.length && plural(p.leads.length, "lead"), p.orders.length && plural(p.orders.length, "order"), p.pays.some(y => y.status === "paid") && "paid online", p.td && "TickDost", p.account && "account"].filter(Boolean);
     return `<button type="button" class="person" data-person="${p.id}"><span class="av">${esc(nm.slice(0, 1).toUpperCase())}</span>
       <span class="grow"><span class="nm" style="display:block">${esc(nm)}</span><span class="sub">${[p.phone ? "+" + waNum(p.phone) : "", p.business].filter(Boolean).map(esc).join(" · ") || esc(p.email)}</span>
       <span class="counts">${c.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</span></span><span class="chev">›</span></button>`;
@@ -711,6 +767,217 @@ function vBot() {
       <div class="kst"><div><b>${c.comment}</b><span>comments</span></div><div><b>${c.follow_prompt}</b><span>asked to follow</span></div><div><b>${c.delivered}</b><span>links sent</span></div></div>
       <div class="acts"><button type="button" class="btn sm" data-kw-edit="${esc(k.keyword)}">Edit</button><span class="sub">${k.require_follow ? "Must follow first" : "No follow needed"}</span></div></div>`;
   }).join("");
+}
+
+/* ---------- payments (Cashfree) ---------- */
+const PAY_ST = { paid: ["Paid", "ok"], created: ["Not completed", "warn"], failed: ["Failed", "bad"], expired: ["Expired", "bad"] };
+const METHOD = { upi: "UPI", credit_card: "Credit card", debit_card: "Debit card", net_banking: "Netbanking", wallet: "Wallet", pay_later: "Pay later", cardless_emi: "EMI" };
+const payKind = x => x.kind === "store" ? "Store" : (Array.isArray(x.items) && x.items.some(i => i.id === "tickdost")) ? "TickDost link" : "Pay link";
+function vPayments(s) {
+  const now = Date.now(), mk = d => fmt(d, { year: "numeric", month: "2-digit" });
+  const paid = D.pays.filter(x => x.status === "paid");
+  const month = paid.filter(x => mk(x.paid_at) === mk(now)).reduce((a, x) => a + (+x.amount || 0), 0);
+  const today = paid.filter(x => istDay(x.paid_at) === istDay(now)).reduce((a, x) => a + (+x.amount || 0), 0);
+  const all = paid.reduce((a, x) => a + (+x.amount || 0), 0);
+  const rows = D.pays.filter(x => (fPay === "all" || (fPay === "paid" ? x.status === "paid" : x.status !== "paid")) && match([x, person(x) && person(x).name], s));
+  let out = `<div class="sum"><div><b>${inr(today)}</b><span>today</span></div><div><b>${inr(month)}</b><span>this month</span></div><div><b>${inr(all)}</b><span>all time (${plural(paid.length, "payment")})</span></div></div>`;
+  if (fPay === "open") out += `<p class="hint">Checkouts people started but didn't finish. A quick WhatsApp often saves the sale.</p>`;
+  if (!rows.length) return out + (s ? emptyBox("No payments match your search.") : emptyBox(fPay === "paid" ? "No online payments yet. They appear here the moment a customer pays." : "Nothing here right now."));
+  return out + rows.map(x => {
+    const st = PAY_ST[x.status] || PAY_ST.created, num = x.phone ? waNum(x.phone) : "", stale = x.status === "created" && t(x.created_at) < now - 30 * 6e4;
+    const nm = x.name || (x.email ? x.email.split("@")[0] : "Customer");
+    return `<div class="card ${st[1]}${x.status !== "paid" && !stale ? " dim" : ""}"><div class="row"><div>
+        <div class="nm">${pbtn(x, nm)}</div>
+        <div class="sub">${[x.email, num ? "+" + num : ""].filter(Boolean).map(esc).join(" · ")}</div>
+        <div class="sub">${esc(fmt(x.paid_at || x.created_at, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))}${x.method ? " · " + esc(METHOD[String(x.method).toLowerCase()] || x.method) : ""}${x.receipt_no ? " · " + esc(x.receipt_no) : ""}</div></div>
+      <div style="text-align:right"><div class="amt">${inr(x.amount)}</div><div class="tags"><span class="pill ${st[1]}">${esc(st[0])}</span> <span class="tag">${esc(payKind(x))}</span></div></div></div>
+      ${itemsList(x.items)}${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
+      <div class="acts">${x.status === "paid" ? `<a class="btn sm" href="${SITE}/receipt?o=${encodeURIComponent(x.id)}" target="_blank" rel="noopener">Receipt</a>` : ""}
+        ${num ? `<button type="button" class="btn wa sm" data-wa="pay:${esc(x.id)}">${svg("chat")}WhatsApp</button>` : ""}
+        ${x.store_order_id ? `<button type="button" class="btn sm" data-go="orders" data-f="Paid">Open order</button>` : ""}</div></div>`;
+  }).join("");
+}
+
+/* ---------- TickDost customers ---------- */
+const tdLeft = c => {
+  if (!c.plan && !c.active_until && !c.has_access) return ["No access", "", ""];
+  if (!c.has_access) return ["Ended", "bad", c.active_until ? "Ended " + fmt(c.active_until, { day: "numeric", month: "short", year: "numeric" }) : ""];
+  if (!c.active_until) return ["Active", "ok", "No end date"];
+  const d = Math.ceil((t(c.active_until) - Date.now()) / 864e5);
+  return [d <= 14 ? "Ends in " + plural(d, "day") : "Active", d <= 14 ? "warn" : "ok", "Until " + fmt(c.active_until, { day: "numeric", month: "short", year: "numeric" })];
+};
+function vTickDost(s) {
+  const rows = D.td.filter(c => match([c.email, c.workspace_name, c.wa_number, c.plan, person(c) && person(c).name], s));
+  let out = "";
+  if (!rows.length) out += s ? emptyBox("No TickDost customers match your search.") : emptyBox("No TickDost customers yet. Tap “Give access” or send a payment link.");
+  out += rows.map((c, i) => {
+    const [lab, cls, sub] = tdLeft(c), p = person(c) || {}, idx = D.td.indexOf(c);
+    const nm = c.workspace_name || p.name || c.email;
+    const num = c.wa_number ? `${esc(c.wa_number)}${c.wa_status ? " · " + esc(c.wa_status) : ""}${c.wa_quality ? " · quality " + esc(c.wa_quality) : ""}` : "No WhatsApp number connected yet";
+    const facts = [c.user_id ? (c.workspace_id ? plural(+c.members || 1, "member") : "signed up, no workspace yet") : "hasn't signed up yet",
+      c.last_activity ? "last message " + fmt(c.last_activity, { day: "numeric", month: "short" }) : "", c.plan ? "plan: " + c.plan : ""].filter(Boolean);
+    return `<div class="card ${cls}${!c.has_access ? " dim" : ""}"><div class="row"><div>
+        <div class="nm">${pbtn(c, nm)}</div><div class="sub">${esc(c.email)}${p.phone ? " · +" + esc(waNum(p.phone)) : ""}</div></div>
+      <div style="text-align:right"><span class="pill ${cls}">${esc(lab)}</span><div class="sub" style="margin-top:4px">${esc(sub)}</div></div></div>
+      <div class="kst k4"><div><b>${+c.msgs_out_30d || 0}</b><span>sent</span></div><div><b>${+c.msgs_in_30d || 0}</b><span>received</span></div><div><b>${+c.campaigns_30d || 0}</b><span>campaigns</span></div><div><b>₹${(+c.est_cost_30d || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</b><span>est. Meta cost</span></div></div>
+      <p class="sub" style="margin:8px 0 0">Last 30 days · WhatsApp: ${num}</p><p class="sub" style="margin:2px 0 0">${facts.map(esc).join(" · ")}</p>
+      <div class="acts"><button type="button" class="btn y sm" data-td-give="${idx}">${c.has_access ? "Extend" : "Give access"}</button>
+        <button type="button" class="btn sm" data-td-link="${idx}">${svg("link")}Pay link</button>
+        ${p.phone ? `<button type="button" class="btn wa sm" data-wa="td:${idx}">${svg("chat")}WhatsApp</button>` : `<a class="btn sm" href="mailto:${esc(c.email)}">${svg("mail")}Email</a>`}
+        ${c.has_access && c.plan !== "Owner" ? `<button type="button" class="btn sm" data-td-stop="${idx}">Stop</button>` : ""}</div></div>`;
+  }).join("");
+  const ls = D.links.filter(l => match(l, s));
+  out += `<div class="sec"><h2>Payment links</h2><button type="button" data-td-link>+ New link</button></div>`;
+  if (!ls.length) return out + emptyBox("No payment links yet. Create one for a TickDost plan or any custom amount.");
+  return out + ls.map(l => {
+    const cls = l.status === "paid" ? "ok" : l.status === "cancelled" ? "bad" : "y", lab = l.status === "paid" ? "Paid" : l.status === "cancelled" ? "Cancelled" : "Waiting";
+    const pay = l.paid_order_id ? D.pays.find(x => x.id === l.paid_order_id) : null;
+    return `<div class="card ${cls}${l.status === "cancelled" ? " dim" : ""}"><div class="row"><div><div class="nm">${esc(l.title)}</div>
+        <div class="sub">${esc(l.name ? l.name + " · " : "")}${esc(l.email)}</div>
+        <div class="sub">Made ${esc(fmt(l.created_at, { day: "numeric", month: "short" }))}${l.paid_at ? " · paid " + esc(fmt(l.paid_at, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })) : ""}${l.td_months ? " · switches on TickDost" : ""}</div></div>
+      <div style="text-align:right"><div class="amt">${inr(l.amount)}</div><span class="pill ${cls}">${lab}</span></div></div>
+      ${l.note ? `<div class="note">${esc(l.note)}</div>` : ""}
+      <div class="acts">${l.status === "open" ? `<button type="button" class="btn sm" data-pl-copy="${esc(l.id)}">${svg("copy")}Copy link</button><button type="button" class="btn wa sm" data-pl-wa="${esc(l.id)}">${svg("chat")}Send on WhatsApp</button><button type="button" class="btn sm" data-pl-cancel="${esc(l.id)}">Cancel</button>` : ""}
+        ${pay ? `<a class="btn sm" href="${SITE}/receipt?o=${encodeURIComponent(pay.id)}" target="_blank" rel="noopener">Receipt</a>` : ""}</div></div>`;
+  }).join("");
+}
+
+/* give / extend TickDost */
+function giveSheet(c) {
+  const email = c ? c.email : "";
+  const left = c ? tdLeft(c) : null;
+  openSheet(c && c.has_access ? "Extend TickDost" : "Give TickDost access", `<form id="gaForm" novalidate>
+    ${c ? `<p class="sub" style="margin:0 0 12px">${esc(c.workspace_name || c.email)} · ${esc(left[0])}${left[2] ? " · " + esc(left[2]) : ""}</p>` : `<p class="sub" style="margin:0 0 12px">Works even before they sign up: their workspace opens the first time they log in with this email.</p>`}
+    <div class="fl"><label for="gaEmail">Their login email</label><input class="in" id="gaEmail" type="email" inputmode="email" autocapitalize="none" spellcheck="false" value="${esc(email)}" ${c ? "readonly" : "autofocus"}></div>
+    <div class="fl"><label for="gaMonths">${c && c.has_access && c.active_until ? "Add" : "Give"}</label><select class="in" id="gaMonths"><option value="1">1 month</option><option value="3" selected>3 months</option><option value="6">6 months</option><option value="12">12 months</option><option value="0">No end date</option></select></div>
+    <div class="fl"><label for="gaNote">Note for yourself (optional)</label><input class="in" id="gaNote" maxlength="200" placeholder="e.g. Paid by UPI on WhatsApp, 14 Dec"></div>
+    <button class="btn y full" type="submit" id="gaSave">Save</button><div class="msg" id="gaMsg" role="status"></div></form>
+    <p class="sub" style="margin:12px 0 0">Time is added to whatever they have left. If they paid you outside the website, this is how you switch them on.</p>`);
+  $("#gaForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = (x, bad) => { $("#gaMsg").textContent = x; $("#gaMsg").classList.toggle("bad", !!bad); };
+    const em = $("#gaEmail").value.trim().toLowerCase();
+    if (!looksLikeEmail(em)) return m("Enter the email they log in with.", true);
+    $("#gaSave").disabled = true; m("Saving…");
+    const { error } = await sb.rpc("admin_td_grant", { p_email: em, p_months: +$("#gaMonths").value, p_note: $("#gaNote").value.trim() || null });
+    $("#gaSave").disabled = false;
+    if (error) return m("Couldn't save: " + error.message, true);
+    closeSheet(); toast("TickDost is on for " + em); load();
+  });
+}
+function stopSheet(c) {
+  openSheet("Stop TickDost?", `<p style="margin:0 0 10px">${esc(c.workspace_name || c.email)} (${esc(c.email)}) loses access now.</p>
+    <p class="sub" style="margin:0 0 16px">Their workspace, contacts and chats stay saved. Give access again any time to switch it back on.</p>
+    <button type="button" class="btn danger full" id="stopGo">Stop access now</button>`);
+  $("#stopGo").addEventListener("click", async () => {
+    $("#stopGo").disabled = true;
+    const { error } = await sb.rpc("admin_td_stop", { p_email: c.email });
+    if (error) { $("#stopGo").disabled = false; return toast("Couldn't stop: " + error.message); }
+    closeSheet(); toast("Stopped TickDost for " + c.email); load();
+  });
+}
+
+/* payment links */
+const linkUrl = l => SITE + "/pay?l=" + l.id;
+function linkMessage(l) {
+  const f = firstName(l.name);
+  return `Hi ${f}, here's your payment link for ${l.title} (${inr(l.amount)}):\n${linkUrl(l)}\n\nUPI, cards and netbanking all work.` +
+    (l.td_months ? ` TickDost switches on for ${l.email} as soon as you pay, then just log in at ${SITE}/tickdost.` : " You'll get a receipt right after paying.");
+}
+function linkSheet(c) {
+  const p = c ? person(c) || {} : {};
+  openSheet("New payment link", `<form id="plForm" novalidate>
+    <div class="seg" role="group" aria-label="Link type" style="margin-bottom:14px"><button type="button" data-plk="td" aria-pressed="true">TickDost plan</button><button type="button" data-plk="custom" aria-pressed="false">Custom amount</button></div>
+    <div class="two2"><div class="fl" id="plMonthsWrap"><label for="plMonths">Plan</label><select class="in" id="plMonths"><option value="1">1 month</option><option value="3" selected>3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></div>
+      <div class="fl"><label for="plAmt">Price (₹)</label><input class="in" id="plAmt" type="number" inputmode="numeric" min="1" max="500000" step="1" placeholder="e.g. 2999"></div></div>
+    <div class="fl"><label for="plTitle">What it's for (shown on the payment page and receipt)</label><input class="in" id="plTitle" maxlength="120" value="TickDost · 3 months"></div>
+    <div class="fl"><label for="plEmail" id="plEmailLab">Their TickDost login email (access switches on for this email)</label><input class="in" id="plEmail" type="email" inputmode="email" autocapitalize="none" spellcheck="false" value="${esc(c ? c.email : "")}"></div>
+    <div class="two2"><div class="fl"><label for="plName">Name (optional)</label><input class="in" id="plName" maxlength="80" value="${esc(p.name || "")}"></div>
+      <div class="fl"><label for="plPhone">WhatsApp (optional)</label><input class="in" id="plPhone" type="tel" inputmode="tel" maxlength="20" value="${esc(p.phone ? p10(p.phone) : "")}"></div></div>
+    <div class="fl"><label for="plNote">Note on the receipt (optional)</label><input class="in" id="plNote" maxlength="200" placeholder="e.g. Includes setup call"></div>
+    <button class="btn y full" type="submit" id="plSave">${svg("link")}Create payment link</button><div class="msg" id="plMsg" role="status"></div></form>`);
+  let kind = "td", touched = false;
+  const syncTitle = () => { if (kind === "td" && !touched) { const m = +$("#plMonths").value; $("#plTitle").value = `TickDost · ${m} month${m === 1 ? "" : "s"}`; } };
+  $("#plTitle").addEventListener("input", () => { touched = true; });
+  $("#plMonths").addEventListener("change", syncTitle);
+  $("#sheetBody").querySelectorAll("[data-plk]").forEach(b => b.addEventListener("click", () => {
+    kind = b.dataset.plk; $("#sheetBody").querySelectorAll("[data-plk]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("#plMonthsWrap").classList.toggle("hide", kind !== "td");
+    $("#plEmailLab").textContent = kind === "td" ? "Their TickDost login email (access switches on for this email)" : "Their email (for the receipt)";
+    if (!touched) $("#plTitle").value = kind === "td" ? "TickDost · " + $("#plMonths").value + " months" : "";
+    syncTitle(); if (kind !== "td") $("#plTitle").focus();
+  }));
+  $("#plForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = (x, bad) => { $("#plMsg").textContent = x; $("#plMsg").classList.toggle("bad", !!bad); };
+    const amount = Math.round(+$("#plAmt").value), title = $("#plTitle").value.trim(), email = $("#plEmail").value.trim().toLowerCase();
+    const phone = p10($("#plPhone").value);
+    if (!(amount >= 1 && amount <= 500000)) return m("Enter a price between ₹1 and ₹5,00,000.", true);
+    if (title.length < 2) return m("Say what the payment is for.", true);
+    if (!looksLikeEmail(email)) return m("Enter their email.", true);
+    if ($("#plPhone").value.trim() && !phone) return m("Enter a 10-digit WhatsApp number, or leave it empty.", true);
+    $("#plSave").disabled = true; m("Creating…");
+    const row = { title, amount, email, name: $("#plName").value.trim() || null, phone: phone || null, td_months: kind === "td" ? +$("#plMonths").value : null, note: $("#plNote").value.trim() || null };
+    const { data, error } = await sb.from("pay_links").insert(row).select().single();
+    $("#plSave").disabled = false;
+    if (error) return m("Couldn't create: " + error.message, true);
+    D.links.unshift(data); if (tab === "tickdost") renderList();
+    linkDone(data);
+  });
+}
+function linkDone(l) {
+  openSheet("Payment link ready", `<p class="sub" style="margin:0">${esc(l.title)} · <b style="color:var(--ink)">${inr(l.amount)}</b> · ${esc(l.email)}</p>
+    <div class="linkbox">${esc(linkUrl(l))}</div>
+    <div class="menu"><button type="button" class="btn y" data-pl-copy="${esc(l.id)}">${svg("copy")}Copy link</button>
+      <button type="button" class="btn wa" data-pl-wa="${esc(l.id)}">${svg("chat")}${l.phone ? "Send on WhatsApp to +" + esc(waNum(l.phone)) : "Send on WhatsApp"}</button>
+      <button type="button" class="btn" data-pl-share="${esc(l.id)}">${svg("share")}Share another way</button></div>
+    <p class="sub" style="margin:12px 0 0">${l.td_months ? "TickDost switches on by itself the moment they pay. " : ""}It works once. You'll see it as Paid in TickDost → Payment links and Orders → Payments.</p>`);
+}
+async function copyText(x) {
+  try { await navigator.clipboard.writeText(x); toast("Copied"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = x; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Copied"); } catch (e2) { toast(x); } ta.remove(); }
+}
+function sendLink(l) {
+  const to = l.phone ? waNum(l.phone) : "";
+  window.open("https://wa.me/" + to + "?text=" + encodeURIComponent(linkMessage(l)), "_blank", "noopener");
+}
+async function shareLink(l) {
+  if (navigator.share) { try { await navigator.share({ title: l.title, text: linkMessage(l) }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  copyText(linkMessage(l));
+}
+async function cancelLink(l) {
+  if (!confirmTwice(l.id)) return toast("Tap Cancel again to confirm");
+  const { error } = await sb.from("pay_links").update({ status: "cancelled" }).eq("id", l.id).eq("status", "open");
+  if (error) return toast("Couldn't cancel: " + error.message);
+  l.status = "cancelled"; renderList(); toast("Link cancelled. It no longer accepts payments.");
+}
+let armed = "", armedAt = 0;
+const confirmTwice = key => { const ok = armed === key && Date.now() - armedAt < 4000; armed = ok ? "" : key; armedAt = Date.now(); return ok; };
+
+/* receipt details */
+function bizSheet() {
+  const b = D.biz && !Array.isArray(D.biz) ? D.biz : {};
+  openSheet("Receipt details", `<form id="bzForm" novalidate>
+    <p class="sub" style="margin:0 0 12px">Printed on every payment receipt.</p>
+    <div class="fl"><label for="bzName">Business name</label><input class="in" id="bzName" maxlength="120" value="${esc(b.legal_name || "Your Social Dost")}"></div>
+    <div class="fl"><label for="bzAddr">Address</label><textarea class="ta" id="bzAddr" maxlength="300" style="min-height:70px">${esc(b.address || "")}</textarea></div>
+    <div class="two2"><div class="fl"><label for="bzEmail">Email</label><input class="in" id="bzEmail" type="email" value="${esc(b.email || "")}"></div>
+      <div class="fl"><label for="bzPhone">Phone</label><input class="in" id="bzPhone" value="${esc(b.phone || "")}"></div></div>
+    <div class="fl"><label for="bzGst">GSTIN (leave empty if you aren't GST-registered)</label><input class="in" id="bzGst" maxlength="15" autocapitalize="characters" spellcheck="false" value="${esc(b.gstin || "")}" placeholder="27ABCDE1234F1Z5"></div>
+    <button class="btn y full" type="submit" id="bzSave">Save</button><div class="msg" id="bzMsg" role="status"></div></form>`);
+  $("#bzForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = (x, bad) => { $("#bzMsg").textContent = x; $("#bzMsg").classList.toggle("bad", !!bad); };
+    const gst = $("#bzGst").value.trim().toUpperCase();
+    if (gst && !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gst)) return m("That GSTIN doesn't look right. It has 15 characters, like 27ABCDE1234F1Z5.", true);
+    const row = { legal_name: $("#bzName").value.trim() || "Your Social Dost", address: $("#bzAddr").value.trim() || null, email: $("#bzEmail").value.trim() || null,
+      phone: $("#bzPhone").value.trim() || null, gstin: gst || null, updated_at: new Date().toISOString() };
+    $("#bzSave").disabled = true; m("Saving…");
+    const { data, error } = await sb.from("biz_settings").update(row).eq("id", 1).select().single();
+    $("#bzSave").disabled = false;
+    if (error) return m("Couldn't save: " + error.message, true);
+    D.biz = data; closeSheet(); toast("Receipt details saved");
+  });
 }
 
 /* ---------- sheets ---------- */
@@ -759,16 +1026,36 @@ function templates(kind, r) {
       ["Ask for review", `Hi ${f}, hope you're happy with the work! Would you mind leaving a quick review? It really helps a small business like mine 🙏`]
     ];
   }
+  if (kind === "pay") {
+    const it = itemsShort(r.items);
+    if (r.status === "paid") return [
+      ["Thanks", `Hi ${f}, thank you for your payment of ${inr(r.amount)} for ${it} ✅ Here's your receipt: ${SITE}/receipt?o=${r.id}\nI'll get started and keep you posted here.`],
+      ["Need details", `Hi ${f}, thanks for your order (${it})! To get started, could you send me your business details and any brand files (logo, photos) here?`]
+    ];
+    return [
+      ["Payment help", `Hi ${f}, Niraj from Your Social Dost here 👋 I saw your payment for ${it} (${inr(r.amount)}) didn't go through. Want me to help, or send you a payment link?`],
+      ["Quick call", `Hi ${f}, I noticed you were checking out ${it}. Any questions before you go ahead? Happy to do a quick 15-min call: ${BOOK}`]
+    ].concat(r.link_id ? [["Resend link", `Hi ${f}, here's your payment link again: ${SITE}/pay?l=${r.link_id}`]] : []);
+  }
+  if (kind === "td") {
+    const end = r.active_until ? fmt(r.active_until, { day: "numeric", month: "long" }) : "";
+    return [
+      ["Check in", `Hi ${f}, Niraj here from Your Social Dost 👋 How is TickDost working for you? Need help with templates or a campaign?`],
+      ["Renewal", end ? `Hi ${f}, your TickDost plan ends on ${end}. Want me to send you a renewal link so there's no break?` : `Hi ${f}, want me to send you a TickDost renewal link?`],
+      ["Connect number", `Hi ${f}, your TickDost workspace is ready, but your WhatsApp number isn't connected yet. Shall we connect it together on a quick call? ${BOOK}`]
+    ];
+  }
   return [["Hello", `Hi ${f}, Niraj here from Your Social Dost 👋`], ["Book a call", `Hi ${f}, Niraj from Your Social Dost here. Want to hop on a free 15-min growth call? Pick a time: ${BOOK}`]];
 }
-const recFor = (kind, id) => kind === "call" ? D.calls.find(x => x.id === id) : kind === "enq" ? D.enq.find(x => x.id === id) : kind === "order" ? D.orders.find(x => x.id === id) : P[id];
+const recFor = (kind, id) => kind === "call" ? D.calls.find(x => x.id === id) : kind === "enq" ? D.enq.find(x => x.id === id) : kind === "order" ? D.orders.find(x => x.id === id)
+  : kind === "pay" ? D.pays.find(x => x.id === id) : kind === "td" ? D.td[id] : P[id];
 function waSheet(kind, id) {
   const r = recFor(kind, id); if (!r) return;
   const p = (kind === "person" ? r : person(r)) || {};
-  const num = waNum(kind === "call" ? r.whatsapp : kind === "enq" ? r.phone : p.phone);
+  const num = waNum(kind === "call" ? r.whatsapp : kind === "enq" || kind === "pay" ? r.phone : p.phone);
   if (!num) return toast("No WhatsApp number for this person.");
   const tp = templates(kind, r);
-  openSheet("Message " + firstName(r.name || p.name), `<p class="sub" style="margin:0 0 10px">To +${esc(num)}. Pick a message, change it if you like, then open WhatsApp.</p>
+  openSheet("Message " + firstName(r.name || p.name || (r.email || "").split("@")[0]), `<p class="sub" style="margin:0 0 10px">To +${esc(num)}. Pick a message, change it if you like, then open WhatsApp.</p>
     <div class="filters" role="group" aria-label="Message templates">${tp.map((x, i) => `<button type="button" class="chip" data-tpl="${i}" aria-pressed="${i === 0}">${esc(x[0])}</button>`).join("")}<button type="button" class="chip" data-tpl="-1" aria-pressed="false">Blank</button></div>
     <textarea class="ta" id="waText" rows="5" aria-label="Message">${esc(tp[0][1])}</textarea>
     ${kind === "enq" && r.status === "new" ? `<label class="chk"><input type="checkbox" id="waMark" checked> Mark this lead as Contacted</label>` : `<div style="height:12px"></div>`}
@@ -790,9 +1077,11 @@ function personSheet(id) {
   p.calls.forEach(c => { const s = stOf("call", c.status); ev.push([t(c.slot_start), "phone", `Growth call · ${esc(when(c.slot_start))}`, `<span class="pill ${s[2]}">${esc(s[1])}</span>${c.note ? `<div class="note">${esc(c.note)}</div>` : ""}`]); });
   p.leads.forEach(e => { const s = stOf("enq", e.status); ev.push([t(e.created_at), "inbox", `Order enquiry · ${inr(e.total)}`, `<span class="sub">${esc(fmt(e.created_at, { day: "numeric", month: "short", year: "numeric" }))} · ${esc(itemsShort(e.items))}</span> <span class="pill ${s[2]}">${esc(s[1])}</span>${e.admin_note ? `<div class="note">📝 ${esc(e.admin_note)}</div>` : ""}`]); });
   p.orders.forEach(o => { const s = stOf("order", o.status); ev.push([t(o.created_at), "bag", `Order · ${inr(o.total)}`, `<span class="sub">${esc(fmt(o.created_at, { day: "numeric", month: "short", year: "numeric" }))} · ${esc(itemsShort(o.items))}</span> <span class="pill ${s[2]}">${esc(s[1])}</span>`]); });
+  p.pays.forEach(y => { const s = PAY_ST[y.status] || PAY_ST.created; ev.push([t(y.paid_at || y.created_at), "link", `Online payment · ${inr(y.amount)}`, `<span class="sub">${esc(fmt(y.paid_at || y.created_at, { day: "numeric", month: "short", year: "numeric" }))} · ${esc(itemsShort(y.items))}</span> <span class="pill ${s[1]}">${esc(s[0])}</span>${y.status === "paid" ? ` <a class="sub" href="${SITE}/receipt?o=${encodeURIComponent(y.id)}" target="_blank" rel="noopener">receipt</a>` : ""}`]); });
   ev.sort((a, b) => b[0] - a[0]);
   const won = p.leads.filter(e => e.status === "won").reduce((s, e) => s + (+e.total || 0), 0) + p.orders.filter(o => o.status === "Delivered").reduce((s, o) => s + (+o.total || 0), 0);
-  const facts = [p.calls.length && plural(p.calls.length, "call"), p.leads.length && plural(p.leads.length, "lead"), p.orders.length && plural(p.orders.length, "order"), won && inr(won) + " won", p.account && "account since " + fmt(p.account.joined, { month: "short", year: "numeric" })].filter(Boolean);
+  const paidSum = p.pays.filter(y => y.status === "paid").reduce((a, y) => a + (+y.amount || 0), 0);
+  const facts = [p.calls.length && plural(p.calls.length, "call"), p.leads.length && plural(p.leads.length, "lead"), p.orders.length && plural(p.orders.length, "order"), won && inr(won) + " won", paidSum && inr(paidSum) + " paid online", p.td && "TickDost: " + tdLeft(p.td)[0].toLowerCase(), p.account && "account since " + fmt(p.account.joined, { month: "short", year: "numeric" })].filter(Boolean);
   openSheet(nm, `<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="av lg">${esc(nm.slice(0, 1).toUpperCase())}</span><div>
       <div class="sub">${[num ? "+" + num : "", p.email].filter(Boolean).map(esc).join(" · ")}</div>${p.business ? `<div>${esc(p.business)}</div>` : ""}
       <div class="sub">${facts.map(esc).join(" · ")}</div></div></div>
@@ -852,8 +1141,13 @@ function menuSheet() {
   openSheet("Menu", `<div class="menu">${install}
     <button type="button" class="btn" data-share>${svg("share")}Share booking link</button>
     <a class="btn" href="${STORE}" target="_blank" rel="noopener">🛍️ Open your store</a>
+    <button type="button" class="btn" data-biz>🧾 Receipt details</button>
+    <p class="sub" id="payState" style="margin:2px 0 0">Online payments: checking…</p>
     <button type="button" class="btn" data-logout>Log out</button>
     <p class="sub" style="margin:6px 0 0">Signed in as ${esc(me)}. It asks you to log in again (Google or password) after 7 days.</p></div>`);
+  fetch(PAY_FN).then(r => r.json()).then(h => { const el = $("#payState"); if (!el) return;
+    el.textContent = !h.configured ? "Online payments: not set up yet (add the Cashfree keys in Supabase)." : h.mode === "production" ? "Online payments: live, real money (Cashfree)." : "Online payments: TEST MODE. The store's Pay button only shows with ?paytest in the address."; })
+    .catch(() => { const el = $("#payState"); if (el) el.textContent = "Online payments: couldn't check right now."; });
 }
 
 async function shareBook() {
@@ -873,13 +1167,24 @@ async function setStatus(k, id, v) {
 }
 
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-go],[data-st],[data-wa],[data-person],[data-share],[data-kw-edit],[data-kw-new],[data-range],[data-flead],[data-forder],[data-wk],[data-close],[data-install],[data-logout]");
+  const el = e.target.closest("[data-go],[data-st],[data-wa],[data-person],[data-share],[data-kw-edit],[data-kw-new],[data-range],[data-flead],[data-forder],[data-wk],[data-close],[data-install],[data-logout],[data-oview],[data-fpay],[data-td-give],[data-td-link],[data-td-stop],[data-pl-copy],[data-pl-wa],[data-pl-share],[data-pl-cancel],[data-biz]");
   if (!el) return;
   const d = el.dataset;
   if (d.close !== undefined) return closeSheet();
   if (d.go) { closeSheet(); return go(d.go, d.f); }
   if (d.st) return setStatus(d.st, d.id, d.v);
-  if (d.wa) { const [k, id] = d.wa.split(":"); return waSheet(k, +id); }
+  if (d.wa) { const i = d.wa.indexOf(":"), k = d.wa.slice(0, i), id = d.wa.slice(i + 1); return waSheet(k, k === "pay" ? id : +id); }
+  if (d.oview) { oView = d.oview; q = ""; return render(); }
+  if (d.fpay) { fPay = d.fpay; return render(); }
+  if (d.tdGive !== undefined) return giveSheet(d.tdGive === "" ? null : D.td[+d.tdGive]);
+  if (d.tdLink !== undefined) return linkSheet(d.tdLink === "" ? null : D.td[+d.tdLink]);
+  if (d.tdStop !== undefined) return stopSheet(D.td[+d.tdStop]);
+  const lk = id => D.links.find(l => l.id === id);
+  if (d.plCopy) { const l = lk(d.plCopy); return l && copyText(linkUrl(l)); }
+  if (d.plWa) { const l = lk(d.plWa); return l && sendLink(l); }
+  if (d.plShare) { const l = lk(d.plShare); return l && shareLink(l); }
+  if (d.plCancel) { const l = lk(d.plCancel); return l && cancelLink(l); }
+  if (d.biz !== undefined) return bizSheet();
   if (d.person) return personSheet(+d.person);
   if (d.share !== undefined) return shareBook();
   if (d.kwEdit) return kwSheet(d.kwEdit);
