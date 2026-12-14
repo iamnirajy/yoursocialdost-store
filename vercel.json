@@ -23,6 +23,14 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/:path((?!tickdost/api(?:/|$)).*)",
+      "has": [{ "type": "host", "value": "yoursocialdost.vercel.app" }],
+      "destination": "https://www.yoursocialdost.in/:path",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/tickdost",
