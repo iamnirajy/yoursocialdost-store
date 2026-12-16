@@ -55,7 +55,7 @@ def head(title, desc, path, image, graph, og_type="article", extra=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages.css">
 <link rel="stylesheet" href="/blog.css">
 <script type="application/ld+json">{ld}</script>
@@ -111,7 +111,7 @@ def render_post(p, products):
 </div></section>
 </article>
 <section class="band"><div class="wrap final"><div><h2>Let's get you more enquiries.</h2><p>Message us on WhatsApp or book a free 15-minute call. We'll tell you honestly where to start.</p></div><div class="cta"><a class="btn" href="{wa}" rel="noopener">Chat on WhatsApp</a><a class="btn" href="/book">Book a call</a></div></div></section>
-<section class="band"><div class="wrap"><h2 style="font-size:28px">Related services</h2><div class="related">{related}</div></div></section>
+<section class="band"><div class="wrap"><h2>Related services</h2><div class="related">{related}</div></div></section>
 </main>
 {footer_html()}
 {script}</body>

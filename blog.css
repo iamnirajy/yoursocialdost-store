@@ -1,13 +1,13 @@
 /* Blog index and posts. Loaded after pages.css. */
 .post{max-width:760px;margin:0 auto}
-.post-hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06}
-.post-hero .lead{font-size:clamp(17px,1.6vw,20px);color:#d9d6cc;margin:18px 0 22px}
+.post-hero h1{font-size:clamp(28px,3.5vw,42px);line-height:1.16}
+.post-hero .lead{font-size:clamp(16px,1.4vw,18px);color:#d9d6cc;margin:14px 0 20px}
 .by{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
 .by img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .by b{display:block;color:var(--ink);font-weight:600;font-size:15px}
 .cover{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line);margin:28px 0 0}
 
-.post h2{font-size:clamp(26px,3vw,34px);margin:52px 0 14px;scroll-margin-top:96px}
+.post h2{font-size:clamp(22px,2.2vw,28px);margin:46px 0 12px;scroll-margin-top:96px}
 .post h3{margin:28px 0 8px}
 .post p,.post li{color:#dedbd2}
 .post p{margin:0 0 16px}
@@ -15,7 +15,6 @@
 .post strong{color:var(--ink)}
 .post a:not(.btn){color:var(--y);text-underline-offset:3px}
 .post .crumbs a{color:var(--mute)}.post .crumbs a:hover{color:var(--ink)}
-.blog-hero h1{max-width:20ch}
 
 .answer{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--y);border-radius:18px;padding:22px 24px;margin:0 0 12px}
 .answer b{display:block;font:700 20px var(--fd);margin-bottom:8px;color:var(--ink)}
@@ -52,7 +51,7 @@
 .pcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(14px,2vw,22px)}
 .pcard:hover{border-color:var(--y)}
 .pcard img{display:block;width:100%;height:auto;border-radius:18px}
-.pcard h2{font-size:clamp(24px,2.6vw,34px);margin:8px 0 10px}
+.pcard h2{font-size:clamp(21px,2vw,27px);margin:8px 0 10px}
 .pcard p{margin:0 0 12px;color:#cfccc2}
 .pcard .meta{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.pcard{grid-template-columns:1fr}.inline-cta .btn{width:100%}.tbl th,.tbl td{padding:12px 14px}
