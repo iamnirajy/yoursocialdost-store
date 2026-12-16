@@ -18,10 +18,11 @@ PAGES = [
     {
         "slug": "terms",
         "title": "Terms of Service",
-        "desc": "How ordering, online payment, delivery, revisions and TickDost plans work at Your Social Dost.",
+        "desc": "How ordering, online payment, delivery, revisions, PingDost and TickDost work at Your Social Dost.",
+        "updated": "16 December 2026",
         "body": f"""
-<p>These terms apply when you buy a package, digital product or TickDost plan from <strong>Your Social Dost</strong>
-({ADDRESS}; "we", "us") on yoursocialdost.in or on WhatsApp. By placing an order you agree to them.</p>
+<p>These terms apply when you buy a package or digital product, or use PingDost or TickDost, from <strong>Your Social Dost</strong>
+({ADDRESS}; "we", "us") on yoursocialdost.in or on WhatsApp. By placing an order or using PingDost or TickDost you agree to them.</p>
 
 <h2>Packages and prices</h2>
 <ul>
@@ -61,6 +62,15 @@ so we don't guarantee a specific number of leads, sales, followers or rankings.<
 <h2>Revisions</h2>
 <p>Each package lists its revision rounds (for example, social post packs include 2). Extra rounds or new
 requests outside the agreed scope are quoted separately.</p>
+
+<h2>PingDost</h2>
+<ul>
+<li>PingDost replies to comments and messages on the Instagram professional account you connect, using the keywords, replies and links you set up. Connect only accounts you own or are allowed to manage.</li>
+<li>You are responsible for what you send. Your replies and links must follow the law and Instagram's and Meta's policies, and must not be spam, misleading or harmful. We may suspend accounts that break these rules.</li>
+<li>Instagram sets limits on automated messages and can change or stop access at any time, so we can't promise that every message will be delivered.</li>
+<li>You can disconnect your Instagram account at any time in PingDost or in your Meta settings. How we handle data is in our <a href="/privacy">Privacy Policy</a>.</li>
+<li>PingDost is made by Your Social Dost and is not affiliated with or endorsed by Instagram or Meta.</li>
+</ul>
 
 <h2>TickDost</h2>
 <ul>
@@ -205,7 +215,7 @@ def build(p):
             {"@type": "ListItem", "position": 1, "name": "Your Social Dost", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": p["title"], "item": url}]},
     ]}
-    return TEMPLATE.format(title=p["title"], desc=p["desc"], url=url, site=SITE, updated=UPDATED,
+    return TEMPLATE.format(title=p["title"], desc=p["desc"], url=url, site=SITE, updated=p.get("updated", UPDATED),
                            body=p["body"].strip(), jsonld=json.dumps(graph, ensure_ascii=False, separators=(",", ":")))
 
 
