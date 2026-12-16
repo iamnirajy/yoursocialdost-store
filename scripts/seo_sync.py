@@ -54,6 +54,10 @@ import sys as _sys
 _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_pages import PAGES as _LANDING  # noqa: E402
 PAGES[1:1] = [(p["slug"], "monthly", "0.9", p["title"].split(" | ")[0], p["desc"]) for p in _LANDING]
+# The blog built by build_blog.py
+from blog_posts import POSTS as _POSTS  # noqa: E402
+PAGES[-4:-4] = [("blog", "weekly", "0.8", "Blog", "Guides on WhatsApp, ads, Google and websites for local businesses in India")] + [
+    (f"blog/{p['slug']}", "monthly", "0.8", p["h1"], p["desc"]) for p in _POSTS]
 
 
 def serve():

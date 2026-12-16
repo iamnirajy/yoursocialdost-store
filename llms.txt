@@ -43,6 +43,8 @@ TickDost is Your Social Dost's own WhatsApp Business API inbox for Indian busine
 - [Book a free 15-minute growth call](https://www.yoursocialdost.in/book): Pick a day and slot; Niraj WhatsApp-calls you
 - [Free explainer video prompt library](https://www.yoursocialdost.in/prompts): Prompts that turn a topic into an animated explainer video with Claude; 4 styles free, 16 in Pro
 - [Field notes](https://www.yoursocialdost.in/story): How Your Social Dost turns attention into enquiries for local brands
+- [Blog](https://www.yoursocialdost.in/blog): Guides on WhatsApp, ads, Google and websites for local businesses in India
+- [WhatsApp Business API price in India: what you'll really pay in 2026](https://www.yoursocialdost.in/blog/whatsapp-business-api-price-india): Meta charges ₹0.8631 per marketing message and ₹0.115 per utility message in India, plus GST. See what's free and work out your monthly cost.
 - [Contact Your Social Dost](https://www.yoursocialdost.in/contact): WhatsApp, email, address and working hours
 - [Terms of service](https://www.yoursocialdost.in/terms): How orders, online payments, delivery and revisions work
 - [Refund and cancellation policy](https://www.yoursocialdost.in/refunds): When you can cancel, how refunds work and how long they take

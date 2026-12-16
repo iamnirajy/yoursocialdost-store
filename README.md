@@ -31,6 +31,14 @@ After changing `PRODUCTS`, `WORK` or `FAQ` in `index.html`, run:
 
 `scripts/build_pages.py` holds the content of the five service pages (WhatsApp Business API, WhatsApp marketing, Vasai-Virar, real estate, Instagram comment-to-DM) and builds them as static HTML with `pages.css`. Prices come from `PRODUCTS`. After editing it or `PRODUCTS`, run `python3 scripts/build_pages.py` and then `python3 scripts/seo_sync.py`. TickDost prices stay off these pages, the structured data and `llms.txt` while it's in early access (`PRIVATE_PRICES`).
 
+### Blog
+
+`/blog` is `blog.html` and each post is `blog/<slug>.html`. The text lives in `scripts/blog_posts.py` (newest first) and
+`scripts/build_blog.py` builds the pages with `pages.css` + `blog.css`. To add a post: add it to `POSTS`, save a 1200x630
+cover as `blog/<slug>.jpg`, then run `python3 scripts/build_blog.py` and `python3 scripts/seo_sync.py`. Meta's WhatsApp
+rates are in `RATES` at the top of `blog_posts.py`; the table, examples and calculator all read from there, except the
+rates written in sentences, so search for the old number too.
+
 ## Online payments (Cashfree)
 
 - **Server:** Supabase edge function `pay` (`supabase/functions/pay/index.ts`, deployed with JWT verification off).

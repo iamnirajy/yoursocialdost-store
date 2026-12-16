@@ -84,6 +84,7 @@ PAGES = [
       ["Can I send bulk WhatsApp messages?", "You can send broadcasts with Meta-approved templates to customers who opted in to hear from you. TickDost shows the estimated cost before you send and handles opt-outs. It doesn't send spam or messages to people who haven't agreed to receive them."],
       ["Does TickDost work with click-to-WhatsApp ads?", "Yes. When someone messages you from a Facebook or Instagram click-to-WhatsApp ad, TickDost tags the lead with the ad automatically, so you can see which ads bring real conversations."],
     ],
+    "posts": [["whatsapp-business-api-price-india", "API price in India", "What Meta charges per message in 2026, with a calculator for your monthly cost."]],
     "related": ["whatsapp-marketing-agency", "real-estate-digital-marketing", "digital-marketing-agency-vasai-virar"],
   },
   {
@@ -331,9 +332,30 @@ def jsonld(page, products):
     return '<script type="application/ld+json">' + body.replace("</", "<\\/") + "</script>"
 
 
+def header_html(current=""):
+    """Top bar. `current` is the path of the page being built, e.g. "blog"."""
+    nav = "".join(f'<a href="/{s}"{" aria-current=\'page\'" if s == current else ""}>{e(n)}</a>'
+                  for s, n in NAV + [("blog", "Blog")])
+    return (f'<header><div class="bar"><a class="logo" href="/" aria-label="Your Social Dost home"><b>dost</b>'
+            f'<span>your social dost</span></a><nav aria-label="Services">{nav}</nav>'
+            f'<a class="btn pri" href="/book">Free 15-min call</a></div></header>')
+
+
+def footer_html():
+    services = "".join(f'<p><a href="/{s}">{e(BY_SLUG[s]["crumb"])}</a></p>' for s, _ in NAV)
+    return f"""<footer class="band"><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="/"><b>dost</b><span>your social dost</span></a><p style="margin-top:14px;max-width:30em">AI + ads digital marketing agency for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai.</p></div>
+<div><h3>Contact</h3><p>WhatsApp: <a href="https://wa.me/{WA}">+91 97672 42478</a></p><p>Email: <a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a></p><p>Instagram: <a href="https://instagram.com/yoursocialdost">@yoursocialdost</a></p><p>Nalasopara East, Palghar, Maharashtra 401209 · working across India</p></div>
+<div><h3>Services</h3>{services}<p><a href="/blog">Blog</a></p><p><a href="/#catalog">All packages and prices</a></p></div>
+</div>
+<div class="legal">© <span id="yr">2026</span> Your Social Dost. Prices exclude ad spend and taxes where applicable. · <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/contact">Contact</a></div>
+</div></footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear()</script>"""
+
+
 def render(page, products):
     url = SITE + page["slug"]
-    nav = "".join(f'<a href="/{s}"{" aria-current=\"page\"" if s == page["slug"] else ""}>{e(n)}</a>' for s, n in NAV)
     chips = "".join(f"<li>{e(c)}</li>" for c in page["chips"])
     blocks = ""
     for i, b in enumerate(page["blocks"]):
@@ -343,8 +365,9 @@ def render(page, products):
     related = "".join(
         f'<a href="/{r}"><b>{e(BY_SLUG[r]["crumb"])}</b><span>{e(BY_SLUG[r]["desc"][:110].rsplit(" ", 1)[0])}…</span></a>'
         for r in page["related"])
+    related = "".join(f'<a href="/blog/{slug}"><b>{e(t)}</b><span>{e(d)}</span></a>'
+                      for slug, t, d in page.get("posts", [])) + related
     wa = wa_link(page["wa"])
-    services = "".join(f'<p><a href="/{s}">{e(BY_SLUG[s]["crumb"])}</a></p>' for s, _ in NAV)
     h1_text = re.sub("<[^>]+>", "", page["h1"])
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -375,7 +398,7 @@ def render(page, products):
 {jsonld(page, products)}
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="/" aria-label="Your Social Dost home"><b>dost</b><span>your social dost</span></a><nav aria-label="Services">{nav}</nav><a class="btn pri" href="/book">Free 15-min call</a></div></header>
+{header_html(page["slug"])}
 <main>
 <section class="band hero"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{e(page["crumb"])}</span></nav>
@@ -387,17 +410,9 @@ def render(page, products):
 </div></section>
 {blocks}<section class="band" id="faq"><div class="wrap faq"><h2>Frequently asked questions</h2>{faq}</div></section>
 <section class="band"><div class="wrap final"><div><h2>Let's get you more enquiries.</h2><p>Message us on WhatsApp or book a free 15-minute call. We'll tell you honestly where to start.</p></div><div class="cta"><a class="btn" href="{wa}" rel="noopener">Chat on WhatsApp</a><a class="btn" href="/book">Book a call</a></div></div></section>
-<section class="band"><div class="wrap"><h2 style="font-size:28px">Related services</h2><div class="related">{related}</div></div></section>
+<section class="band"><div class="wrap"><h2 style="font-size:28px">{"Read next" if page.get("posts") else "Related services"}</h2><div class="related">{related}</div></div></section>
 </main>
-<footer class="band"><div class="wrap">
-<div class="fgrid">
-<div><a class="logo" href="/"><b>dost</b><span>your social dost</span></a><p style="margin-top:14px;max-width:30em">AI + ads digital marketing agency for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai.</p></div>
-<div><h3>Contact</h3><p>WhatsApp: <a href="https://wa.me/{WA}">+91 97672 42478</a></p><p>Email: <a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a></p><p>Instagram: <a href="https://instagram.com/yoursocialdost">@yoursocialdost</a></p><p>Nalasopara East, Palghar, Maharashtra 401209 · working across India</p></div>
-<div><h3>Services</h3>{services}<p><a href="/#catalog">All packages and prices</a></p></div>
-</div>
-<div class="legal">© <span id="yr">2026</span> Your Social Dost. Prices exclude ad spend and taxes where applicable. · <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/contact">Contact</a></div>
-</div></footer>
-<script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
+{footer_html()}
 </body>
 </html>
 """
