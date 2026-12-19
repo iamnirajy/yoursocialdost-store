@@ -46,7 +46,7 @@ def _examples():
 
 WHATSAPP_PRICE = {
     "slug": "whatsapp-business-api-price-india",
-    "title": "WhatsApp Business API Price in India (2026 Rates + Calculator)",
+    "title": "WhatsApp Business API Price in India: 2026 Rates",
     "h1": "WhatsApp Business API price in India: what you'll really pay in 2026",
     "desc": "Meta charges ₹0.8631 per marketing message and ₹0.115 per utility message in India, plus GST. See what's free and work out your monthly cost.",
     "crumb": "WhatsApp API price in India",

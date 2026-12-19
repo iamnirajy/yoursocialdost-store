@@ -147,6 +147,19 @@ Vasai-Virar and Mumbai and with clients across India.</p>
 <li><strong>Free 15-minute call:</strong> <a href="/book">book a slot</a> and we'll WhatsApp-call you.</li>
 </ul>
 
+<h2>Hours</h2>
+<p>Free 15-minute calls run every day from 9 AM to 12 midnight India time. We speak Hindi and English.</p>
+
+<h2>What we can help with</h2>
+<ul>
+<li><a href="/digital-marketing-agency-vasai-virar">Digital marketing for businesses in Vasai-Virar</a></li>
+<li><a href="/real-estate-digital-marketing">Real estate marketing for agents and builders</a></li>
+<li><a href="/whatsapp-marketing-agency">WhatsApp marketing and automation</a></li>
+<li><a href="/whatsapp-business-api">WhatsApp Business API with TickDost</a></li>
+<li><a href="/instagram-comment-to-dm">Instagram comment-to-DM automation</a></li>
+<li><a href="/#catalog">All packages and prices</a></li>
+</ul>
+
 <h2>Address</h2>
 <p>Your Social Dost<br>{ADDRESS}</p>
 

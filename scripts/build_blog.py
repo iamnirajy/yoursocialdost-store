@@ -12,7 +12,7 @@ import re
 from blog_posts import POSTS
 from build_pages import BY_SLUG, ROOT, SITE, e, footer_html, header_html, load_products, rupees, wa_link
 
-BLOG_TITLE = "Digital Marketing Blog for Local Businesses | Your Social Dost"
+BLOG_TITLE = "Marketing Blog for Local Businesses | Your Social Dost"
 BLOG_DESC = ("Simple guides on WhatsApp, Meta ads, Google and websites for local businesses in India, "
              "with real prices and numbers.")
 
@@ -141,6 +141,12 @@ def render_index():
 <p class="lead">Simple guides on WhatsApp, ads, Google and websites for local businesses in India.</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap posts">{cards}</div></section>
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:760px">
+<h2>What you'll find here</h2>
+<p>Your Social Dost is a digital marketing agency in Nalasopara, Vasai-Virar. This blog answers the questions local business owners ask us most, with real prices and real numbers instead of theory: what WhatsApp Business API messages cost, how much to spend on Meta and Google ads, how to get leads for real estate projects, and how to turn Instagram comments and DMs into enquiries.</p>
+<p>Every guide is written for shops, clinics, salons, coaching classes, restaurants, real estate agents and service brands in India. Prices are checked against the platforms' own rate cards and updated when they change.</p>
+<p>Need help putting a guide into practice? See <a href="/digital-marketing-agency-vasai-virar">our services in Vasai-Virar</a>, <a href="/whatsapp-marketing-agency">WhatsApp marketing</a> or <a href="/real-estate-digital-marketing">real estate marketing</a>, or <a href="/book">book a free 15-minute call</a>.</p>
+</div></section>
 <section class="band"><div class="wrap final"><div><h2>Have a question we should answer?</h2><p>Send it on WhatsApp. We'll reply, and it might become the next post.</p></div><div class="cta"><a class="btn" href="{wa_link("Hi Your Social Dost, I have a question for your blog: ")}" rel="noopener">Ask on WhatsApp</a></div></div></section>
 </main>
 {footer_html()}

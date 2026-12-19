@@ -45,7 +45,7 @@ PAGES = [
   {
     "slug": "whatsapp-business-api",
     "nav": "WhatsApp API",
-    "title": "WhatsApp Business API Provider in India | TickDost by Your Social Dost",
+    "title": "WhatsApp Business API Provider in India | TickDost",
     "desc": "TickDost is a WhatsApp Business API inbox for Indian businesses on Meta's official Cloud API: team inbox, broadcasts to opted-in customers, templates and a Chrome side panel.",
     "crumb": "WhatsApp Business API",
     "eyebrow": "WhatsApp Business API · India",
@@ -90,7 +90,7 @@ PAGES = [
   {
     "slug": "whatsapp-marketing-agency",
     "nav": "WhatsApp marketing",
-    "title": "WhatsApp Marketing Agency in Mumbai | WhatsApp Automation for Business",
+    "title": "WhatsApp Marketing Agency in Mumbai | Your Social Dost",
     "desc": "Your Social Dost is a WhatsApp marketing agency in Mumbai. We set up click-to-WhatsApp ads, auto-replies, lead capture and follow-ups so every enquiry gets an answer.",
     "crumb": "WhatsApp marketing",
     "eyebrow": "WhatsApp marketing · Mumbai",
@@ -133,7 +133,7 @@ PAGES = [
   {
     "slug": "digital-marketing-agency-vasai-virar",
     "nav": "Vasai-Virar",
-    "title": "Digital Marketing Agency in Vasai-Virar | Your Social Dost, Nalasopara",
+    "title": "Vasai-Virar Digital Marketing Services | Your Social Dost",
     "desc": "Your Social Dost is a digital marketing agency in Vasai-Virar, based in Nalasopara East. Meta and Google Ads, WhatsApp funnels, posts, reels and websites for local businesses.",
     "crumb": "Vasai-Virar",
     "eyebrow": "Digital marketing · Vasai · Virar · Nalasopara · Naigaon",
@@ -172,7 +172,7 @@ PAGES = [
   {
     "slug": "real-estate-digital-marketing",
     "nav": "Real estate",
-    "title": "Digital Marketing for Real Estate Agents & Builders | Your Social Dost",
+    "title": "Real Estate Digital Marketing in Mumbai | Your Social Dost",
     "desc": "Digital marketing for real estate agents and builders in Mumbai and Vasai-Virar: Meta lead ads for projects, WhatsApp follow-ups, landing pages, creatives and reels.",
     "crumb": "Real estate marketing",
     "eyebrow": "Real estate marketing · Mumbai · Vasai-Virar",
@@ -214,7 +214,7 @@ PAGES = [
   {
     "slug": "instagram-comment-to-dm",
     "nav": "Comment-to-DM",
-    "title": "Instagram Comment to DM Automation in India | Your Social Dost",
+    "title": "Instagram Comment-to-DM Automation | Your Social Dost",
     "desc": "Instagram comment-to-DM automation: when someone comments your keyword on a reel or post, they get your link in their DMs instantly. Done-for-you setup by Your Social Dost.",
     "crumb": "Instagram comment-to-DM",
     "eyebrow": "Instagram automation",

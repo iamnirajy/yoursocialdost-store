@@ -203,7 +203,7 @@ def jsonld(products, faq):
             "@type": "WebPage",
             "@id": SITE + "#webpage",
             "url": SITE,
-            "name": "Digital Marketing Agency in Vasai-Virar & Mumbai | Your Social Dost",
+            "name": "Digital Marketing Agency in Vasai-Virar | Your Social Dost",
             "isPartOf": {"@id": SITE + "#website"},
             "about": {"@id": org},
             "primaryImageOfPage": SITE + "og.png",
