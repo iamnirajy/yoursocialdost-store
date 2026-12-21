@@ -23,7 +23,8 @@ def nice_date(iso):
 
 
 def minutes(p):
-    words = re.sub("<[^>]+>", " ", p["body"] + " ".join(q + " " + a for q, a in p["faq"])).split()
+    body = re.sub(r'<p class="msg" data-l="hi".*?</p>', " ", p["body"], flags=re.S)  # one language only
+    words = re.sub("<[^>]+>", " ", body + " ".join(q + " " + a for q, a in p["faq"])).split()
     return max(1, round(len(words) / 220))
 
 

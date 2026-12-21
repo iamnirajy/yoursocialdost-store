@@ -128,6 +128,7 @@ PAGES = [
       ["Will my customers know it's automated?", "The welcome and menu messages are written in your brand's voice, and your team takes over the chat whenever a real conversation starts. Most customers simply see a quick, helpful reply."],
       ["Do you work outside Mumbai?", "Yes. We're based in Vasai-Virar, Mumbai, and work with businesses anywhere in India over WhatsApp and video calls."],
     ],
+    "posts": [["whatsapp-marketing-message-examples", "27 messages to copy", "Ready-to-send WhatsApp offers, reminders and follow-ups, in English and Hinglish."]],
     "related": ["whatsapp-business-api", "instagram-comment-to-dm", "real-estate-digital-marketing"],
   },
   {
