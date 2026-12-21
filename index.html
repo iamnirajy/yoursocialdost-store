@@ -63,16 +63,17 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .deal a{color:#0D0D0B;font-weight:700;text-decoration:none;white-space:nowrap}
 header{position:sticky;top:10px;z-index:30;padding:0 max(3vw,10px);margin-top:10px}
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
-.logo{white-space:nowrap;flex:none;display:flex;align-items:baseline;gap:10px;text-decoration:none;font:600 14px var(--ft);color:var(--mute)}
-.logo b{font:800 28px/1 var(--fd);letter-spacing:-.04em;color:var(--y);padding-left:6px}.logo b::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:var(--pink);margin-left:.04em}
-nav{display:flex;gap:16px;margin-left:auto;font-size:14px;white-space:nowrap}
+a.logo.ysd{display:inline-flex;width:max-content;max-width:100%;align-items:baseline;flex:none;gap:0;padding:0;white-space:nowrap;text-decoration:none;font:800 var(--wm,23px)/1 var(--fd,"New York",ui-serif,"Source Serif 4",Georgia,serif);letter-spacing:-.03em;color:#CCFF00}
+a.logo.ysd .ysd1{color:#F5F2EA;margin-right:.24em}a.logo.ysd .ysd2{color:#CCFF00}
+a.logo.ysd .ysd2::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#FF3D9A;margin-left:.04em}
+.bar a.logo.ysd{padding-left:6px}footer a.logo.ysd{--wm:26px}
+nav{display:flex;gap:14px;margin-left:auto;font-size:13px;white-space:nowrap}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
 .icons{display:flex;flex:none;gap:6px;align-items:center;margin-left:auto}
 nav+.icons{margin-left:18px}
-@media(max-width:1340px){.bar .logo span{display:none}}
-@media(max-width:1180px){nav .more{display:none}}
+@media(max-width:1260px){nav .more{display:none}}
 @media(max-width:980px){.cur{display:none}}
-@media(max-width:860px){nav+.icons{margin-left:auto}}
+@media(max-width:900px){nav+.icons{margin-left:auto}}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
 .ib svg,.cartbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cur{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:600 14px var(--ft);color-scheme:dark;cursor:pointer}
@@ -81,7 +82,10 @@ select option{background:#1A1A17;color:#F5F2EA}
 .cartbtn{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--pri);color:var(--onPri);font-weight:600}
 .cartbtn span{background:var(--pink);color:#0D0D0B;border-radius:999px;min-width:20px;padding:0 5px;font-size:12px;text-align:center}
 .bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.15)}}
-@media(max-width:860px){nav{display:none}.cur{display:none}.logo span{display:none}}
+@media(max-width:900px){nav{display:none}.cur{display:none}}
+.cartbtn em{font-style:normal}
+@media(max-width:480px){.bar a.logo.ysd{--wm:19px}.bar{gap:8px}}
+@media(max-width:420px){.cartbtn em{display:none}.cartbtn{padding:0 12px}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -391,13 +395,13 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
 
 <header>
   <div class="bar">
-    <a class="logo" href="#top" aria-label="Your Social Dost home"><b>dost</b><span>your social dost</span></a>
+    <a class="logo ysd" href="#top" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a>
     <nav><a href="#catalog" data-go="All">All services</a><a class="more" href="#bolu">Meet Bolu</a><a class="more" href="#about">About</a><a href="#work">Work</a><a href="#estimator">Lead estimator</a><a href="#tickdost">TickDost</a><a class="more" href="#catalog" data-go="Digital products">Digital products</a><a href="/prompts">Free prompts</a></nav>
     <div class="icons">
       <select class="cur" id="cur" aria-label="Currency"><option value="INR">INR ₹</option><option value="USD">USD $</option></select>
       <button class="ib" id="openSearch" aria-label="Search services"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <button class="ib" id="openAcct" aria-label="My account" style="position:relative"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><i id="acctDot" style="display:none;position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#1faa59;border:2px solid var(--card)"></i></button>
-      <button class="cartbtn" id="openCart" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Cart <span id="count">0</span></button>
+      <button class="cartbtn" id="openCart" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><em>Cart</em> <span id="count">0</span></button>
     </div>
   </div>
 </header>
@@ -710,7 +714,7 @@ input[type=range]{width:100%;accent-color:var(--y);height:32px}
 <footer class="band" id="contact">
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="#top"><b>dost</b><span>your social dost</span></a><p style="margin-top:14px;max-width:30em">AI + ads digital marketing agency for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai. Meta &amp; Google Ads, WhatsApp API and automation, design, reels and websites.</p></div>
+      <div><a class="logo ysd" href="#top" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a><p style="margin-top:14px;max-width:30em">AI + ads digital marketing agency for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai. Meta &amp; Google Ads, WhatsApp API and automation, design, reels and websites.</p></div>
       <div><h3>Contact</h3><p>Instagram: <a href="https://instagram.com/yoursocialdost">@yoursocialdost</a></p><p>LinkedIn: <a href="https://linkedin.com/in/yoursocialdost">Niraj Yadav</a></p><p>Website: <a href="https://www.yoursocialdost.in/">yoursocialdost.in</a></p><p>WhatsApp: <a href="https://wa.me/919767242478">+91 97672 42478</a></p><p>Email: <a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a></p><p>Nalasopara East, Palghar, Maharashtra 401209 · working across India</p></div>
       <div><h3>Shop</h3><p><a href="#catalog">All services</a></p><p><a href="#how">How ordering works</a></p><p><a href="#faq">FAQ</a></p><p><a href="/book">Book a free call</a></p><p><a href="/blog">Blog</a></p><p><a href="/prompts">Free prompt library</a></p><p><a href="/story">Field notes</a></p><p><a href="/tickdost">TickDost login</a></p></div>
       <div><h3>Services</h3><p><a href="/whatsapp-business-api">WhatsApp Business API</a></p><p><a href="/whatsapp-marketing-agency">WhatsApp marketing</a></p><p><a href="/real-estate-digital-marketing">Real estate marketing</a></p><p><a href="/instagram-comment-to-dm">Instagram comment-to-DM</a></p><p><a href="/digital-marketing-agency-vasai-virar">Digital marketing in Vasai-Virar</a></p></div>

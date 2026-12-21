@@ -95,10 +95,14 @@ textarea{min-height:76px;resize:vertical}
 .adm select{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px;color:var(--ink)}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
+a.logo.ysd{display:inline-flex;width:max-content;max-width:100%;align-items:baseline;flex:none;gap:0;padding:0;white-space:nowrap;text-decoration:none;font:800 var(--wm,23px)/1 var(--fd,"New York",ui-serif,"Source Serif 4",Georgia,serif);letter-spacing:-.03em;color:#CCFF00}
+a.logo.ysd .ysd1{color:#F5F2EA;margin-right:.24em}a.logo.ysd .ysd2{color:#CCFF00}
+a.logo.ysd .ysd2::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#FF3D9A;margin-left:.04em}
+@media(max-width:400px){a.logo.ysd{--wm:20px}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="/">dost<i>.</i></a><a class="back" href="/">← yoursocialdost</a></header>
+<header><a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a><a class="back" href="/">← yoursocialdost</a></header>
 
 <main class="wrap" id="app">
   <section id="pickView">

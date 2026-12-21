@@ -185,14 +185,16 @@ TEMPLATE = """<!DOCTYPE html>
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--ft)}}
 main{{max-width:760px;margin:0 auto;padding:48px 22px 80px}}
 a{{color:var(--y)}}h1{{font:600 clamp(28px,5vw,36px)/1.18 var(--fd);margin:0 0 6px}}h2{{font:600 22px/1.3 var(--fd);margin:34px 0 8px}}
-.mute{{color:var(--mute)}}.logo{{font:700 22px var(--fd);text-decoration:none;color:var(--ink)}}.logo span{{color:var(--y)}}
+.mute{{color:var(--mute)}}a.logo.ysd{{display:inline-flex;width:max-content;max-width:100%;align-items:baseline;flex:none;gap:0;padding:0;white-space:nowrap;text-decoration:none;font:800 var(--wm,23px)/1 var(--fd,"New York",ui-serif,"Source Serif 4",Georgia,serif);letter-spacing:-.03em;color:#CCFF00}}
+a.logo.ysd .ysd1{{color:#F5F2EA;margin-right:.24em}}a.logo.ysd .ysd2{{color:#CCFF00}}
+a.logo.ysd .ysd2::after{{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#FF3D9A;margin-left:.04em}}
 ul{{padding-left:20px}}li{{margin:4px 0}}hr{{border:0;border-top:1px solid var(--line);margin:36px 0}}
 .links a{{margin-right:14px}}
 </style>
 </head>
 <body>
 <main>
-<a class="logo" href="/">dost<span>.</span></a>
+<a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a>
 <h1 style="margin-top:28px">{title}</h1>
 <p class="mute">Last updated: {updated}</p>
 {body}

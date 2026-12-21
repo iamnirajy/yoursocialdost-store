@@ -337,8 +337,8 @@ def header_html(current=""):
     """Top bar. `current` is the path of the page being built, e.g. "blog"."""
     nav = "".join(f'<a href="/{s}"{" aria-current=\'page\'" if s == current else ""}>{e(n)}</a>'
                   for s, n in NAV + [("blog", "Blog")])
-    return (f'<header><div class="bar"><a class="logo" href="/" aria-label="Your Social Dost home"><b>dost</b>'
-            f'<span>your social dost</span></a><nav aria-label="Services">{nav}</nav>'
+    return (f'<header><div class="bar"><a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a>'
+            f'<nav aria-label="Services">{nav}</nav>'
             f'<a class="btn pri" href="/book">Free 15-min call</a></div></header>')
 
 
@@ -346,7 +346,7 @@ def footer_html():
     services = "".join(f'<p><a href="/{s}">{e(BY_SLUG[s]["crumb"])}</a></p>' for s, _ in NAV)
     return f"""<footer class="band"><div class="wrap">
 <div class="fgrid">
-<div><a class="logo" href="/"><b>dost</b><span>your social dost</span></a><p style="margin-top:14px;max-width:30em">AI + ads digital marketing agency for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai.</p></div>
+<div><a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a><p style="margin-top:14px;max-width:30em">AI + ads digital marketing agency for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai.</p></div>
 <div><h3>Contact</h3><p>WhatsApp: <a href="https://wa.me/{WA}">+91 97672 42478</a></p><p>Email: <a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a></p><p>Instagram: <a href="https://instagram.com/yoursocialdost">@yoursocialdost</a></p><p>Nalasopara East, Palghar, Maharashtra 401209 · working across India</p></div>
 <div><h3>Services</h3>{services}<p><a href="/blog">Blog</a></p><p><a href="/#catalog">All packages and prices</a></p></div>
 </div>
