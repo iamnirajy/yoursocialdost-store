@@ -294,7 +294,7 @@ export async function createScene(canvas,{reduced=false,mobile=false}={}){
   size();addEventListener('resize',size);
   const look={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{look.tx=(e.clientX/innerWidth-.5)*2;look.ty=(e.clientY/innerHeight-.5)*2},{passive:true});
   const cA=new T.Color(),cB=new T.Color(),tg=V(),cp=V(),mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
-  let t=0,first=true,slow=0,cnt=0;
+  let forced=null,t=0,first=true,slow=0,cnt=0;
   function render(f,dt){
     if(!reduced)t+=dt;else t=1.2;
     const i=Math.min(Math.floor(f),DAY.length-2),fr=clamp(f-i,0,1),k=smoothstep(fr,.12,.88),a=DAY[i],b=DAY[i+1],near=DAY[Math.round(f)];
@@ -328,7 +328,7 @@ export async function createScene(canvas,{reduced=false,mobile=false}={}){
     street.visible=!(cut&&kk);
     // Bolu
     const nb=cut?(kk?b:a):near;if(first||(cut&&Math.abs(bolu.st.x-nb.b.x)>20)){bolu.st.x=nb.b.x;bolu.st.z=nb.b.z;bolu.st.ry=nb.b.ry}
-    bolu.update(t,first?.4:Math.min(dt,.1),nb.b,nb.pose,look);
+    bolu.update(t,first?.4:Math.min(dt,.1),nb.b,forced||nb.pose,look);
     // camera
     cp.set(...mix(a.cam,b.cam,kk));const kz=cam.userData.k*(cut&&kk&&W/H<1.05?.78:1);cp.sub(tg).multiplyScalar(kz).add(tg);
     cp.x+=look.x*.75+(k>0&&k<1&&!cut?Math.sin(k*Math.PI)*-1.1:0);cp.y+=-look.y*.35+(k>0&&k<1&&!cut?Math.sin(k*Math.PI)*.9:0);cam.position.copy(cp);cam.lookAt(tg);
@@ -338,5 +338,5 @@ export async function createScene(canvas,{reduced=false,mobile=false}={}){
   }
   const ray=new T.Raycaster(),m2=new T.Vector2(),hitBolu=(x,y)=>{m2.set(x/W*2-1,1-y/H*2);ray.setFromCamera(m2,cam);return ray.intersectObject(bolu.body,true).length>0};
   const head=V(),anchor=()=>{bolu.body.getWorldPosition(head);head.y+=.95;head.project(cam);return{x:(head.x+1)/2*W,y:(1-head.y)/2*H}};
-  return{render,hitBolu,anchor,hop:()=>bolu.hop(),R};
+  return{render,hitBolu,anchor,hop:()=>bolu.hop(),setPose:p=>{if(p&&p!==forced)bolu.hop();forced=p},R};
 }

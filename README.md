@@ -58,6 +58,8 @@ rates written in sentences, so search for the old number too.
 
 - `index.html` is the 3D home page; its scripts, 3D library, fonts and pictures are in `3d/`.
 - `store.html` (`/store`) is the previous home page. It still runs login, the cart and online payment.
-  `/store#cart` opens the cart and `/store#login` opens the account panel. Both pages share the same saved cart.
+  `/store#cart` opens the cart. Both pages share the same saved cart.
+- `login.html` (`/login`) is the customer login and account page. Email links return to `/`, which passes them
+  on to `/login`, so the redirect address allowed in Supabase doesn't change. `/login?next=cart` returns to the cart.
 - Prices live in `PRODUCTS` in `store.html` and in `3d/data.js`. After changing them, run
   `python3 scripts/seo_sync.py`, then `python3 scripts/home_sync.py`, which stops if they don't match.

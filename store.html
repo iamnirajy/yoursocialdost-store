@@ -1082,7 +1082,7 @@ async function drawAcct(){
   $("#am").querySelectorAll("[data-robot]").forEach(e=>e.innerHTML=ROBOT);
   aMsg="";
 }
-function openAcct(){ show($("#am")); drawAcct(); }
+function openAcct(){ location.href="/login"; } // login and the account now have their own page
 $("#am").addEventListener("submit", async e=>{ e.preventDefault();
   if(e.target.id==="aEmailF"){ aEmail=$("#aEmail").value.trim(); $("#aSend").disabled=true; $("#aSend").textContent="Sending…";
     const {error} = await sb.auth.signInWithOtp({email:aEmail, options:{shouldCreateUser:true, emailRedirectTo:location.origin+"/"}});
@@ -1288,7 +1288,7 @@ $("#items").addEventListener("click", e=>{const b=e.target.closest("button");if(
 $("#biz").addEventListener("input", renderCart); $("#cname").addEventListener("input", renderCart); $("#cphone").addEventListener("input", renderCart);
 $("#waBtn").addEventListener("click", e=>{ if(!Object.keys(cart).length){e.preventDefault();toast("Add a package first");return;} saveOrder(); saveEnquiry(WHATSAPP?"whatsapp":"instagram"); if(user) setTimeout(()=>toast("Order saved to My orders"),300); });
 $("#openAcct").addEventListener("click", openAcct);
-$("#drawer").addEventListener("click", e=>{ if(e.target.closest("#hintLogin")) openAcct(); });
+$("#drawer").addEventListener("click", e=>{ if(e.target.closest("#hintLogin")) location.href="/login?next=cart"; });
 $("#copyBtn").addEventListener("click", async ()=>{ if(!Object.keys(cart).length){toast("Add a package first");return;}
   try{ await navigator.clipboard.writeText(orderText()); toast("Order copied. Paste it in WhatsApp"); }catch(err){ toast("Couldn't copy here"); } });
 $("#wGo").addEventListener("click", ()=>{ hideAll(); document.getElementById("catalog").scrollIntoView(); setTimeout(()=>{ mood("happy jump"); tip("I'm down here! Tap me anytime and I'll help you choose.",6000); },900); });
@@ -1317,7 +1317,7 @@ const fromHash=()=>{ const m=location.hash.match(/^#p-([a-z]+)$/); if(m&&P(m[1])
 if(/^#p-/.test(location.hash)) setTimeout(fromHash,300);
 // links from the home page: /store#cart opens the cart, /store#login opens the account panel
 if(location.hash==="#cart") setTimeout(()=>show($("#drawer")),300);
-if(location.hash==="#login") setTimeout(openAcct,300);
+if(location.hash==="#login") location.replace("/login");
 else if(!load("ysd-welcomed",false)){ store("ysd-welcomed",true); setTimeout(()=>{ mood("happy"); tip("Hi! Main Bolu. Tap me if you need help choosing a package.",6000); },3000); }
 else setTimeout(()=>{ mood("happy"); tip("Hi again! Bolu here. Tap me if you need help choosing a package."); },2500);
 }

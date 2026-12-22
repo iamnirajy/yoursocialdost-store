@@ -72,6 +72,9 @@ $('#faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p
 const TINT=[['pink','lime'],['lime','pink'],['ink','pink'],['ink','lime'],['pink','ink'],['lime','ink']];let ti=0;
 $('#tint').onclick=()=>{const [a,b]=TINT[ti=(ti+1)%TINT.length],c=$('#pic');c.style.setProperty('--card',`var(--${a})`);c.style.setProperty('--edge',`var(--${b})`)};
 
+/* ---------- say "My account" to people who are already logged in ---------- */
+try{if(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)))$$('[data-acct]').forEach(a=>a.textContent='My account')}catch{}
+
 /* ---------- old links: /#catalog, /#p-meta and so on still work ---------- */
 const OLD={catalog:'packages',estimator:'budget',bolu:'top',work:'about',how:'packages',faq:'questions'};
 const oldLink=()=>{const h=location.hash.slice(1),id=h.startsWith('p-')&&h.slice(2);if(id&&P(id)){$('#packages').scrollIntoView();openPack(id)}else if(OLD[h])document.getElementById(OLD[h]).scrollIntoView()};
