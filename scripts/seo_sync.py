@@ -2,8 +2,8 @@
 """Keep the site's search-engine and AI-crawler copies in step with the page data.
 
 The store draws its catalogue, portfolio and FAQ with JavaScript from the PRODUCTS, WORK
-and FAQ arrays in index.html. Most search and AI crawlers read only the HTML, so this
-script opens the page in a headless browser and writes into index.html:
+and FAQ arrays in store.html. Most search and AI crawlers read only the HTML, so this
+script opens the page in a headless browser and writes into store.html:
 
   - the rendered service cards, portfolio and FAQ (between the seo:* comments),
   - the JSON-LD structured data (business, services and prices, TickDost, founder, FAQ),
@@ -26,7 +26,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.yoursocialdost.in/"
-INDEX = ROOT / "index.html"
+INDEX = ROOT / "store.html"
 TODAY = datetime.date.today().isoformat()
 PRIVATE_PRICES = {"tickdost"}  # products whose prices stay off structured data and llms.txt (pre-launch)
 PAGES = [  # path, change frequency, priority, title, what it is
@@ -70,7 +70,7 @@ def serve():
 
 def read_page():
     httpd = serve()
-    url = f"http://127.0.0.1:{httpd.server_address[1]}/index.html"
+    url = f"http://127.0.0.1:{httpd.server_address[1]}/store.html"
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1280, "height": 900})
@@ -90,7 +90,7 @@ def read_page():
         for key, name in (("products", "PRODUCTS"), ("faq", "FAQ")):
             m = re.search(rf"\bconst {name} = (\[.*?\n\]);", src, re.S)
             if not m:
-                raise SystemExit(f"Couldn't find const {name} in index.html")
+                raise SystemExit(f"Couldn't find const {name} in store.html")
             data[key] = page.evaluate(f"() => ({m.group(1)})")
         browser.close()
     httpd.shutdown()
@@ -241,7 +241,7 @@ def faq_html(faq):
 def put(src, name, content):
     pat = re.compile(rf"(<!-- seo:{name}:start[^>]*-->)(.*?)(<!-- seo:{name}:end -->)", re.S)
     if not pat.search(src):
-        raise SystemExit(f"Marker seo:{name} not found in index.html")
+        raise SystemExit(f"Marker seo:{name} not found in store.html")
     return pat.sub(lambda m: m.group(1) + content + m.group(3), src, count=1)
 
 
@@ -334,7 +334,7 @@ def main():
     (ROOT / "llms.txt").write_text(llms_txt(products, faq), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / "catalog.json").write_text(catalog(products), encoding="utf-8")
-    print(f"Updated index.html ({len(products)} services, {len(faq)} FAQs), llms.txt, sitemap.xml and catalog.json")
+    print(f"Updated store.html ({len(products)} services, {len(faq)} FAQs), llms.txt, sitemap.xml and catalog.json")
 
 
 if __name__ == "__main__":

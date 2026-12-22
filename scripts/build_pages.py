@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the service landing pages (one per search topic) from the content below.
 
-Prices come from PRODUCTS in index.html, so the pages always match the store.
+Prices come from PRODUCTS in store.html, so the pages always match the store.
 Run after editing this file or PRODUCTS:  python3 scripts/build_pages.py
 Then run scripts/seo_sync.py to refresh the sitemap and llms.txt.
 """
@@ -19,7 +19,7 @@ PRIVATE_PRICES = {"tickdost"}  # pre-launch: no public price
 
 
 def load_products():
-    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    src = (ROOT / "store.html").read_text(encoding="utf-8")
     lit = re.search(r"\bconst PRODUCTS = (\[.*?\n\]);", src, re.S).group(1)
     out = subprocess.run(["node", "-e", f"process.stdout.write(JSON.stringify({lit}))"],
                          capture_output=True, text=True, check=True).stdout

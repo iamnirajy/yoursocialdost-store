@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the blog: blog.html (the list, at /blog) and blog/<slug>.html (each post).
 
-Posts live in scripts/blog_posts.py. Package prices come from PRODUCTS in index.html.
+Posts live in scripts/blog_posts.py. Package prices come from PRODUCTS in store.html.
 Run after editing a post:  python3 scripts/build_blog.py  then  python3 scripts/seo_sync.py
 Each post needs a 1200x630 cover at blog/<slug>.jpg.
 """
