@@ -78,4 +78,4 @@ else{const show=s=>{const u=s?.user||null;if(user!==undefined&&u?.id===user?.id)
 /* Bolu keeps you company: he checks his phone while you type and cheers when the link is sent */
 (async()=>{try{const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,m=await import('./scene.js');scene=await m.createScene($('#c'),{reduced,mobile:Math.min(innerWidth,innerHeight)<620});
   let last=performance.now();const f=now=>{const dt=Math.min(Math.max((now-last)/1000,0),.25);last=now;const r=$('#c').getBoundingClientRect();if(!document.hidden&&r.bottom>0)scene.render(5,dt);requestAnimationFrame(f)};
-  if(window.__hold)window.__draw=()=>{for(let i=0;i<8;i++)scene.render(5,.2)};else requestAnimationFrame(f);$('#c').classList.add('on')}catch(e){console.warn('3D is not available here',e)}window.__ready=1})();
+  if(window.__hold)window.__draw=()=>{for(let i=0;i<8;i++)scene.render(5,.2)};else requestAnimationFrame(f);$('#c').classList.add('on')}catch(e){console.warn('3D is not available here',e);$('#c').replaceWith(Object.assign(new Image(),{id:'still',alt:'',src:'/3d/img/bolu-wave.webp'}))}window.__ready=1})();

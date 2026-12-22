@@ -16,7 +16,7 @@
 <!-- head:end -->
 <style>
 body{background:var(--lime)}#top{position:relative;flex:1;display:flex;align-items:center;padding:110px var(--gut) 50px;padding-left:max(var(--gut),calc((100vw - 1240px)/2));overflow:hidden}
-#c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}#c.on{opacity:1}
+#c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}#c.on{opacity:1}#still{position:absolute;right:max(8vw,calc((100vw - 1240px)/2 + 40px));bottom:4%;height:min(70%,520px);width:auto}.in-acct #still{height:80%;bottom:0}
 #panel{position:relative;z-index:1;width:min(440px,100%);display:grid;gap:20px}#panel form{display:grid;gap:14px}#panel .note{font-size:15px}
 #panel input{width:100%;height:58px;padding:0 20px;border:2px solid var(--ink);border-radius:18px;background:#fff;font-size:17px}#panel label{display:block;margin-bottom:8px;font-size:17px}
 .msg{font-weight:600;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--chalk)}
@@ -42,7 +42,7 @@ main{flex:none;padding:0 var(--gut);background:var(--chalk)}
 #prof{display:grid;gap:14px}.card .fld input{border-color:transparent;background:var(--chalk);color:var(--ink)}#saved{font-weight:600;font-size:15px}#saved:empty{display:none}
 @media(max-width:1080px){.packs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px),(max-aspect-ratio:21/20){body:not(.in-acct) #top{align-items:flex-start}body:not(.in-acct) #c{transform:translateY(9%)}.in-acct #top{min-height:300px;padding-top:104px;padding-bottom:32px}.in-acct #c{opacity:0}}
+@media(max-width:760px),(max-aspect-ratio:21/20){body:not(.in-acct) #top{align-items:flex-start}body:not(.in-acct) #c{transform:translateY(9%)}.in-acct #top{min-height:300px;padding-top:104px;padding-bottom:32px}.in-acct #c{opacity:0}.in-acct #still{display:none}#still{right:50%;transform:translateX(50%);height:42%;bottom:2%}}
 @media(max-width:560px){.pk{grid-template-columns:minmax(0,1fr)}.pk .art{min-height:0;height:150px;overflow:hidden}.pk .art img{width:200px}.pk .bd{padding:22px}.pk .left{font-size:36px}}
 </style>
 </head>

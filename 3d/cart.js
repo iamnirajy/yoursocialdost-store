@@ -18,7 +18,7 @@ function draw(){const r=lines(cart);
       <div class="fld"><label for="cb">Business or note <span class="o">(optional)</span></label><textarea id="cb" maxlength="500" placeholder="Sharma Sweets, Vasai"></textarea></div>
       <p class="err" id="er" role="alert"></p>
       ${pay?`<button class="btn" id="go" type="submit">Pay ${inr(total(r))}</button>`:''}<a class="btn ${pay?'line':''}" id="wa" href="#">Send on WhatsApp</a>
-      <small>${pay?(pay.mode==='production'?'Secure payment by Cashfree: UPI, cards and netbanking. ':'TEST MODE: no real money moves. '):'We confirm the scope with you before you pay anything. '}Ad spend is separate. By paying you accept the <a href="/terms">terms</a> and <a href="/refunds">refund policy</a>.</small></form></div>`;
+      <small>${pay?(pay.mode==='production'?'Secure payment by Cashfree: UPI, cards and netbanking. ':'TEST MODE: no real money moves. '):'We confirm the scope with you before you pay anything. '}Ad spend is separate. By ordering you accept the <a href="/terms">terms</a> and <a href="/refunds">refund policy</a>.</small></form></div>`;
   for(const [id,k] of [['cn','name'],['cp','phone'],['ce','email'],['cb','note']]){const i=$('#'+id);if(i){i.value=f[k];i.oninput=()=>{f[k]=i.value;link()}}}link();
   $('#wa').onclick=()=>record(lines(cart),'whatsapp',f);$('#f').onsubmit=e=>{e.preventDefault();if(pay)start()}}
 const link=()=>{$('#wa').href=wa(message(lines(cart),[f.name,f.note].filter(x=>x.trim()).join(', ')))};
@@ -39,4 +39,4 @@ addEventListener('DOMContentLoaded',async()=>{try{sb=window.supabase.createClien
 // The Pay button shows only while Cashfree is live. /cart?paytest also shows it in test mode.
 (async()=>{let h=null;try{h=JSON.parse(sessionStorage.getItem('ysd-pay'))}catch{}
   if(!h)try{h=await(await fetch(SB+'/functions/v1/pay')).json();sessionStorage.setItem('ysd-pay',JSON.stringify(h))}catch{}
-  if(h?.configured&&(h.mode==='production'||/[?&]paytest\b/.test(location.search))){pay=h;draw()}})();
+  if(h?.configured&&(h.mode==='production'||/[?&]paytest\b/.test(location.search))){pay=h;$('#sub').textContent='Check it, then pay online or send it on WhatsApp.';draw()}})();
