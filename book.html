@@ -18,155 +18,69 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.yoursocialdost.in/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.yoursocialdost.in/book#webpage","url":"https://www.yoursocialdost.in/book","name":"Book a Free 15-Minute Marketing Call | Your Social Dost","description":"Book a free 15-minute growth call with Your Social Dost.","inLanguage":"en-IN","isPartOf":{"@id":"https://www.yoursocialdost.in/#website"},"publisher":{"@id":"https://www.yoursocialdost.in/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.yoursocialdost.in/"},{"@type":"ListItem","position":2,"name":"Book a free call","item":"https://www.yoursocialdost.in/book"}]}]}</script>
-<meta name="theme-color" content="#0D0D0B">
+<!-- head:start -->
+<meta name="theme-color" content="#CCFF00">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/3d/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/3d/site.css">
+<script src="/3d/site.js" defer></script>
+<!-- head:end -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,700..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0D0D0B;--ink:#F5F2EA;--mute:#A3A39A;--line:#33332E;--card:#1A1A17;--soft:#141412;--y:#CCFF00;--pink:#FF3D9A;--wa:#1faa59;
---fd:"New York",ui-serif,"Source Serif 4",Georgia,serif;--ft:"SF Pro Text",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ft);-webkit-font-smoothing:antialiased;padding-bottom:110px}
-a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;max-width:640px;margin:0 auto}
-.logo{font:800 26px/1 var(--fd);text-decoration:none;letter-spacing:-.02em}.logo i{color:var(--y);font-style:normal}
-.back{font-size:14px;color:var(--mute);text-decoration:none}
-.hero{display:flex;gap:16px;align-items:center;margin:6px 0 22px}
-.hero svg{flex:none;width:84px;height:84px}
-h1{font:700 clamp(27px,6vw,36px)/1.14 var(--fd);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
-h1 em{font-style:normal;color:var(--y)}
-.sub{color:var(--mute);margin:0;font-size:15px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
-.facts li{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
-h2{font:700 15px/1.2 var(--ft);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:26px 0 12px;display:flex;gap:10px;align-items:center}
-h2 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--y);color:#0D0D0B;font-size:13px;letter-spacing:0}
-.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.day{flex:none;scroll-snap-align:start;width:68px;padding:10px 0;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center;line-height:1.15}
-.day small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.day strong{display:block;font-size:22px;margin:3px 0 1px}
-.day span{font-size:11px;color:var(--mute)}
-.day[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#0D0D0B}
-.day[aria-pressed=true] small,.day[aria-pressed=true] span{color:#0D0D0B}
-.day:disabled{opacity:.35;cursor:not-allowed}
-.grp{margin:14px 0 4px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.slot{padding:11px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.slot:hover:not(:disabled){border-color:var(--y)}
-.slot[aria-pressed=true]{background:var(--y);color:#0D0D0B;border-color:var(--y)}
-.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
-.empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center}
-form{display:grid;gap:12px}
-label{display:grid;gap:6px;font-size:14px;font-weight:500}
-label span.o{color:var(--mute);font-weight:400}
-input,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:16px}
-input:focus,textarea:focus{border-color:var(--y);outline:none}
-textarea{min-height:76px;resize:vertical}
-.phone{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
-.phone:focus-within{border-color:var(--y)}
-.phone b{padding:13px 4px 13px 14px;color:var(--mute);font-weight:500}
-.phone input{border:0;background:none;padding-left:6px}
-.err{color:#ff8a8a;font-size:14px;min-height:0;margin:0}
-.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 26%);padding:24px 18px calc(16px + env(safe-area-inset-bottom))}
-.bar .in{max-width:604px;margin:0 auto;display:grid;gap:6px}
-.pick{font-size:13px;color:var(--mute);text-align:center}
-.pick strong{color:var(--ink)}
-.go{width:100%;padding:16px;border:0;border-radius:16px;background:var(--y);color:#0D0D0B;font-weight:700;font-size:17px}
-.go:disabled{background:#3b3b36;color:#8b8b82;cursor:not-allowed}
-.done{text-align:center;padding:24px 0}
-.done .tick{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--y);display:grid;place-items:center}
-.done h1{margin-bottom:10px}
-.ticket{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:20px 0;text-align:left;display:grid;gap:8px}
-.ticket div{display:flex;justify-content:space-between;gap:12px}.ticket span{color:var(--mute)}
-.btns{display:grid;gap:10px}
-.btn{display:block;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;text-align:center}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.note{color:var(--mute);font-size:13px}
-.skel{height:44px;border-radius:12px;background:linear-gradient(90deg,var(--card),#24241f,var(--card));background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-/* admin */
-.adm table{width:100%;border-collapse:collapse;font-size:14px}
-.adm td,.adm th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.adm th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.adm select{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px;color:var(--ink)}
-.hide{display:none!important}
-@media (prefers-reduced-motion:reduce){.skel{animation:none}}
-a.logo.ysd{display:inline-flex;width:max-content;max-width:100%;align-items:baseline;flex:none;gap:0;padding:0;white-space:nowrap;text-decoration:none;font:800 var(--wm,23px)/1 var(--fd,"New York",ui-serif,"Source Serif 4",Georgia,serif);letter-spacing:-.03em;color:#CCFF00}
-a.logo.ysd .ysd1{color:#F5F2EA;margin-right:.24em}a.logo.ysd .ysd2{color:#CCFF00}
-a.logo.ysd .ysd2::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#FF3D9A;margin-left:.04em}
-@media(max-width:400px){a.logo.ysd{--wm:20px}}
+.hero .in{align-items:end}.hero{padding-bottom:0}.hero .in>div{padding-bottom:clamp(40px,5vw,72px)}.hero img{width:min(100%,300px);margin:0 auto}
+.bk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,80px);align-items:start}.bk h2{font-size:30px;margin-bottom:16px}.bk section+section{margin-top:44px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scroll-snap-type:x proximity}.day{flex:none;scroll-snap-align:start;width:74px;padding:12px 0;border:0;border-radius:18px;background:#fff;text-align:center;line-height:1.15}.day small,.day span{display:block;font-size:14px;color:var(--mute)}.day strong{display:block;font:800 27px/1.1 var(--serif);margin:3px 0}
+.day[aria-pressed=true]{background:var(--ink);color:var(--lime)}.day[aria-pressed=true] :is(small,span){color:inherit}.day:disabled{opacity:.4;cursor:not-allowed}
+.grp{margin:20px 0 8px;font-weight:600;display:flex;justify-content:space-between}.grp span+span{font-weight:400;color:var(--mute);font-size:15px}.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.slot{min-height:48px;padding:0;border:0;border-radius:14px;background:#fff;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}.slot:hover:not(:disabled){background:var(--sand)}.slot[aria-pressed=true]{background:var(--ink)!important;color:var(--lime)}.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.empty{padding:24px;border-radius:20px;background:#fff}.skel{height:48px;border-radius:14px;background:var(--sand)}
+.side{position:sticky;top:104px;padding:30px;border-radius:28px;background:var(--pink)}#f{display:grid;gap:16px}.side .fld :is(input,textarea){border-color:transparent}.side .fld :is(input,textarea):focus{border-color:var(--ink)}.phone{display:flex;align-items:center;border:2px solid transparent;border-radius:16px;background:#fff}.phone:focus-within{border-color:var(--ink)}.phone b{padding-left:18px;font-weight:600}.fld .phone input{border:0!important;padding-left:10px;background:none;outline-offset:-3px}
+.pick{font-weight:600}.pick strong{font:800 23px/1.2 var(--serif);letter-spacing:-.02em;display:block}.side .btn{width:100%}.side .o{color:inherit}
+.done{max-width:760px;margin:0 auto}.done h2{font-size:clamp(36px,4.4vw,60px)}.ticket{margin:28px 0;padding:10px 28px;border-radius:28px;background:var(--lime)}.ticket div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:2px solid var(--ink)}.ticket div:first-child{border:0}.ticket strong{text-align:right}.note{color:var(--mute);font-size:15px}
+.hide{display:none!important}@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}.side{position:static;padding:26px 22px}.hero .in>div{padding-bottom:0}.hero img{width:170px}}
 </style>
 </head>
 <body>
-<header><a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a><a class="back" href="/">← yoursocialdost</a></header>
-
-<main class="wrap" id="app">
-  <section id="pickView">
-    <div class="hero">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c24 0 42 15 42 35S74 78 50 78c-5 0-10-.7-14-2L18 88l4-17C13 64 8 54 8 43 8 23 26 8 50 8z" fill="#CCFF00"/><ellipse cx="38" cy="40" rx="6" ry="8" fill="#0D0D0B"/><ellipse cx="62" cy="40" rx="6" ry="8" fill="#0D0D0B"/><circle cx="40" cy="37" r="2" fill="#fff"/><circle cx="64" cy="37" r="2" fill="#fff"/><path d="M38 56q12 10 24 0" stroke="#0D0D0B" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-      <div><h1>Book a free <em>15-min</em> growth call</h1>
-      <p class="sub">Apna din aur time choose karo. Niraj tumhe usi time WhatsApp call karega.</p></div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- nav:start book --><header class="nav"><a class="mark" href="/" aria-label="yoursocialdost, home">yoursocialdost<i></i></a><nav id="nav" aria-label="Main"><a href="/#packages">Packages</a><a href="/whatsapp-business-api">WhatsApp API</a><a href="/blog">Blog</a><a href="/book" aria-current="page">Book a call</a><a href="/login" data-acct>Log in</a></nav><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20"><path d="M2 6h16M2 14h16"/></svg></button><a class="mine" href="/cart">My list <b id="count">0</b></a></header><!-- nav:end -->
+<main id="main">
+<section class="band hero" id="topBand"><div class="in"><div><h1>book a free 15-minute call.</h1><p class="lead">Apna din aur time choose karo. Niraj will call you on WhatsApp at that time.</p><ul class="ticks" style="margin-top:0"><li>On WhatsApp</li><li>Every day, 9 am to midnight</li><li>Free, no obligation</li></ul></div><img src="/3d/img/bolu-text.webp" width="471" height="615" alt=""></div></section>
+<section class="band"><div class="in">
+  <div id="pickView" class="bk">
+    <div>
+      <section><h2>pick a day</h2><div class="days" id="days" role="group" aria-label="Day"></div></section>
+      <section><h2>pick a time</h2><p class="note" style="margin-top:-8px">India time</p><div id="slots"><div class="skel"></div></div></section>
     </div>
-    <ul class="facts"><li>📞 WhatsApp call</li><li>⏱ 15 minutes</li><li>🕘 Every day, 9 AM – 12 midnight</li><li>₹0, no obligation</li></ul>
-
-    <h2><b>1</b> Pick a day</h2>
-    <div class="days" id="days" role="group" aria-label="Day"></div>
-
-    <h2><b>2</b> Pick a time <span class="note" style="text-transform:none;letter-spacing:0;font-weight:400">(India time)</span></h2>
-    <div id="slots"><div class="skel"></div></div>
-
-    <h2><b>3</b> Your details</h2>
-    <form id="f" novalidate>
-      <label>Your name<input id="name" autocomplete="name" maxlength="80" required></label>
-      <label>WhatsApp number
-        <div class="phone"><b>+91</b><input id="wa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" maxlength="16" required></div>
-      </label>
-      <label>Business or Instagram handle <span class="o">(optional)</span><input id="biz" maxlength="120" placeholder="e.g. Sharma Sweets, @sharmasweets"></label>
-      <label>What do you want to grow? <span class="o">(optional)</span><textarea id="note" maxlength="500" placeholder="More walk-ins, Instagram followers, leads from ads…"></textarea></label>
+    <div class="side"><form id="f" novalidate>
+      <p class="pick" id="pick" aria-live="polite">Pick a day and a time</p>
+      <div class="fld"><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="80" required></div>
+      <div class="fld"><label for="wa">WhatsApp number</label><div class="phone"><b>+91</b><input id="wa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" maxlength="16" required></div></div>
+      <div class="fld"><label for="biz">Business or Instagram handle <span class="o">(optional)</span></label><input id="biz" maxlength="120" placeholder="Sharma Sweets, @sharmasweets"></div>
+      <div class="fld"><label for="note">What do you want to grow? <span class="o">(optional)</span></label><textarea id="note" maxlength="500" placeholder="More walk-ins, leads from ads…"></textarea></div>
       <p class="err" id="err" role="alert"></p>
-    </form>
-  </section>
-
-  <section id="doneView" class="done hide" aria-live="polite">
-    <div class="tick"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0D0D0B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <h1>Call booked!</h1>
-    <p class="sub">Niraj will WhatsApp-call you at this time. Keep WhatsApp handy!</p>
+      <button class="btn" id="go" type="submit" disabled>Book my call</button>
+    </form></div>
+  </div>
+  <div id="doneView" class="done hide" aria-live="polite">
+    <h2>call booked. see you there.</h2><p style="margin-top:16px;font-size:18px">Niraj will call you on WhatsApp at this time, so keep your phone handy.</p>
     <div class="ticket" id="ticket"></div>
-    <div class="btns">
-      <a class="btn" id="gcal" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
-      <a class="btn wa hide" id="waBtn" target="_blank" rel="noopener">Say hi on WhatsApp</a>
-      <a class="btn" href="/">Explore our growth packages</a>
-    </div>
-    <p class="note" style="margin-top:18px">Need another time? Book a new slot and the old one can be cancelled on the call.</p>
-  </section>
-
-  <section id="admView" class="adm hide">
-    <h1>Upcoming calls</h1>
-    <p class="sub" id="admMsg"></p>
-    <div id="admLogin" class="hide" style="display:grid;gap:10px;margin-top:16px">
-      <input id="admEmail" type="email" placeholder="yoursocialdost@gmail.com">
-      <button class="go" id="admSend" type="button">Email me a login code</button>
-      <input id="admCode" class="hide" inputmode="numeric" placeholder="6-digit code">
-      <button class="go hide" id="admVerify" type="button">Log in</button>
-    </div>
-    <div id="admList" style="margin-top:16px;overflow-x:auto"></div>
-  </section>
+    <div class="row"><a class="btn hide" id="waBtn" target="_blank" rel="noopener">Say hi on WhatsApp</a><a class="btn line" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+    <p class="note" style="margin-top:22px">Need another time? Book a new slot, and we’ll cancel the old one on the call.</p>
+  </div>
+</div></section>
 </main>
-
-<div class="bar" id="bar"><div class="in">
-  <div class="pick" id="pick">Pick a day and a time</div>
-  <button class="go" id="go" type="submit" form="f" disabled>Book my call</button>
-</div></div>
-
+<!-- footer:start --><footer><div class="in">
+  <div><a class="mark" href="/">yoursocialdost<i></i></a><p>AI and ads marketing for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai. Nalasopara East, Palghar, Maharashtra 401209.</p></div>
+  <div><h3>Talk to us</h3><a href="https://wa.me/919767242478">+91 97672 42478</a><a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a><a href="https://instagram.com/yoursocialdost">@yoursocialdost</a><a href="/book">Book a call</a></div>
+  <div><h3>Services</h3><a href="/whatsapp-business-api">WhatsApp Business API</a><a href="/whatsapp-marketing-agency">WhatsApp marketing</a><a href="/instagram-comment-to-dm">Comment to DM</a><a href="/real-estate-digital-marketing">For real estate</a><a href="/digital-marketing-agency-vasai-virar">Vasai-Virar</a></div>
+  <div><h3>More</h3><a href="/login" data-acct>Log in</a><a href="/#packages">All packages</a><a href="/tickdost">TickDost</a><a href="/prompts">Free prompts</a><a href="/blog">Blog</a><a href="/story">Field notes</a></div>
+  <div><h3>Policies</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></div>
+</div></footer><!-- footer:end -->
 <script>
 const SUPABASE_URL = "https://kicfxjxauadhbeqaiqpx.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_ZjIxvMuRnUQVftAm0HppWw_fNaFWsXi";
 const WHATSAPP = "919767242478";        // your WhatsApp number with country code, digits only, e.g. "919876543210" (shows a "Say hi" button)
-const OWNER = "yoursocialdost@gmail.com";
 const OPEN_H = 9, CLOSE_H = 24, STEP = 15, DAYS = 14, LEAD_MIN = 30;   // every day 9:00 AM–12:00 midnight IST, 15-min slots
 const IST = 330 * 60000;
 
@@ -180,7 +94,7 @@ const istParts = ms => { const d = new Date(ms + IST); return { y: d.getUTCFullY
 const istToMs = (y, m, d, h, mi) => Date.UTC(y, m, d, h, mi) - IST;
 const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const fmtTime = (h, mi) => `${((h + 11) % 12) + 1}:${String(mi).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-const fmtLong = ms => { const p = istParts(ms); return `${WD[p.wd]}, ${p.d} ${MO[p.m]} · ${fmtTime(p.h, p.mi)}`; };
+const fmtLong = ms => { const p = istParts(ms); return `${WD[p.wd]}, ${p.d} ${MO[p.m]}, ${fmtTime(p.h, p.mi)}`; };
 
 let taken = new Set(), days = [], dayIdx = 0, slot = null, busy = false;
 
@@ -211,7 +125,7 @@ function renderDays() {
 
 function renderSlots() {
   const dy = days[dayIdx];
-  if (!dy || !dy.list.length) { $("#slots").innerHTML = `<div class="empty">No slots left today. Pick another day 👆</div>`; return; }
+  if (!dy || !dy.list.length) { $("#slots").innerHTML = `<div class="empty">No slots left today. Pick another day.</div>`; return; }
   const groups = [["Morning", 9, 12], ["Afternoon", 12, 17], ["Evening", 17, 21], ["Night", 21, 24]];
   $("#slots").innerHTML = groups.map(([g, a, b]) => {
     const s = dy.list.filter(x => x.h >= a && x.h < b);
@@ -223,7 +137,7 @@ function renderSlots() {
 }
 
 function renderBar() {
-  $("#pick").innerHTML = slot ? `Your call: <strong>${fmtLong(slot)}</strong>` : "Pick a day and a time";
+  $("#pick").innerHTML = slot ? `Your call <strong>${fmtLong(slot)}</strong>` : "Pick a day and a time";
   $("#go").disabled = !slot || busy;
   $("#go").textContent = busy ? "Booking…" : "Book my call";
 }
@@ -258,7 +172,7 @@ $("#slots").addEventListener("click", e => {
 });
 
 const ERR = {
-  taken: "Oops, someone just took that slot. Please pick another time.",
+  taken: "Someone just took that slot. Please pick another time.",
   number: "Please enter a valid WhatsApp number (10 digits).",
   name: "Please enter your name.",
   slot: "That time isn't available any more. Please pick another slot.",
@@ -290,7 +204,7 @@ $("#f").addEventListener("submit", async e => {
 });
 
 function showDone(ms, name, num) {
-  $("#pickView").classList.add("hide"); $("#bar").classList.add("hide"); $("#doneView").classList.remove("hide");
+  $("#pickView").classList.add("hide"); $("#topBand").classList.add("hide"); $("#doneView").parentElement.parentElement.style.paddingTop = "150px"; $("#doneView").classList.remove("hide");
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   $("#ticket").innerHTML = `<div><span>When</span><strong>${fmtLong(ms)}</strong></div><div><span>Call on</span><strong>WhatsApp ${num.startsWith('91')&&num.length===12?'+91 '+num.slice(2,7)+' '+num.slice(7):'+'+num}</strong></div><div><span>Name</span><strong>${esc(name)}</strong></div><div><span>Length</span><strong>15 min</strong></div>`;
   const z = t => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -302,44 +216,6 @@ function showDone(ms, name, num) {
   }
   scrollTo({ top: 0, behavior: "smooth" });
 }
-
-// Owner view: /book?admin
-async function admin() {
-  $("#pickView").classList.add("hide"); $("#bar").classList.add("hide"); $("#admView").classList.remove("hide");
-  document.title = "Upcoming calls · dost.";
-  if (!sb) { $("#admMsg").textContent = "Supabase isn't reachable."; return; }
-  const { data: { session } } = await sb.auth.getSession();
-  const email = session && session.user && session.user.email;
-  if (email !== OWNER) {
-    $("#admMsg").textContent = email ? `Logged in as ${email}. Log in as the owner to see bookings.` : "Log in to see bookings.";
-    $("#admLogin").classList.remove("hide"); $("#admEmail").value = OWNER; return;
-  }
-  $("#admMsg").textContent = "All times are India time. Change a status after the call.";
-  const { data, error } = await sb.from("bookings").select("id,slot_start,name,whatsapp,business,note,source,status")
-    .gte("slot_start", new Date(Date.now() - 864e5).toISOString()).neq("status", "cancelled").order("slot_start");
-  if (error) { $("#admList").textContent = "Couldn't load: " + error.message; return; }
-  if (!data.length) { $("#admList").innerHTML = `<div class="empty">No calls booked yet.</div>`; return; }
-  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  $("#admList").innerHTML = `<table><tr><th>When</th><th>Who</th><th>Status</th></tr>` + data.map(r => {
-    const ms = new Date(r.slot_start).getTime();
-    return `<tr><td><strong>${fmtLong(ms)}</strong></td><td>${esc(r.name)}<br><a href="https://wa.me/${r.whatsapp}" target="_blank" rel="noopener">+${r.whatsapp}</a>${r.business ? "<br>" + esc(r.business) : ""}${r.note ? `<br><span class="note">${esc(r.note)}</span>` : ""}<br><span class="note">via ${esc(r.source)}</span></td>
-    <td><select data-id="${r.id}">${["booked","done","no-show","cancelled"].map(s => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`;
-  }).join("") + `</table>`;
-}
-$("#admList").addEventListener("change", async e => {
-  const s = e.target.closest("select"); if (!s) return;
-  const { error } = await sb.from("bookings").update({ status: s.value }).eq("id", +s.dataset.id);
-  if (error) alert("Couldn't save: " + error.message);
-});
-$("#admSend").addEventListener("click", async () => {
-  const { error } = await sb.auth.signInWithOtp({ email: $("#admEmail").value.trim(), options: { shouldCreateUser: false, emailRedirectTo: location.href } });
-  $("#admMsg").textContent = error ? error.message : "Code sent. Check your email.";
-  if (!error) { $("#admCode").classList.remove("hide"); $("#admVerify").classList.remove("hide"); }
-});
-$("#admVerify").addEventListener("click", async () => {
-  const { error } = await sb.auth.verifyOtp({ email: $("#admEmail").value.trim(), token: $("#admCode").value.trim(), type: "email" });
-  if (error) $("#admMsg").textContent = error.message; else { $("#admLogin").classList.add("hide"); admin(); }
-});
 
 // The owner view now lives at /admin (Gmail + password)
 if (new URLSearchParams(location.search).has("admin")) location.replace("/admin"); else init();

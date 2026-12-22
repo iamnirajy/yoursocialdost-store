@@ -1,32 +1,18 @@
 #!/usr/bin/env python3
-"""Keep the site's search-engine and AI-crawler copies in step with the page data.
+"""Refresh what search engines and the payment server read, from 3d/data.js:
+structured data in index.html, llms.txt, sitemap.xml and catalog.json (the prices checkout charges).
 
-The store draws its catalogue, portfolio and FAQ with JavaScript from the PRODUCTS, WORK
-and FAQ arrays in store.html. Most search and AI crawlers read only the HTML, so this
-script opens the page in a headless browser and writes into store.html:
-
-  - the rendered service cards, portfolio and FAQ (between the seo:* comments),
-  - the JSON-LD structured data (business, services and prices, TickDost, founder, FAQ),
-
-and rebuilds llms.txt and sitemap.xml. Run it after changing PRODUCTS, WORK or FAQ:
-
-  pip install playwright && python -m playwright install chromium
   python3 scripts/seo_sync.py
 """
 import datetime
-import functools
 import html
-import http.server
 import json
 import pathlib
 import re
-import threading
 
-from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.yoursocialdost.in/"
-INDEX = ROOT / "store.html"
 TODAY = datetime.date.today().isoformat()
 PRIVATE_PRICES = {"tickdost"}  # products whose prices stay off structured data and llms.txt (pre-launch)
 PAGES = [  # path, change frequency, priority, title, what it is
@@ -52,51 +38,13 @@ PAGES = [  # path, change frequency, priority, title, what it is
 # The service landing pages built by build_pages.py
 import sys as _sys
 _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from shell import load_data  # noqa: E402
 from build_pages import PAGES as _LANDING  # noqa: E402
 PAGES[1:1] = [(p["slug"], "monthly", "0.9", p["title"].split(" | ")[0], p["desc"]) for p in _LANDING]
 # The blog built by build_blog.py
 from blog_posts import POSTS as _POSTS  # noqa: E402
 PAGES[-4:-4] = [("blog", "weekly", "0.8", "Blog", "Guides on WhatsApp, ads, Google and websites for local businesses in India")] + [
     (f"blog/{p['slug']}", "monthly", "0.8", p["h1"], p["desc"]) for p in _POSTS]
-
-
-def serve():
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
-    handler.log_message = lambda *a, **k: None
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    return httpd
-
-
-def read_page():
-    httpd = serve()
-    url = f"http://127.0.0.1:{httpd.server_address[1]}/store.html"
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 900})
-        # Only the page itself: fonts, Supabase and analytics aren't needed to draw the cards.
-        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1") else r.abort())
-        errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(url, wait_until="load")
-        page.wait_for_selector("#grid .card")
-        data = page.evaluate("""() => ({
-            grid: document.querySelector('#grid').innerHTML,
-            work: document.querySelector('#workGrid').innerHTML,
-        })""")
-        # PRODUCTS and FAQ live inside the page script's block, out of reach of the page's globals,
-        # so read their literals from the source and evaluate them on their own.
-        src = INDEX.read_text(encoding="utf-8")
-        for key, name in (("products", "PRODUCTS"), ("faq", "FAQ")):
-            m = re.search(rf"\bconst {name} = (\[.*?\n\]);", src, re.S)
-            if not m:
-                raise SystemExit(f"Couldn't find const {name} in store.html")
-            data[key] = page.evaluate(f"() => ({m.group(1)})")
-        browser.close()
-    httpd.shutdown()
-    if errors:
-        raise SystemExit("The page threw errors while rendering:\n" + "\n".join(errors))
-    return data
 
 
 def low(p):
@@ -128,17 +76,17 @@ def jsonld(products, faq):
             "provider": {"@id": org},
             "areaServed": {"@type": "Country", "name": "India"},
         }
-        prices = sorted(pl[1] for pl in p["plans"])
         if p["id"] in PRIVATE_PRICES:
-            offers.append({"@type": "Offer", "itemOffered": service, "url": SITE + "#catalog",
+            offers.append({"@type": "Offer", "itemOffered": service, "url": SITE + "#packages",
                            "description": "Early access. Ask on WhatsApp for pricing."})
             continue
+        prices = sorted(pl[1] for pl in p["plans"])
         if len(prices) > 1:
             offer = {"@type": "AggregateOffer", "lowPrice": prices[0], "highPrice": prices[-1],
                      "offerCount": len(prices), "priceCurrency": "INR"}
         else:
             offer = {"@type": "Offer", "price": prices[0], "priceCurrency": "INR"}
-        offer.update({"itemOffered": service, "url": SITE + "#catalog", "description": "Plans: " + plans_text(p)})
+        offer.update({"itemOffered": service, "url": SITE + "#packages", "description": "Plans: " + plans_text(p)})
         offers.append(offer)
     td = next((p for p in products if p["id"] == "tickdost"), None)
     public = [p for p in products if p["id"] not in PRIVATE_PRICES]
@@ -234,17 +182,6 @@ def jsonld(products, faq):
     return '<script type="application/ld+json">' + body.replace("</", "<\\/") + "</script>"
 
 
-def faq_html(faq):
-    return "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in faq)
-
-
-def put(src, name, content):
-    pat = re.compile(rf"(<!-- seo:{name}:start[^>]*-->)(.*?)(<!-- seo:{name}:end -->)", re.S)
-    if not pat.search(src):
-        raise SystemExit(f"Marker seo:{name} not found in store.html")
-    return pat.sub(lambda m: m.group(1) + content + m.group(3), src, count=1)
-
-
 def llms_txt(products, faq):
     lines = [
         "# Your Social Dost",
@@ -257,8 +194,8 @@ def llms_txt(products, faq):
         "",
         "- Serves: Vasai, Virar, Nalasopara, Naigaon and Mumbai, and businesses anywhere in India over WhatsApp and video calls.",
         "- Typical clients: shops, clinics, real estate agents and builders, coaching classes, restaurants and service brands.",
-        "- How ordering works: add packages to the cart on the website and send the order on WhatsApp. "
-        "Scope and price are confirmed on WhatsApp before any payment. Ad spend is paid by the client directly to Meta or Google and is not included in package prices.",
+        "- How ordering works: add packages to the list on the website, then pay online or send the list on WhatsApp. "
+        "Customers log in at https://www.yoursocialdost.in/login to see their packages, prices and end dates. Ad spend is paid by the client directly to Meta or Google and is not included in package prices.",
         "- Languages: English and Hindi.",
         "",
         "## Services and prices (INR)",
@@ -323,18 +260,17 @@ def catalog(products):
 
 
 def main():
-    data = read_page()
-    products, faq = data["products"], data["faq"]
-    src = INDEX.read_text(encoding="utf-8")
-    src = put(src, "jsonld", jsonld(products, faq))
-    src = put(src, "grid", data["grid"].strip())
-    src = put(src, "work", data["work"].strip())
-    src = put(src, "faq", faq_html(faq))
-    INDEX.write_text(src, encoding="utf-8")
+    products, faq = load_data()
+    page = ROOT / "index.html"
+    src = page.read_text(encoding="utf-8")
+    src, n = re.subn(r"(<!-- home:jsonld:start -->).*?(<!-- home:jsonld:end -->)", lambda m: m[1] + jsonld(products, faq) + m[2], src, flags=re.S)
+    if n != 1:
+        raise SystemExit("Marker home:jsonld not found in index.html")
+    page.write_text(src, encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(products, faq), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / "catalog.json").write_text(catalog(products), encoding="utf-8")
-    print(f"Updated store.html ({len(products)} services, {len(faq)} FAQs), llms.txt, sitemap.xml and catalog.json")
+    print(f"Updated index.html ({len(products)} services, {len(faq)} FAQs), llms.txt, sitemap.xml and catalog.json")
 
 
 if __name__ == "__main__":

@@ -1,19 +1,16 @@
-import {PRODUCTS,FAQ,SITE,WHATSAPP} from './data.js';
+import {PRODUCTS,FAQ} from './data.js';
+import {SKIN,wa,inr,readCart,saveCart,lines,total,message,record} from './order.js';
 import {LOGO} from './logos.js';
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
-const inr=n=>'₹'+n.toLocaleString('en-IN'),P=id=>PRODUCTS.find(p=>p.id===id);
+const P=id=>PRODUCTS.find(p=>p.id===id);
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 
 /* ---------- package boxes ---------- */
 const DRAW={ticks:'<path d="M2 13l4.5 4.5L15 8M10 16l1.5 1.5L21 8"/>'};
-// box colours: [band and sides, text on the band, panel behind the mockup]
-const SKIN={Ads:['#CCFF00','#0D0D0B','#FFFFFF'],'WhatsApp and DMs':['#FF3D9A','#0D0D0B','#FFFFFF'],Design:['#0D0D0B','#F5F2EA','#FFFFFF'],Video:['#CCFF00','#0D0D0B','#FFFFFF'],Websites:['#FF3D9A','#0D0D0B','#FFFFFF'],Digital:['#0D0D0B','#CCFF00','#FFFFFF']};
 const from=p=>p.early?'Price on WhatsApp':(p.plans.length>1?'from ':'')+inr(Math.min(...p.plans.map(x=>x[1])));
-const boxHTML=(p,tag='button')=>{const [bg,on,art]=SKIN[p.cat];return `<${tag} class="box" ${tag==='button'?`type="button" data-open="${p.id}" aria-label="${p.name}, ${from(p)}. See what’s inside"`:'aria-hidden="true"'} style="--bg:${bg};--on:${on};--art:${art}"><span class="f"><img src="/3d/img/box/${p.id}-s.webp" alt="" loading="lazy"><strong>${p.name}</strong></span><span class="b"><strong>Inside</strong>${tag==='div'?`<ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</span><span class="l"></span><span class="r"></span><span class="t"></span><span class="o"><img src="/3d/img/box/${p.id}.webp" width="660" height="660" alt="" loading="lazy"></span></${tag}>`};
+const boxHTML=(p,tag='button')=>{const [bg,on]=SKIN[p.cat];return `<${tag} class="box" ${tag==='button'?`type="button" data-open="${p.id}" aria-label="${p.name}, ${from(p)}. See what’s inside"`:'aria-hidden="true"'} style="--bg:${bg};--on:${on};--art:#FFFFFF"><span class="f"><img src="/3d/img/box/${p.id}-s.webp" alt="" loading="lazy"><strong>${p.name}</strong></span><span class="b"><strong>Inside</strong>${tag==='div'?`<ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</span><span class="l"></span><span class="r"></span><span class="t"></span><span class="o"><img src="/3d/img/box/${p.id}.webp" width="660" height="660" alt="" loading="lazy"></span></${tag}>`};
 $('#shelf').innerHTML=PRODUCTS.map(p=>`<div class="cell" data-cat="${p.cat}">${boxHTML(p)}<div class="board"></div><div class="price">${from(p)}</div></div>`).join('');
 const cats=['All',...new Set(PRODUCTS.map(p=>p.cat))];
 $('#chips').innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${!i}">${c}</button>`).join('');
@@ -35,13 +32,12 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
   if(e.target.id==='add'){const k=e.target.dataset.id+'|'+$('[name=plan]:checked').value;cart[k]=1;drawList();pack.close();openList()}});
 
 /* ---------- list, sent on WhatsApp (same saved format as the current store's cart) ---------- */
-let cart=read('ysd-cart2',{});if(typeof cart!=='object'||Array.isArray(cart)||!cart)cart={};
+let cart=readCart();const rows=()=>lines(cart);
 const list=$('#list'),note=$('#note');$('#wai').innerHTML=`<path d="${LOGO.whatsapp}"/>`;
-const rows=()=>Object.keys(cart).map(k=>{const [id,i]=k.split('|'),p=P(id),pl=p?.plans[+i];return pl&&pl[1]!=null?{k,p,pl,q:cart[k]}:null}).filter(Boolean);
-function drawList(){save('ysd-cart2',cart);const r=rows(),tot=r.reduce((a,x)=>a+x.pl[1]*x.q,0);$('#count').textContent=r.length;
+function drawList(){saveCart(cart);const r=rows(),tot=total(r);$('#count').textContent=r.length;
   $('#items').innerHTML=r.length?r.map(x=>`<div class="it"><div><b>${x.p.name}</b><small>${x.pl[0]}${x.q>1?` × ${x.q}`:''}</small></div><b>${inr(x.pl[1]*x.q)}</b><button type="button" data-rm="${x.k}" aria-label="Remove ${x.p.name}">Remove</button></div>`).join(''):'<p>Nothing here yet. Open any box on the shelf and add it.</p>';
   $('#sum').innerHTML=`<span>Total</span><span>${inr(tot)}</span>`;['#full','#sum','#send','#payOn'].forEach(s=>$(s).style.display=r.length?'':'none');$('#lsF').textContent=r.length?'We confirm the scope and price with you before you pay anything.':'';link()}
-const link=()=>{const r=rows();$('#send').href=wa(`Hi Your Social Dost! I'd like to order:\n\n${r.map(x=>`• ${x.p.name} (${x.pl[0]})${x.q>1?` × ${x.q}`:''}: ${inr(x.pl[1]*x.q)}`).join('\n')}\n\nTotal: ${inr(r.reduce((a,x)=>a+x.pl[1]*x.q,0))}${note.value.trim()?`\n\nNote: ${note.value.trim()}`:''}`)};
+const link=()=>{$('#send').href=wa(message(rows(),note.value))};$('#send').onclick=()=>record(rows(),'whatsapp',{note:note.value});
 note.oninput=link;$('#items').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){delete cart[b.dataset.rm];drawList()}};
 const openList=()=>{if(!list.open)list.showModal()};$('#openList').onclick=openList;drawList();
 $('#waEnd').href=wa('Hi Niraj! I want to grow my business. Can we talk?');
@@ -77,7 +73,7 @@ try{if(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)))$$('[data
 
 /* ---------- old links: /#catalog, /#p-meta and so on still work ---------- */
 const OLD={catalog:'packages',estimator:'budget',bolu:'top',work:'about',how:'packages',faq:'questions'};
-const oldLink=()=>{const h=location.hash.slice(1),id=h.startsWith('p-')&&h.slice(2);if(id&&P(id)){$('#packages').scrollIntoView();openPack(id)}else if(OLD[h])document.getElementById(OLD[h]).scrollIntoView()};
+const oldLink=()=>{const h=location.hash.slice(1);if(h==='cart'||h==='login'){location.replace('/'+h);return}const id=h.startsWith('p-')&&h.slice(2);if(id&&P(id)){$('#packages').scrollIntoView();openPack(id)}else if(OLD[h])document.getElementById(OLD[h]).scrollIntoView()};
 addEventListener('hashchange',oldLink);oldLink();
 
 /* ---------- the day: scroll drives the 3D stage ---------- */

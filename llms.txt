@@ -4,26 +4,26 @@
 
 - Serves: Vasai, Virar, Nalasopara, Naigaon and Mumbai, and businesses anywhere in India over WhatsApp and video calls.
 - Typical clients: shops, clinics, real estate agents and builders, coaching classes, restaurants and service brands.
-- How ordering works: add packages to the cart on the website and send the order on WhatsApp. Scope and price are confirmed on WhatsApp before any payment. Ad spend is paid by the client directly to Meta or Google and is not included in package prices.
+- How ordering works: add packages to the list on the website, then pay online or send the list on WhatsApp. Customers log in at https://www.yoursocialdost.in/login to see their packages, prices and end dates. Ad spend is paid by the client directly to Meta or Google and is not included in package prices.
 - Languages: English and Hindi.
 
 ## Services and prices (INR)
 
-- **Meta Ads management** (Ads): Facebook + Instagram lead or sales campaigns. Includes: Campaign + audience setup, Ad creatives included, Weekly optimisation + report. Plans: 1 month ₹7,999; 3 months ₹21,999.
-- **Google Ads search campaign** (Ads): Show up when nearby customers search for you. Includes: Keyword research, Ad copy + extensions, Monthly management. Plans: 1 month ₹6,999; 3 months ₹18,999.
-- **Tracking setup (GTM + Pixel)** (Ads): Know which ads bring real leads and sales. Includes: Google Tag Manager, Meta Pixel + conversions, Lead form tracking. Plans: One-time ₹2,999.
-- **WhatsApp funnel automation** (Automation): Auto-reply, qualify and follow up with every lead. Includes: Welcome + menu flow, Lead capture, Follow-up sequence. Plans: Starter flow ₹9,999; Full funnel ₹17,999.
-- **TickDost: WhatsApp API inbox** (Apps): Your own WhatsApp Business API inbox for team chats, broadcasts and templates. Includes: Official Cloud API on your number, Team inbox + Chrome side panel, Broadcasts to opted-in contacts, Meta message charges billed to you by Meta. Early access: ask on WhatsApp for pricing.
-- **Instagram comment-to-DM** (Automation): Comment a keyword, get your link in DM instantly. Includes: Keyword triggers, Custom DM message, Setup on one reel or post. Plans: One-time ₹3,999.
-- **Social post pack** (Design): Scroll-stopping posts and carousels in your brand style. Includes: Captions included, 2 revision rounds, Ready to post sizes. Plans: 10 posts ₹2,499; 20 posts ₹4,499.
-- **Festival post pack** (Design): Ready posts for the month's festivals and special days. Includes: Up to 5 festival posts, Offer versions, Your logo + contact. Plans: 1 month ₹1,499.
-- **Brand identity kit** (Design): Logo, colours and fonts so everything looks like you. Includes: Logo + variations, Colour + font guide, Social profile kit. Plans: Full kit ₹7,999.
-- **Reel editing pack** (Video): Your raw clips edited into crisp, captioned reels. Includes: Captions + music, Hook-first edits, Cover frames. Plans: 5 reels ₹2,999; 10 reels ₹5,499.
-- **Premium motion reel** (Video): Faceless, animated tech-style explainer reel. Includes: Script + hook, AI voiceover, Motion graphics + captions. Plans: 1 reel ₹4,999; 4 reels ₹17,999.
-- **Animated explainer video** (Video): A short animated video that explains your offer. Includes: Script + storyboard, Voiceover + music, Up to 90 seconds. Plans: Up to 90 sec ₹9,999.
-- **Landing page** (Websites): One fast page built to turn ad clicks into enquiries. Includes: Mobile-first design, WhatsApp + form leads, Tracking ready. Plans: One page ₹5,999.
-- **Business website** (Websites): A complete site for your business. Includes: Up to 5 pages, Google-friendly setup, Contact + map. Plans: Up to 5 pages ₹14,999.
-- **Explainer video prompt library** (Digital products): Ready prompts to make animated explainers with AI. Includes: All 16 video styles, Instant access, Voice + music prompts, Free updates. Plans: Lifetime ₹499.
+- **Meta Ads management** (Ads): Facebook and Instagram campaigns for leads or sales. Includes: Campaign and audience setup, Ad creatives included, Weekly optimisation and report. Plans: 1 month ₹7,999; 3 months ₹21,999.
+- **Google Ads search campaign** (Ads): Show up when nearby customers search for you. Includes: Keyword research, Ad copy and extensions, Monthly management. Plans: 1 month ₹6,999; 3 months ₹18,999.
+- **Tracking setup** (Ads): Google Tag Manager and Meta Pixel, so you know which ads bring real leads and sales. Includes: Google Tag Manager, Meta Pixel and conversions, Lead form tracking. Plans: One-time ₹2,999.
+- **WhatsApp funnel automation** (WhatsApp and DMs): Auto-reply, qualify and follow up with every lead. Includes: Welcome and menu flow, Lead capture, Follow-up sequence. Plans: Starter flow ₹9,999; Full funnel ₹17,999.
+- **TickDost inbox** (WhatsApp and DMs): Your own WhatsApp Business API inbox for team chats, broadcasts and templates. Includes: Official Cloud API on your number, Team inbox and Chrome side panel, Broadcasts to opted-in contacts, Message charges billed to you by Meta. Early access: ask on WhatsApp for pricing.
+- **Instagram comment-to-DM** (WhatsApp and DMs): They comment a keyword and get your link in DM. Includes: Keyword triggers, Custom DM message, Setup on one reel or post. Plans: One-time ₹3,999.
+- **Social post pack** (Design): Posts and carousels in your brand style. Includes: Captions included, 2 revision rounds, Ready-to-post sizes. Plans: 10 posts ₹2,499; 20 posts ₹4,499.
+- **Festival post pack** (Design): Ready posts for the month’s festivals and special days. Includes: Up to 5 festival posts, Offer versions, Your logo and contact. Plans: 1 month ₹1,499.
+- **Brand identity kit** (Design): Logo, colours and fonts, so everything looks like you. Includes: Logo and variations, Colour and font guide, Social profile kit. Plans: Full kit ₹7,999.
+- **Reel editing pack** (Video): Your raw clips edited into crisp, captioned reels. Includes: Captions and music, Hook-first edits, Cover frames. Plans: 5 reels ₹2,999; 10 reels ₹5,499.
+- **Premium motion reel** (Video): A faceless, animated explainer reel. Includes: Script and hook, AI voiceover, Motion graphics and captions. Plans: 1 reel ₹4,999; 4 reels ₹17,999.
+- **Animated explainer video** (Video): A short animated video that explains your offer. Includes: Script and storyboard, Voiceover and music, Up to 90 seconds. Plans: Up to 90 sec ₹9,999.
+- **Landing page** (Websites): One fast page built to turn ad clicks into enquiries. Includes: Mobile-first design, WhatsApp and form leads, Tracking ready. Plans: One page ₹5,999.
+- **Business website** (Websites): A complete site for your business. Includes: Up to 5 pages, Google-friendly setup, Contact and map. Plans: Up to 5 pages ₹14,999.
+- **Explainer prompt library** (Digital): Ready prompts to make animated explainers with AI. Includes: All 16 video styles, Instant access, Voice and music prompts, Free updates. Plans: Lifetime ₹499.
 
 Prices are listed on the website as sample prices; final scope and price are confirmed on WhatsApp.
 
@@ -59,47 +59,31 @@ No. Package prices cover setup and management. Your ad spend goes directly to Me
 
 ### How do I pay?
 
-Pay online at checkout with UPI, cards or netbanking through Cashfree's secure payment page, and you get a receipt by email. If you'd rather talk first, send your cart on WhatsApp and we'll confirm the scope before you pay.
+Send your list on WhatsApp and we confirm the scope and price first. You can then pay online with UPI, cards or netbanking through Cashfree’s secure payment page, and you get a receipt by email.
 
 ### Can I get a custom package?
 
-Yes. Add the closest packages to your cart and write what you need in the note. We'll adjust the plan and price.
+Yes. Add the closest packages to your list and write what you need in the note. We’ll adjust the plan and price.
 
 ### Which businesses do you work with?
 
 Mostly local businesses: shops, clinics, real estate, coaching, restaurants and service brands that want more enquiries.
 
-### How does TickDost billing work?
-
-The TickDost plan covers the software. Message us on WhatsApp and we'll send you a private payment link; TickDost switches on for your email the moment you pay. Messages are charged by Meta to your own WhatsApp Business account at Meta's rates.
-
 ### What about refunds and revisions?
 
-Cancel within 48 hours of paying, before work starts, for a full refund. After that, see our refund policy at yoursocialdost.in/refunds. Revisions are listed in each package.
+Cancel within 48 hours of paying, before work starts, for a full refund. After that, the refund policy linked below applies. Revisions are listed in each package.
 
-### Where is Your Social Dost based, and which areas do you serve?
+### Which areas do you serve?
 
-We're based in Nalasopara East in Vasai-Virar (Palghar district, Mumbai region). We work with businesses in Vasai, Virar, Nalasopara, Naigaon and across Mumbai, and with clients anywhere in India over WhatsApp and video calls.
-
-### How much does Meta Ads management cost?
-
-Meta Ads management (Facebook and Instagram) is ₹7,999 for 1 month or ₹21,999 for 3 months, with ad creatives and a weekly report included. Your ad spend is separate and is paid to Meta from your own ad account.
+We’re in Nalasopara East, Vasai-Virar. We work with businesses in Vasai, Virar, Nalasopara, Naigaon and across Mumbai, and with clients anywhere in India over WhatsApp and video calls.
 
 ### Do you provide the WhatsApp Business API?
 
-Yes. TickDost, our own app, connects your WhatsApp Business number to Meta's official Cloud API, with a team inbox, broadcasts to opted-in customers and a Chrome side panel. It's in early access: message us on WhatsApp for early-access pricing. Meta bills message charges to your own account.
+Yes. TickDost, our own app, connects your number to Meta’s official Cloud API. It’s in early access, so message us on WhatsApp for the price. Meta bills message charges to your own account.
 
-### Do you do digital marketing for real estate agents?
+### Do you work with real estate agents?
 
-Yes. We work with real estate agents and builders: Meta lead ads for projects and listings, leads sent straight to WhatsApp, and automatic follow-ups so no enquiry goes cold.
-
-### Can you set up Instagram comment-to-DM automation?
-
-Yes. When someone comments your keyword on a reel or post, they get your link in their DMs instantly. Setup on one reel or post is ₹3,999, one-time.
-
-### How do I book a free call?
-
-Book a free 15-minute growth call at yoursocialdost.in/book. Pick a day and a slot, and Niraj will WhatsApp-call you.
+Yes. We run Meta lead ads for projects and listings, send leads straight to WhatsApp and set up automatic follow-ups so no enquiry goes cold.
 
 ## Contact
 

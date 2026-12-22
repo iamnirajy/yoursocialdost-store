@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "currency": "INR",
  "products": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "id": "gtm",
-   "name": "Tracking setup (GTM + Pixel)",
+   "name": "Tracking setup",
    "early": false,
    "plans": [
     [
@@ -60,7 +60,7 @@
   },
   {
    "id": "tickdost",
-   "name": "TickDost: WhatsApp API inbox",
+   "name": "TickDost inbox",
    "early": true,
    "plans": [
     [
@@ -190,7 +190,7 @@
   },
   {
    "id": "prompts",
-   "name": "Explainer video prompt library",
+   "name": "Explainer prompt library",
    "early": false,
    "plans": [
     [

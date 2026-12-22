@@ -6,6 +6,10 @@ Payment gateways (Cashfree) check that these pages exist and match how the store
 """
 import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from shell import HEAD, footer, nav  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.yoursocialdost.in"
@@ -178,30 +182,18 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{site}/og.png">
 <script type="application/ld+json">{jsonld}</script>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<style>
-:root{{color-scheme:dark;--bg:#0D0D0B;--ink:#F5F2EA;--mute:#A3A39A;--line:#33332E;--y:#CCFF00;
---fd:"New York",ui-serif,"Source Serif 4",Georgia,serif;--ft:"SF Pro Text",-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--ft)}}
-main{{max-width:760px;margin:0 auto;padding:48px 22px 80px}}
-a{{color:var(--y)}}h1{{font:600 clamp(28px,5vw,36px)/1.18 var(--fd);margin:0 0 6px}}h2{{font:600 22px/1.3 var(--fd);margin:34px 0 8px}}
-.mute{{color:var(--mute)}}a.logo.ysd{{display:inline-flex;width:max-content;max-width:100%;align-items:baseline;flex:none;gap:0;padding:0;white-space:nowrap;text-decoration:none;font:800 var(--wm,23px)/1 var(--fd,"New York",ui-serif,"Source Serif 4",Georgia,serif);letter-spacing:-.03em;color:#CCFF00}}
-a.logo.ysd .ysd1{{color:#F5F2EA;margin-right:.24em}}a.logo.ysd .ysd2{{color:#CCFF00}}
-a.logo.ysd .ysd2::after{{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#FF3D9A;margin-left:.04em}}
-ul{{padding-left:20px}}li{{margin:4px 0}}hr{{border:0;border-top:1px solid var(--line);margin:36px 0}}
-.links a{{margin-right:14px}}
-</style>
+{head}
 </head>
 <body>
-<main>
-<a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a>
-<h1 style="margin-top:28px">{title}</h1>
-<p class="mute">Last updated: {updated}</p>
+<a class="skip" href="#main">Skip to content</a>
+{nav}
+<main id="main">
+<section class="band hero chalk"><div class="legal"><h1>{title}</h1><p class="lead">Last updated: {updated}</p></div></section>
+<section class="band" style="padding-top:0"><div class="legal text">
 {body}
-<hr>
-<p class="links"><a href="/">Store</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a></p>
-<p class="mute">likes se zyada, leads.</p>
+</div></section>
 </main>
+{footer}
 </body>
 </html>
 """
@@ -218,7 +210,7 @@ def build(p):
             {"@type": "ListItem", "position": 2, "name": p["title"], "item": url}]},
     ]}
     return TEMPLATE.format(title=p["title"], desc=p["desc"], url=url, site=SITE, updated=p.get("updated", UPDATED),
-                           body=p["body"].strip(), jsonld=json.dumps(graph, ensure_ascii=False, separators=(",", ":")))
+                           body=p["body"].strip(), head=HEAD, nav=nav(p["slug"]), footer=footer(), jsonld=json.dumps(graph, ensure_ascii=False, separators=(",", ":")))
 
 
 if __name__ == "__main__":

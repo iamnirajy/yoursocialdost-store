@@ -313,7 +313,7 @@ let sb = null;
 try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) {}
 const D = { calls: [], enq: [], orders: [], cust: [], kw: [], ev: [], td: [], links: [], pays: [], biz: [] };
 let P = [];                                  // people, merged from every source
-let tab = "today", range = "up", fLead = "all", fOrder = "all", oView = "orders", fPay = "paid", q = "", timer = null, seenPrev = Date.now(), installEvt = null;
+let tab = "today", range = "up", fLead = "all", fOrder = "all", oView = "orders", fPay = "paid", fPack = "live", q = "", timer = null, seenPrev = Date.now(), installEvt = null;
 
 /* statuses: [value, label, colour] */
 const ST = {
@@ -452,7 +452,7 @@ async function load() {
     const { data: { session } } = await sb.auth.getSession();
     if (!session || !pwFresh(session)) { opened = false; return start(); }
     const since60 = new Date(Date.now() - 60 * 864e5).toISOString(), since30 = new Date(Date.now() - 30 * 864e5).toISOString();
-    const [calls, enq, orders, cust, kw, ev, td, links, pays, biz] = await Promise.all([
+    const [calls, enq, orders, cust, kw, ev, td, links, pays, biz, packs] = await Promise.all([
       sb.from("bookings").select("id,slot_start,name,whatsapp,business,note,source,status,created_at").gte("slot_start", since60).order("slot_start"),
       sb.from("enquiries").select("*").order("created_at", { ascending: false }).limit(500),
       sb.from("orders").select("id,user_id,items,total,note,status,created_at,pay_order_id").order("created_at", { ascending: false }).limit(300),
@@ -462,13 +462,14 @@ async function load() {
       sb.rpc("admin_td_customers"),
       sb.from("pay_links").select("*").order("created_at", { ascending: false }).limit(200),
       sb.from("pay_orders").select("id,kind,user_id,link_id,name,email,phone,items,amount,status,method,receipt_no,store_order_id,note,created_at,paid_at").order("created_at", { ascending: false }).limit(400),
-      sb.from("biz_settings").select("*").eq("id", 1).maybeSingle()
+      sb.from("biz_settings").select("*").eq("id", 1).maybeSingle(),
+      sb.rpc("admin_packages")
     ]);
     if (cust.error && /not allowed|permission|denied/i.test(cust.error.message)) return view("pwForm", "Please log in again.");
-    const bad = [calls, enq, orders, cust, kw, ev, td, links, pays, biz].find(r => r.error);
+    const bad = [calls, enq, orders, cust, kw, ev, td, links, pays, biz, packs].find(r => r.error);
     if (bad) toast("Some data didn't load: " + bad.error.message);
     D.calls = calls.data || []; D.enq = enq.data || []; D.orders = orders.data || []; D.cust = cust.data || []; D.kw = kw.data || []; D.ev = ev.data || [];
-    D.td = td.data || []; D.links = links.data || []; D.pays = pays.data || []; D.biz = biz.data || {};
+    D.td = td.data || []; D.links = links.data || []; D.pays = pays.data || []; D.biz = biz.data || {}; D.packs = (packs.data || []).filter(x => x.plan !== "Owner"); loadCatalog();
     P = buildPeople();
     badges();
     const typing = document.activeElement && $("#view").contains(document.activeElement) && /^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName);
@@ -484,7 +485,7 @@ function buildPeople() {
   const add = (keys, fill) => {
     keys = keys.filter(Boolean); if (!keys.length) return;
     let p = null; for (const k of keys) if (map.has(k)) { p = map.get(k); break; }
-    if (!p) { p = { id: list.length, name: "", phone: "", email: "", business: "", calls: [], leads: [], orders: [], pays: [], td: null, account: null, last: 0 }; list.push(p); }
+    if (!p) { p = { id: list.length, name: "", phone: "", email: "", business: "", calls: [], leads: [], orders: [], pays: [], packs: [], td: null, account: null, last: 0 }; list.push(p); }
     keys.forEach(k => map.set(k, p)); fill(p);
   };
   for (const c of D.cust) if (String(c.email || "").toLowerCase() !== me) add(["u:" + c.id, c.email && "e:" + c.email.toLowerCase(), p10(c.phone) && "p:" + p10(c.phone)], p => {
@@ -506,6 +507,8 @@ function buildPeople() {
   for (const c of D.td) if (String(c.email || "").toLowerCase() !== me) add([c.user_id && "u:" + c.user_id, c.email && "e:" + c.email.toLowerCase()], p => {
     p.td = c; p.email = p.email || c.email || ""; p.business = p.business || c.workspace_name || "";
     p.last = Math.max(p.last, t(c.last_activity || c.last_sign_in || 0)); c.__p = p.id; });
+  for (const k of D.packs) add(["e:" + String(k.email).toLowerCase()], p => {
+    p.packs.push(k); p.email = p.email || k.email; p.last = Math.max(p.last, t(k.updated_at || 0)); k.__p = p.id; });
   return list;
 }
 const person = r => (r && r.__p !== undefined ? P[r.__p] : null);
@@ -528,7 +531,7 @@ function setNav() {
 function go(t2, f) {
   tab = t2; q = "";
   if (t2 === "leads" && f) fLead = f; if (t2 === "calls" && f) range = f;
-  if (t2 === "orders" && f) { if (f === "payments") oView = "payments"; else { oView = "orders"; fOrder = f; } }
+  if (t2 === "orders" && f) { if (f === "payments" || f === "packages") oView = f; else { oView = "orders"; fOrder = f; } }
   try { history.replaceState(history.state, "", "#" + t2); } catch (e) {}
   setNav(); render(); window.scrollTo(0, 0);
 }
@@ -572,7 +575,13 @@ function head() {
     return `<div class="bar">${search}</div><div class="filters" role="group" aria-label="Filter leads">${[["all", "All"]].concat(ST.enq.map(s => [s[0], s[1]])).map(([v, l]) => `<button type="button" class="chip" data-flead="${v}" aria-pressed="${fLead === v}">${esc(l)}<b>${c(v)}</b></button>`).join("")}</div>`;
   }
   if (tab === "orders") {
-    const seg = `<div class="seg" role="group" aria-label="Orders or payments"><button type="button" data-oview="orders" aria-pressed="${oView === "orders"}">Orders</button><button type="button" data-oview="payments" aria-pressed="${oView === "payments"}">Payments</button></div>`;
+    const seg = `<div class="seg" role="group" aria-label="Orders, packages or payments"><button type="button" data-oview="orders" aria-pressed="${oView === "orders"}">Orders</button><button type="button" data-oview="packages" aria-pressed="${oView === "packages"}">Packages</button><button type="button" data-oview="payments" aria-pressed="${oView === "payments"}">Payments</button></div>`;
+    if (oView === "packages") {
+      const c = f => D.packs.filter(k => f === "all" || packState(k)[3] === f).length;
+      return `<div class="bar">${seg}${search}</div><p class="hint">This is what each customer sees in “My packages” after logging in: name, price and end date. Online payments and orders you start add themselves. Add the rest here.</p>
+        <div class="acts" style="margin:0 0 14px"><button type="button" class="btn y sm" data-pk="">${svg("plus")}Add a package</button></div>
+        <div class="filters" role="group" aria-label="Filter packages">${[["live", "Running"], ["soon", "Ending in 7 days"], ["over", "Finished"], ["all", "All"]].map(([v, l]) => `<button type="button" class="chip" data-fpack="${v}" aria-pressed="${fPack === v}">${l} ${v === "live" ? c("live") + c("soon") : c(v)}</button>`).join("")}</div>`;
+    }
     if (oView === "payments") {
       const c = f => D.pays.filter(x => f === "all" || (f === "paid" ? x.status === "paid" : x.status !== "paid")).length;
       return `<div class="bar">${seg}${search}</div><div class="filters" role="group" aria-label="Filter payments">${[["paid", "Paid"], ["open", "Not completed"], ["all", "All"]].map(([v, l]) => `<button type="button" class="chip" data-fpay="${v}" aria-pressed="${fPay === v}">${esc(l)}<b>${c(v)}</b></button>`).join("")}</div>`;
@@ -599,7 +608,7 @@ function renderList() {
   const s = q.trim().toLowerCase();
   if (tab === "calls") el.innerHTML = vCalls(s);
   if (tab === "leads") el.innerHTML = vLeads(s);
-  if (tab === "orders") el.innerHTML = oView === "payments" ? vPayments(s) : vOrders(s);
+  if (tab === "orders") el.innerHTML = oView === "payments" ? vPayments(s) : oView === "packages" ? vPackages(s) : vOrders(s);
   if (tab === "tickdost") el.innerHTML = vTickDost(s);
   if (tab === "people") el.innerHTML = vPeople(s);
   if (tab === "bot") el.innerHTML = vBot();
@@ -650,6 +659,8 @@ function vToday() {
   if (paidNew.length) out += `<button type="button" class="line" data-go="orders" data-f="Paid"><span><b>${paidNew.length}</b>paid ${paidNew.length === 1 ? "order" : "orders"} to start</span><span class="chev">›</span></button>`;
   if (openOrders.length - paidNew.length) { const n = openOrders.length - paidNew.length; out += `<button type="button" class="line" data-go="orders" data-f="${esc(ST.order[0][0])}"><span><b>${n}</b>new account ${n === 1 ? "order" : "orders"} to confirm</span><span class="chev">›</span></button>`; }
   if (tdSoon.length) out += `<button type="button" class="line" data-go="tickdost"><span><b>${tdSoon.length}</b>TickDost ${tdSoon.length === 1 ? "plan ends" : "plans end"} this week</span><span class="chev">›</span></button>`;
+  const pkSoon = D.packs.filter(k => k.product_id !== "tickdost" && packState(k)[3] === "soon");
+  if (pkSoon.length) out += `<button type="button" class="line" data-go="orders" data-f="packages"><span><b>${pkSoon.length}</b>${pkSoon.length === 1 ? "package ends" : "packages end"} this week</span><span class="chev">›</span></button>`;
   out += `<div class="sec"><h2>Leads per week</h2><span class="sub">enquiries + calls booked</span></div>` + chart();
   return out;
 }
@@ -796,6 +807,91 @@ function vPayments(s) {
         ${num ? `<button type="button" class="btn wa sm" data-wa="pay:${esc(x.id)}">${svg("chat")}WhatsApp</button>` : ""}
         ${x.store_order_id ? `<button type="button" class="btn sm" data-go="orders" data-f="Paid">Open order</button>` : ""}</div></div>`;
   }).join("");
+}
+
+/* ---------- customer packages ---------- */
+const packState = k => {
+  if (k.status === "stopped") return ["Stopped", "bad", "", "over"];
+  if (k.status === "delivered") return ["Delivered", "ok", "", "over"];
+  if (k.kind === "project") return ["In progress", "warn", "Until it's delivered", "live"];
+  if (!k.ends_at) return ["Running", "ok", "No end date", "live"];
+  const d = Math.ceil((t(k.ends_at) - Date.now()) / 864e5), on = fmt(k.ends_at, { day: "numeric", month: "short", year: "numeric" });
+  return d <= 0 ? ["Ended", "bad", "Ended " + on, "over"] : d <= 7 ? [plural(d, "day") + " left", "warn", "Till " + on, "soon"] : [plural(d, "day") + " left", "ok", "Till " + on, "live"];
+};
+function vPackages(s) {
+  const rows = D.packs.filter(k => (fPack === "all" || packState(k)[3] === fPack || (fPack === "live" && packState(k)[3] === "soon")) && match([k.email, k.name, k.plan, k.note, person(k) && person(k).name, person(k) && person(k).phone], s))
+    .sort((a, b) => (a.ends_at ? t(a.ends_at) : 9e15) - (b.ends_at ? t(b.ends_at) : 9e15));
+  if (!rows.length) return emptyBox(s ? "No packages match your search." : fPack === "soon" ? "Nothing ends in the next 7 days." : fPack === "over" ? "No finished packages." : "No packages yet. Tap “Add a package” for a customer who paid you on WhatsApp.");
+  return rows.map(k => {
+    const [lab, cls, sub, st] = packState(k), p = person(k) || {}, i = D.packs.indexOf(k);
+    return `<div class="card ${cls}${st === "over" ? " dim" : ""}"><div class="row"><div><div class="nm">${esc(k.name)}</div>
+        <div class="sub">${pbtn(k, p.name || k.email)}${p.name ? " · " + esc(k.email) : ""}</div><div class="sub">${esc([k.plan, sub].filter(Boolean).join(" · "))}</div></div>
+      <div style="text-align:right"><div class="amt">${k.price == null ? `<span class="sub">No price yet</span>` : inr(k.price)}</div><span class="pill ${cls}">${esc(lab)}</span></div></div>
+      ${k.note ? `<div class="note">${esc(k.note)}</div>` : ""}
+      <div class="acts"><button type="button" class="btn y sm" data-pk="${i}">${st === "over" || st === "soon" ? "Renew or edit" : "Edit"}</button>
+        ${p.phone ? `<button type="button" class="btn wa sm" data-wa="pack:${i}">${svg("chat")}WhatsApp</button>` : `<a class="btn sm" href="mailto:${esc(k.email)}">${svg("mail")}Email</a>`}
+        ${k.id && k.kind === "project" && k.status === "active" ? `<button type="button" class="btn sm" data-pk-set="${i}" data-v="delivered">Mark delivered</button>` : ""}
+        ${k.id && st !== "over" ? `<button type="button" class="btn sm" data-pk-set="${i}" data-v="stopped">Stop</button>` : ""}</div></div>`;
+  }).join("");
+}
+let CAT = null;
+async function loadCatalog() { if (CAT) return; try { CAT = (await (await fetch("/catalog.json")).json()).products.filter(x => x.id !== "tickdost"); } catch (e) { CAT = null; } }
+const dayStr = d => new Date(+new Date(d) + 330 * 6e4).toISOString().slice(0, 10);                      // date in India
+const addMonths = (d, m) => { const x = new Date(d + "T00:00:00Z"), day = x.getUTCDate(); x.setUTCMonth(x.getUTCMonth() + m); if (x.getUTCDate() !== day) x.setUTCDate(0); return x.toISOString().slice(0, 10); };
+const monthsOf = p => +((/^(\d{1,2}) months?$/.exec(p || "") || [])[1] || 0);
+function packSheet(k) {
+  const APPS = [{ id: "tickdost", name: "TickDost" }, { id: "pingdost", name: "PingDost" }].map(a => ({ ...a, plans: [["1 month", null], ["3 months", null], ["6 months", null], ["12 months", null]] }));
+  const list = [...APPS, ...(CAT || []), { id: "custom", name: "Something else", plans: [["1 month", null], ["3 months", null], ["One-time", null]] }];
+  const cur = k ? list.find(x => x.id === k.product_id) || list[list.length - 1] : list.find(x => x.id === "meta") || list[0], app = k && !k.id;
+  const today = dayStr(Date.now());
+  openSheet(k ? "Edit package" : "Add a package", `<form id="pkForm" novalidate>
+    <div class="fl"><label for="pkEmail">Customer's login email</label><input class="in" id="pkEmail" type="email" inputmode="email" autocapitalize="none" spellcheck="false" list="pkMails" value="${esc(k ? k.email : "")}" ${k ? "readonly" : "autofocus"}><datalist id="pkMails">${P.filter(p => p.email).map(p => `<option value="${esc(p.email)}">${esc(p.name || "")}</option>`).join("")}</datalist></div>
+    <div class="fl"><label for="pkProd">Package</label><select class="in" id="pkProd" ${k ? "disabled" : ""}>${list.map(x => `<option value="${esc(x.id)}" ${x === cur ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
+    <div class="fl hide" id="pkNameW"><label for="pkName">Name the customer sees</label><input class="in" id="pkName" maxlength="120" value="${esc(k ? k.name : "")}"></div>
+    <div class="two2"><div class="fl"><label for="pkPlan">Plan</label><select class="in" id="pkPlan"></select></div>
+      <div class="fl"><label for="pkPrice">Price (₹)</label><input class="in" id="pkPrice" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="${k && k.price != null ? k.price : ""}"></div></div>
+    <div class="two2"><div class="fl" id="pkStartW"><label for="pkStart">Started on</label><input class="in" id="pkStart" type="date" value="${k && k.starts_at ? dayStr(k.starts_at) : today}"></div>
+      <div class="fl"><label for="pkEnd">Valid till</label><input class="in" id="pkEnd" type="date" value="${k && k.ends_at ? dayStr(k.ends_at) : ""}"></div></div>
+    <p class="sub" id="pkHint" style="margin:0 0 12px"></p>
+    <div class="acts hide" id="pkRenew" style="margin:0 0 14px"></div>
+    <div class="fl"><label for="pkNote">Note for yourself (the customer never sees it)</label><input class="in" id="pkNote" maxlength="200" value="${esc(k && k.note || "")}" placeholder="e.g. Paid by UPI, 23 Dec"></div>
+    <button class="btn y full" type="submit" id="pkSave">Save</button><div class="msg" id="pkMsg" role="status"></div></form>`);
+  const prod = () => list.find(x => x.id === $("#pkProd").value), isApp = () => ["tickdost", "pingdost"].includes($("#pkProd").value);
+  const plans = keep => { const pr = prod(), pl = pr.plans.map(x => x[0]); if (keep && !pl.includes(keep)) pl.unshift(keep); $("#pkPlan").innerHTML = pl.map(x => `<option ${x === keep ? "selected" : ""}>${esc(x)}</option>`).join("");
+    $("#pkNameW").classList.toggle("hide", pr.id !== "custom"); $("#pkStartW").classList.toggle("hide", isApp()); };
+  const hint = () => { $("#pkHint").textContent = isApp() ? `Saving also switches ${prod().name} on for this email until the date you pick. Leave the date empty for no end date.` : $("#pkEnd").value ? "" : "No end date: the customer sees it as “In progress” until you mark it delivered."; };
+  const fill = () => { const pr = prod(), x = pr.plans.find(x => x[0] === $("#pkPlan").value), m = monthsOf($("#pkPlan").value); if (x && x[1] != null) $("#pkPrice").value = x[1];
+    $("#pkEnd").value = m ? addMonths(isApp() ? today : $("#pkStart").value || today, m) : ""; hint(); };
+  plans(k && k.plan); if (k) hint(); else fill();
+  $("#pkProd").addEventListener("change", () => { plans(); $("#pkPrice").value = ""; fill(); });
+  $("#pkPlan").addEventListener("change", fill); $("#pkEnd").addEventListener("change", hint);
+  $("#pkStart").addEventListener("change", () => { const m = monthsOf($("#pkPlan").value); if (m) $("#pkEnd").value = addMonths($("#pkStart").value, m); hint(); });
+  if (k && k.ends_at) { const r = $("#pkRenew"); r.classList.remove("hide"); r.innerHTML = [1, 3, 6, 12].map(m => `<button type="button" class="btn sm" data-m="${m}">+ ${plural(m, "month")}</button>`).join("");
+    r.addEventListener("click", e => { const m = +(e.target.dataset.m || 0); if (!m) return; const base = $("#pkEnd").value > today ? $("#pkEnd").value : today; $("#pkEnd").value = addMonths(base, m); plans(m + (m === 1 ? " month" : " months"));
+      const x = prod().plans.find(x => x[0] === $("#pkPlan").value); if (x && x[1] != null) $("#pkPrice").value = x[1]; hint(); }); }
+  $("#pkForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = (x, bad) => { $("#pkMsg").textContent = x; $("#pkMsg").classList.toggle("bad", !!bad); };
+    const em = $("#pkEmail").value.trim().toLowerCase(), pr = prod(), plan = $("#pkPlan").value, raw = $("#pkPrice").value.trim(), price = raw === "" ? null : Math.round(+raw), end = $("#pkEnd").value, start = $("#pkStart").value || today;
+    const name = pr.id === "custom" ? $("#pkName").value.trim() : pr.name, note = $("#pkNote").value.trim() || null;
+    if (!looksLikeEmail(em)) return m("Enter the email they log in with.", true);
+    if (name.length < 2) return m("Give the package a name.", true);
+    if (price !== null && !(price >= 0 && price <= 1e7)) return m("Enter a price in rupees, or leave it empty.", true);
+    if (end && !isApp() && end < start) return m("“Valid till” is before the start date.", true);
+    const until = end ? end + "T23:59:59+05:30" : null; $("#pkSave").disabled = true; m("Saving…");
+    const row = { email: em, product_id: pr.id, name, plan, price, kind: end || plan === "Lifetime" || plan === "No end date" ? "plan" : "project", status: k && k.id && k.status !== "stopped" && !(end && t(until) > Date.now()) ? k.status : "active", starts_at: start + "T00:00:00+05:30", ends_at: until, note, updated_at: new Date().toISOString() };
+    const { error } = isApp() ? await sb.rpc("admin_app_set", { p_app: pr.id, p_email: em, p_plan: end ? plan : "No end date", p_until: until, p_price: price, p_note: note })
+      : k ? await sb.from("customer_packages").update(row).eq("id", k.id) : await sb.from("customer_packages").insert(row);
+    $("#pkSave").disabled = false;
+    if (error) return m("Couldn't save: " + error.message, true);
+    closeSheet(); toast(em + " now sees this in their account"); load();
+  });
+}
+async function packSet(k, v) {
+  if (v === "stopped" && !confirmTwice("pk" + k.id)) return toast("Tap Stop again to confirm");
+  const { error } = await sb.from("customer_packages").update({ status: v, updated_at: new Date().toISOString() }).eq("id", k.id);
+  if (error) return toast("Couldn't save: " + error.message);
+  k.status = v; render(); toast("Customer now sees: " + (v === "delivered" ? "Delivered" : "Stopped"));
 }
 
 /* ---------- TickDost customers ---------- */
@@ -997,7 +1093,7 @@ addEventListener("popstate", () => { if (!$("#sheet").classList.contains("hide")
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
 function templates(kind, r) {
-  const p = (kind === "person" ? r : person(r)) || {}, f = firstName(r.name || p.name);
+  const p = (kind === "person" ? r : person(r)) || {}, f = firstName(kind === "pack" ? p.name : r.name || p.name);
   if (kind === "call") {
     const tm = fmt(r.slot_start, { hour: "numeric", minute: "2-digit" });
     const dl = istDay(r.slot_start) === istDay(Date.now()) ? "today" : istDay(r.slot_start) === istDay(Date.now() + 864e5) ? "tomorrow" : "on " + fmt(r.slot_start, { weekday: "long", day: "numeric", month: "short" });
@@ -1045,17 +1141,24 @@ function templates(kind, r) {
       ["Connect number", `Hi ${f}, your TickDost workspace is ready, but your WhatsApp number isn't connected yet. Shall we connect it together on a quick call? ${BOOK}`]
     ];
   }
+  if (kind === "pack") {
+    const st = packState(r), end = r.ends_at ? fmt(r.ends_at, { day: "numeric", month: "long" }) : "";
+    return [
+      end ? ["Renewal", `Hi ${f}, your ${r.name} package ${st[3] === "over" ? "ended" : "ends"} on ${end}. Want me to renew it${st[3] === "over" ? "" : " so there's no break"}?`] : ["Update", `Hi ${f}, a quick update on your ${r.name}: `],
+      ["Share account link", `Hi ${f}, you can now see your ${r.name} package, its price and how long it runs here: ${SITE}/login\nLog in with ${r.email}. No password needed.`]
+    ];
+  }
   return [["Hello", `Hi ${f}, Niraj here from Your Social Dost 👋`], ["Book a call", `Hi ${f}, Niraj from Your Social Dost here. Want to hop on a free 15-min growth call? Pick a time: ${BOOK}`]];
 }
 const recFor = (kind, id) => kind === "call" ? D.calls.find(x => x.id === id) : kind === "enq" ? D.enq.find(x => x.id === id) : kind === "order" ? D.orders.find(x => x.id === id)
-  : kind === "pay" ? D.pays.find(x => x.id === id) : kind === "td" ? D.td[id] : P[id];
+  : kind === "pay" ? D.pays.find(x => x.id === id) : kind === "td" ? D.td[id] : kind === "pack" ? D.packs[id] : P[id];
 function waSheet(kind, id) {
   const r = recFor(kind, id); if (!r) return;
   const p = (kind === "person" ? r : person(r)) || {};
   const num = waNum(kind === "call" ? r.whatsapp : kind === "enq" || kind === "pay" ? r.phone : p.phone);
   if (!num) return toast("No WhatsApp number for this person.");
   const tp = templates(kind, r);
-  openSheet("Message " + firstName(r.name || p.name || (r.email || "").split("@")[0]), `<p class="sub" style="margin:0 0 10px">To +${esc(num)}. Pick a message, change it if you like, then open WhatsApp.</p>
+  openSheet("Message " + firstName((kind === "pack" ? "" : r.name) || p.name || (r.email || "").split("@")[0]), `<p class="sub" style="margin:0 0 10px">To +${esc(num)}. Pick a message, change it if you like, then open WhatsApp.</p>
     <div class="filters" role="group" aria-label="Message templates">${tp.map((x, i) => `<button type="button" class="chip" data-tpl="${i}" aria-pressed="${i === 0}">${esc(x[0])}</button>`).join("")}<button type="button" class="chip" data-tpl="-1" aria-pressed="false">Blank</button></div>
     <textarea class="ta" id="waText" rows="5" aria-label="Message">${esc(tp[0][1])}</textarea>
     ${kind === "enq" && r.status === "new" ? `<label class="chk"><input type="checkbox" id="waMark" checked> Mark this lead as Contacted</label>` : `<div style="height:12px"></div>`}
@@ -1077,6 +1180,7 @@ function personSheet(id) {
   p.calls.forEach(c => { const s = stOf("call", c.status); ev.push([t(c.slot_start), "phone", `Growth call · ${esc(when(c.slot_start))}`, `<span class="pill ${s[2]}">${esc(s[1])}</span>${c.note ? `<div class="note">${esc(c.note)}</div>` : ""}`]); });
   p.leads.forEach(e => { const s = stOf("enq", e.status); ev.push([t(e.created_at), "inbox", `Order enquiry · ${inr(e.total)}`, `<span class="sub">${esc(fmt(e.created_at, { day: "numeric", month: "short", year: "numeric" }))} · ${esc(itemsShort(e.items))}</span> <span class="pill ${s[2]}">${esc(s[1])}</span>${e.admin_note ? `<div class="note">📝 ${esc(e.admin_note)}</div>` : ""}`]); });
   p.orders.forEach(o => { const s = stOf("order", o.status); ev.push([t(o.created_at), "bag", `Order · ${inr(o.total)}`, `<span class="sub">${esc(fmt(o.created_at, { day: "numeric", month: "short", year: "numeric" }))} · ${esc(itemsShort(o.items))}</span> <span class="pill ${s[2]}">${esc(s[1])}</span>`]); });
+  p.packs.forEach(k => { const s = packState(k); ev.push([t(k.starts_at || k.updated_at || 0), "bag", `${esc(k.name)}${k.price == null ? "" : " · " + inr(k.price)}`, `<span class="sub">${esc([k.plan, s[2]].filter(Boolean).join(" · "))}</span> <span class="pill ${s[1]}">${esc(s[0])}</span>`]); });
   p.pays.forEach(y => { const s = PAY_ST[y.status] || PAY_ST.created; ev.push([t(y.paid_at || y.created_at), "link", `Online payment · ${inr(y.amount)}`, `<span class="sub">${esc(fmt(y.paid_at || y.created_at, { day: "numeric", month: "short", year: "numeric" }))} · ${esc(itemsShort(y.items))}</span> <span class="pill ${s[1]}">${esc(s[0])}</span>${y.status === "paid" ? ` <a class="sub" href="${SITE}/receipt?o=${encodeURIComponent(y.id)}" target="_blank" rel="noopener">receipt</a>` : ""}`]); });
   ev.sort((a, b) => b[0] - a[0]);
   const won = p.leads.filter(e => e.status === "won").reduce((s, e) => s + (+e.total || 0), 0) + p.orders.filter(o => o.status === "Delivered").reduce((s, o) => s + (+o.total || 0), 0);
@@ -1167,7 +1271,7 @@ async function setStatus(k, id, v) {
 }
 
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-go],[data-st],[data-wa],[data-person],[data-share],[data-kw-edit],[data-kw-new],[data-range],[data-flead],[data-forder],[data-wk],[data-close],[data-install],[data-logout],[data-oview],[data-fpay],[data-td-give],[data-td-link],[data-td-stop],[data-pl-copy],[data-pl-wa],[data-pl-share],[data-pl-cancel],[data-biz]");
+  const el = e.target.closest("[data-go],[data-st],[data-wa],[data-person],[data-share],[data-kw-edit],[data-kw-new],[data-range],[data-flead],[data-forder],[data-wk],[data-close],[data-install],[data-logout],[data-oview],[data-fpay],[data-td-give],[data-td-link],[data-td-stop],[data-pl-copy],[data-pl-wa],[data-pl-share],[data-pl-cancel],[data-biz],[data-pk],[data-pk-set],[data-fpack]");
   if (!el) return;
   const d = el.dataset;
   if (d.close !== undefined) return closeSheet();
@@ -1175,6 +1279,9 @@ document.addEventListener("click", e => {
   if (d.st) return setStatus(d.st, d.id, d.v);
   if (d.wa) { const i = d.wa.indexOf(":"), k = d.wa.slice(0, i), id = d.wa.slice(i + 1); return waSheet(k, k === "pay" ? id : +id); }
   if (d.oview) { oView = d.oview; q = ""; return render(); }
+  if (d.pkSet !== undefined) return packSet(D.packs[+d.pkSet], d.v);
+  if (d.pk !== undefined) return packSheet(d.pk === "" ? null : D.packs[+d.pk]);
+  if (d.fpack) { fPack = d.fpack; return render(); }
   if (d.fpay) { fPay = d.fpay; return render(); }
   if (d.tdGive !== undefined) return giveSheet(d.tdGive === "" ? null : D.td[+d.tdGive]);
   if (d.tdLink !== undefined) return linkSheet(d.tdLink === "" ? null : D.td[+d.tdLink]);

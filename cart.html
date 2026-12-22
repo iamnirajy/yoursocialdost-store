@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My list and checkout | Your Social Dost</title>
+<meta name="description" content="Check your packages, then pay online or send the list on WhatsApp.">
+<meta name="robots" content="noindex,follow">
+<!-- head:start -->
+<meta name="theme-color" content="#CCFF00">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/3d/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/3d/site.css">
+<script src="/3d/site.js" defer></script>
+<!-- head:end -->
+<style>
+.co{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start;padding-top:12px}
+.it{display:grid;grid-template-columns:124px minmax(0,1fr) auto;gap:6px 22px;align-items:center;padding:20px 0;border-top:2px solid var(--ink)}.it:last-child{border-bottom:2px solid var(--ink)}
+.it .art{grid-row:1/3;align-self:start;width:124px;height:124px;border-radius:22px;background:var(--bg);display:grid;place-items:center;overflow:hidden}.it .art img{width:102%;max-width:none}
+.it h2{font-size:23px;letter-spacing:-.02em;line-height:1.15}.it .cost{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;align-self:start}.it .cost,.sum b{white-space:nowrap}
+.it .do{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}.it select{height:46px;border:0;border-radius:14px;background:var(--sand);padding:0 14px;font-size:15px;font-weight:600}
+.qty{display:flex;align-items:center;background:var(--sand);border-radius:14px}.qty button{width:46px;height:46px;border:0;background:none;font-size:20px;font-weight:600}.qty span{min-width:20px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.rm{min-height:46px;border:0;background:none;padding:0 4px;text-decoration:underline;font-size:15px}
+.pay{position:sticky;top:104px;display:grid;gap:16px;padding:30px;border-radius:28px;background:var(--lime)}.pay .btn{width:100%}.sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:600}.sum b{font:800 42px/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pay .fld input,.pay .fld textarea{border-color:transparent}.pay .fld input:focus,.pay .fld textarea:focus{border-color:var(--ink)}.pay .fld textarea{min-height:82px}.pay small{font-size:14px;line-height:1.45}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.none{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center;padding:20px 0 40px}.none p{margin:12px 0 24px}.none img{width:220px;margin:auto}
+@media(max-width:860px){.co{grid-template-columns:minmax(0,1fr)}.pay{position:static;padding:26px 22px}.it{grid-template-columns:88px minmax(0,1fr) auto;gap:6px 14px}.it .art{width:88px;height:88px;grid-row:1}.it h2{font-size:20px}.it .cost{font-size:17px}.it .do{grid-column:1/-1;margin-top:8px}.none{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<!-- nav:start cart --><header class="nav"><a class="mark" href="/" aria-label="yoursocialdost, home">yoursocialdost<i></i></a><nav id="nav" aria-label="Main"><a href="/#packages">Packages</a><a href="/whatsapp-business-api">WhatsApp API</a><a href="/blog">Blog</a><a href="/book">Book a call</a><a href="/login" data-acct>Log in</a></nav><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20"><path d="M2 6h16M2 14h16"/></svg></button><a class="mine" href="/cart">My list <b id="count">0</b></a></header><!-- nav:end -->
+<main id="main">
+<section class="band hero chalk"><div class="in one"><h1>my list.</h1><p class="lead" id="sub">Check it, then pay online or send it on WhatsApp.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in" id="cart"><p>Loading your list…</p><noscript>The list needs JavaScript. You can also <a href="https://wa.me/919767242478">order on WhatsApp</a>.</noscript></div></section>
+</main>
+<!-- footer:start --><footer><div class="in">
+  <div><a class="mark" href="/">yoursocialdost<i></i></a><p>AI and ads marketing for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai. Nalasopara East, Palghar, Maharashtra 401209.</p></div>
+  <div><h3>Talk to us</h3><a href="https://wa.me/919767242478">+91 97672 42478</a><a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a><a href="https://instagram.com/yoursocialdost">@yoursocialdost</a><a href="/book">Book a call</a></div>
+  <div><h3>Services</h3><a href="/whatsapp-business-api">WhatsApp Business API</a><a href="/whatsapp-marketing-agency">WhatsApp marketing</a><a href="/instagram-comment-to-dm">Comment to DM</a><a href="/real-estate-digital-marketing">For real estate</a><a href="/digital-marketing-agency-vasai-virar">Vasai-Virar</a></div>
+  <div><h3>More</h3><a href="/login" data-acct>Log in</a><a href="/#packages">All packages</a><a href="/tickdost">TickDost</a><a href="/prompts">Free prompts</a><a href="/blog">Blog</a><a href="/story">Field notes</a></div>
+  <div><h3>Policies</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></div>
+</div></footer><!-- footer:end -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" defer></script>
+<script src="/pay.js" defer></script>
+<script type="module" src="/3d/cart.js"></script>
+</body>
+</html>

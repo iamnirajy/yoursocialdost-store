@@ -6,17 +6,40 @@
 <title>Pay · Your Social Dost</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<!-- head:start -->
+<meta name="theme-color" content="#CCFF00">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/pay.css">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/3d/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/3d/site.css">
+<script src="/3d/site.js" defer></script>
+<!-- head:end -->
+<style>
+body{background:var(--lime)}.slip{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:end;max-width:1240px;margin:0 auto;padding:clamp(112px,11vw,150px) 0 0}.wrapx{padding:0 var(--gut)}
+.card{display:grid;gap:18px;padding:clamp(24px,3vw,38px);border-radius:28px;background:#fff}.card h1{font-size:clamp(30px,3vw,42px)}.amt{font:800 clamp(48px,5.4vw,72px)/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.card .btn{width:100%}.mute,.small,.foot{color:var(--mute)}.small{font-size:15px}.foot{padding:18px 0 48px;font-size:15px;color:var(--ink)}.foot a{margin-right:14px}
+.line2{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tick{width:68px;height:68px;border-radius:22px;background:var(--lime);display:grid;place-items:center}.tick.bad{background:var(--pink)}.tick.wait{background:var(--sand)}
+.test{background:var(--pink);border-radius:16px;padding:12px 16px;margin-bottom:14px;font-weight:600}.slip>img{width:min(100%,400px);margin:0 auto}
+@media(prefers-reduced-motion:no-preference){.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
+@media(max-width:860px){.slip{grid-template-columns:minmax(0,1fr)}.slip>img{width:190px}.foot{padding-bottom:0}}
+</style>
 <script src="/pay.js" defer></script>
 </head>
 <body>
-<main>
-<a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a>
+<!-- nav:start --><header class="nav"><a class="mark" href="/" aria-label="yoursocialdost, home">yoursocialdost<i></i></a><nav id="nav" aria-label="Main"><a href="/#packages">Packages</a><a href="/whatsapp-business-api">WhatsApp API</a><a href="/blog">Blog</a><a href="/book">Book a call</a><a href="/login" data-acct>Log in</a></nav><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20"><path d="M2 6h16M2 14h16"/></svg></button><a class="mine" href="/cart">My list <b id="count">0</b></a></header><!-- nav:end -->
+<main class="wrapx"><div class="slip"><div>
 <div id="test" class="test" hidden>TEST MODE: no real money moves</div>
 <section class="card" id="card" aria-live="polite"><p class="mute">Loading your payment…</p></section>
-<p class="foot">Secure payment by Cashfree · UPI, cards, netbanking<br><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></p>
-</main>
+<p class="foot">Secure payment by Cashfree: UPI, cards and netbanking<br><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></p>
+</div><img src="/3d/img/bolu-text.webp" width="471" height="615" alt=""></div></main>
+<!-- footer:start --><footer><div class="in">
+  <div><a class="mark" href="/">yoursocialdost<i></i></a><p>AI and ads marketing for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai. Nalasopara East, Palghar, Maharashtra 401209.</p></div>
+  <div><h3>Talk to us</h3><a href="https://wa.me/919767242478">+91 97672 42478</a><a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a><a href="https://instagram.com/yoursocialdost">@yoursocialdost</a><a href="/book">Book a call</a></div>
+  <div><h3>Services</h3><a href="/whatsapp-business-api">WhatsApp Business API</a><a href="/whatsapp-marketing-agency">WhatsApp marketing</a><a href="/instagram-comment-to-dm">Comment to DM</a><a href="/real-estate-digital-marketing">For real estate</a><a href="/digital-marketing-agency-vasai-virar">Vasai-Virar</a></div>
+  <div><h3>More</h3><a href="/login" data-acct>Log in</a><a href="/#packages">All packages</a><a href="/tickdost">TickDost</a><a href="/prompts">Free prompts</a><a href="/blog">Blog</a><a href="/story">Field notes</a></div>
+  <div><h3>Policies</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></div>
+</div></footer><!-- footer:end -->
 <script>
 /* Private payment link from Your Social Dost: /pay?l=<link id>. The link is created in admin;
    the price, and the email TickDost is switched on for, are fixed by the link. */
@@ -31,7 +54,7 @@ const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const digits = s => { let d = String(s || "").replace(/\D/g, ""); if (d.length === 12 && d.startsWith("91")) d = d.slice(2); if (d.length === 11 && d.startsWith("0")) d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
 
 function stop(title, text, btn) {
-  card.innerHTML = `<h1>${esc(title)}</h1><p class="mute" style="margin:0">${text}</p>${btn || ""}`;
+  card.innerHTML = `<h1>${esc(title)}</h1><p class="mute">${text}</p>${btn || ""}`;
 }
 
 async function load() {
@@ -52,19 +75,18 @@ async function load() {
   if (!l) return stop("Link not found", "This payment link doesn't exist. Please message us for a new one.",
     `<a class="btn wa" href="${waLink("Hi! My payment link isn't working.")}">Message us on WhatsApp</a>`);
   if (l.status === "paid") return stop("Already paid", `This link has been paid. Thank you${l.name ? ", " + esc(l.name.split(" ")[0]) : ""}!`,
-    l.td_months ? `<a class="btn" href="/tickdost/login">Open TickDost</a>` : `<a class="btn ghost" href="/">Back to the store</a>`);
+    l.td_months ? `<a class="btn" href="/tickdost/login">Open TickDost</a>` : `<a class="btn line" href="/">Back to the packages</a>`);
   if (l.status !== "open") return stop("Link cancelled", "This payment link was cancelled. Message us and we'll send you a new one.",
     `<a class="btn wa" href="${waLink("Hi! My payment link was cancelled. Can you send a new one?")}">Message us on WhatsApp</a>`);
 
   card.innerHTML = `
-    <div class="eyebrow">Payment to Your Social Dost</div>
     <h1>${esc(l.title)}</h1>
     <div class="amt">${inr(l.amount)}</div>
-    ${l.td_months ? `<p class="mute" style="margin:0">TickDost switches on for <b style="color:var(--ink)">${esc(l.email_hint)}</b> the moment you pay. Log in to TickDost with that email.</p>`
-                  : `<p class="mute" style="margin:0">For ${esc(l.email_hint)}. Your receipt opens right after you pay.</p>`}
-    <form id="f" style="display:grid;gap:12px" novalidate>
-      <label>Your name<input id="nm" autocomplete="name" maxlength="80" value="${esc(l.name || "")}"></label>
-      <label>WhatsApp number<input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10-digit mobile" value="${esc(l.phone || "")}"></label>
+    ${l.td_months ? `<p class="mute">TickDost switches on for <b>${esc(l.email_hint)}</b> the moment you pay. Log in to TickDost with that email.</p>`
+                  : `<p class="mute">For ${esc(l.email_hint)}. Your receipt opens right after you pay.</p>`}
+    <form id="f" style="display:grid;gap:16px" novalidate>
+      <div class="fld"><label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="80" value="${esc(l.name || "")}"></div>
+      <div class="fld"><label for="ph">WhatsApp number</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10-digit mobile" value="${esc(l.phone || "")}"></div>
       <p class="err" id="err" role="alert" hidden></p>
       <button class="btn" id="go" type="submit">Pay ${inr(l.amount)}</button>
     </form>

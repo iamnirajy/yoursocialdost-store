@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the blog: blog.html (the list, at /blog) and blog/<slug>.html (each post).
 
-Posts live in scripts/blog_posts.py. Package prices come from PRODUCTS in store.html.
+Posts live in scripts/blog_posts.py. Package prices come from PRODUCTS in 3d/data.js.
 Run after editing a post:  python3 scripts/build_blog.py  then  python3 scripts/seo_sync.py
 Each post needs a 1200x630 cover at blog/<slug>.jpg.
 """
@@ -10,7 +10,8 @@ import json
 import re
 
 from blog_posts import POSTS
-from build_pages import BY_SLUG, ROOT, SITE, e, footer_html, header_html, load_products, rupees, wa_link
+from build_pages import BY_SLUG, load_products, rupees
+from shell import HEAD, ROOT, SITE, e, end, footer, nav, wa_link
 
 BLOG_TITLE = "Digital Marketing Blog for Local Businesses | Your Social Dost"
 BLOG_DESC = ("Simple guides on WhatsApp, Meta ads, Google and websites for local businesses in India, "
@@ -51,13 +52,7 @@ def head(title, desc, path, image, graph, og_type="article", extra=""):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 {extra}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image}">
-<meta name="theme-color" content="#0D0D0B">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/pages.css">
+{HEAD}
 <link rel="stylesheet" href="/blog.css">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -94,27 +89,28 @@ def render_post(p, products):
     script = f"<script>{p['script']}</script>\n" if p.get("script") else ""
     extra = f'<meta property="article:published_time" content="{p["date"]}">\n'
     return head(p["title"], p["desc"], path, img, graph, extra=extra) + f"""<body>
-{header_html("blog")}
-<main>
+<a class="skip" href="#main">Skip to content</a>
+{nav("blog")}
+<main id="main">
 <article>
-<section class="band post-hero"><div class="post">
+<section class="band hero chalk"><div class="post">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / <span>{e(p["crumb"])}</span></nav>
 <h1>{e(p["h1"])}</h1>
 <p class="lead">{e(p["lead"])}</p>
-<div class="by"><img src="/niraj.jpg" alt="" width="42" height="42"><span><b>Niraj Yadav</b>{nice_date(p["date"])} · {minutes(p)} min read</span></div>
+<div class="by"><img src="/niraj.jpg" alt="" width="46" height="46"><span><b>Niraj Yadav</b>{nice_date(p["date"])}, {minutes(p)} min read</span></div>
 <img class="cover" src="/{path}.jpg" alt="{e(p["cover_alt"])}" width="1200" height="630">
 </div></section>
 <section class="band" style="padding-top:0"><div class="post">{body}
 <h2 id="faq">Common questions</h2>
-<div class="faq">{faq}</div>
+<div class="qa">{faq}</div>
 <h2 id="sources">Sources</h2>
 <ul class="sources">{sources}</ul>
 </div></section>
 </article>
-<section class="band"><div class="wrap final"><div><h2>Let's get you more enquiries.</h2><p>Message us on WhatsApp or book a free 15-minute call. We'll tell you honestly where to start.</p></div><div class="cta"><a class="btn" href="{wa}" rel="noopener">Chat on WhatsApp</a><a class="btn" href="/book">Book a call</a></div></div></section>
-<section class="band"><div class="wrap"><h2>Related services</h2><div class="related">{related}</div></div></section>
+<section class="band white"><div class="in"><h2>Related services</h2><div class="related">{related}</div></div></section>
+{end(wa)}
 </main>
-{footer_html()}
+{footer()}
 {script}</body>
 </html>
 """
@@ -131,20 +127,21 @@ def render_index():
     ]
     cards = "".join(
         f'<a class="pcard" href="/blog/{p["slug"]}"><img src="/blog/{p["slug"]}.jpg" alt="" width="1200" height="630">'
-        f'<div><div class="meta">{e(p["tag"])} · {nice_date(p["date"])} · {minutes(p)} min read</div>'
+        f'<div><div class="meta">{e(p["tag"])}, {minutes(p)} min read</div>'
         f'<h2>{e(p["h1"])}</h2><p>{e(p["card"])}</p></div></a>' for p in POSTS)
     return head(BLOG_TITLE, BLOG_DESC, "blog", SITE + "og.png", graph, og_type="website") + f"""<body>
-{header_html("blog")}
-<main>
-<section class="band hero blog-hero"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+{nav("blog")}
+<main id="main">
+<section class="band hero"><div class="in one">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Blog</span></nav>
-<h1>Marketing answers, <em>with real prices.</em></h1>
+<h1>marketing answers, with real prices.</h1>
 <p class="lead">Simple guides on WhatsApp, ads, Google and websites for local businesses in India.</p>
 </div></section>
-<section class="band" style="padding-top:0"><div class="wrap posts">{cards}</div></section>
-<section class="band"><div class="wrap final"><div><h2>Have a question we should answer?</h2><p>Send it on WhatsApp. We'll reply, and it might become the next post.</p></div><div class="cta"><a class="btn" href="{wa_link("Hi Your Social Dost, I have a question for your blog: ")}" rel="noopener">Ask on WhatsApp</a></div></div></section>
+<section class="band"><div class="in posts">{cards}</div></section>
+{end(wa_link("Hi Your Social Dost, I have a question about marketing my business."), "ask us anything.", "Send your question on WhatsApp. We’ll reply, and it might become the next post.")}
 </main>
-{footer_html()}
+{footer()}
 </body>
 </html>
 """

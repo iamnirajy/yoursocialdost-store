@@ -16,9 +16,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.yoursocialdost.in/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.yoursocialdost.in/prompts#webpage","url":"https://www.yoursocialdost.in/prompts","name":"Free AI Explainer Video Prompt Library | Your Social Dost","description":"Free AI explainer video prompt library by Your Social Dost.","inLanguage":"en-IN","isPartOf":{"@id":"https://www.yoursocialdost.in/#website"},"publisher":{"@id":"https://www.yoursocialdost.in/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.yoursocialdost.in/"},{"@type":"ListItem","position":2,"name":"Free prompt library","item":"https://www.yoursocialdost.in/prompts"}]}]}</script>
-<meta name="theme-color" content="#0D0D0B">
+<!-- head:start -->
+<meta name="theme-color" content="#CCFF00">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/3d/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/3d/site.css">
+<script src="/3d/site.js" defer></script>
+<!-- head:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,700..800&family=Unbounded:wght@600;700;800&family=Mukta:wght@400;600;700&family=Kalam:wght@400;700&family=Yatra+One&family=Baloo+2:wght@700&family=Oswald:wght@700&family=Montserrat:wght@600;700&family=IBM+Plex+Mono:wght@400;700&family=Manrope:wght@400;600;700&family=DM+Mono:wght@500&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500&family=Archivo+Black&family=Bangers&family=Caveat&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -67,8 +72,6 @@ textarea.out{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;height:28
 .prog button::before{content:'';display:block;height:4px;border-radius:4px;background:var(--ln);margin-bottom:7px}
 .prog button.done::before{background:var(--cy)}.prog button[aria-current=step]{color:var(--tx)}.prog button[aria-current=step]::before{background:var(--pk);box-shadow:var(--glow) var(--pk)}
 .pane{margin-top:22px}.pane h2{font:600 11px 'Inter',sans-serif;letter-spacing:.16em;color:var(--li);margin:0 0 12px}
-.nav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;margin:28px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.92);border-top:1px solid var(--ln);backdrop-filter:blur(8px)}
-.nav .stepno{flex:1;text-align:center;color:var(--mu);font:600 11px 'Inter',sans-serif;letter-spacing:.1em}
 .btn1,.btn2{border-radius:12px;padding:12px 18px;font:700 13px 'Source Serif 4','Mukta',sans-serif;letter-spacing:.02em}
 .btn1{background:var(--pk);color:var(--on);border:0}.btn2{background:var(--panel);border:1px solid var(--ln)}
 .btn1[hidden],.btn2[hidden]{display:inline-block;visibility:hidden}
@@ -95,20 +98,36 @@ a.logo.ysd{display:inline-flex;width:max-content;max-width:100%;align-items:base
 a.logo.ysd .ysd1{color:#F5F2EA;margin-right:.24em}a.logo.ysd .ysd2{color:#CCFF00}
 a.logo.ysd .ysd2::after{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#FF3D9A;margin-left:.04em}
 @media(max-width:400px){a.logo.ysd{--wm:20px}}
-</style></head><body><div class="wrap">
-<header class="site"><a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a><div class="bb-r"><a class="back" href="/">← store</a><button class="langbtn" id="uilang">हिंदी</button></div></header>
-<a class="upbar" id="upbar">Free edition: 4 of 16 styles. <b>Unlock all 16 · ₹499 lifetime →</b></a>
-<div class="kick">FREE EDITION · 4 OF 16 STYLES · ELEVENLABS AUDIO</div>
+
+/* yoursocialdost. look, on top of the tool's own layout */
+:root{color-scheme:light;--bg:#F5F2EA;--panel:#fff;--tx:#0D0D0B;--mu:#55554F;--ln:#d6d1c3;--pk:#0D0D0B;--cy:#0D0D0B;--li:#0D0D0B;--on:#CCFF00;--glow:0 0 0;padding:0}
+body{display:block;font:17px/1.55 var(--sans)}.wrap{max-width:1000px;padding:44px var(--gut) 0}h1{font:800 clamp(38px,4.3vw,60px)/1.06 var(--serif)}h1 span{color:inherit;text-shadow:none}
+.t,.pane h2,.prog button,.info em,.nav-step .stepno,.saved::before{font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none}.t{font-size:15px;color:var(--tx)}.pane h2{font:800 30px/1.1 var(--serif)!important;letter-spacing:-.03em!important;text-shadow:none}.prog button{font-size:14px}.info em{font-size:14px;color:var(--mu)}
+.sc,.info,.need,.prolist{border-radius:20px;border:0}.sc[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}.sc b{font:800 18px var(--serif)}.sc small{font-size:14px!important}#big{border:0;border-radius:28px}.styles{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.seg button{border:0;min-height:44px;background:var(--sand);padding:8px 17px;font-size:15px;font-weight:600}.seg button[aria-pressed=true]{background:var(--ink)!important;color:var(--lime)!important;box-shadow:none!important}.seg button.lk::after{color:var(--mute)}
+.wrap :is(input,textarea){border:2px solid var(--ink);border-radius:16px;min-height:54px;font-size:16px;padding:12px 18px}textarea.out{font-size:13px;background:var(--ink);color:var(--chalk);border-radius:28px;padding:22px}
+.copy{border-radius:999px;background:var(--lime);color:var(--ink);min-height:58px;font:700 17px var(--sans);box-shadow:none}.btn1,.btn2{border-radius:999px;min-height:50px;padding:0 26px;font:600 16px var(--sans)}.btn1{color:var(--chalk)}.btn2{border:0;box-shadow:inset 0 0 0 2px var(--ink);background:none}
+.pro{background:var(--pink);color:var(--ink);font:600 13px var(--sans)!important;letter-spacing:0!important}.upbar{border:0;border-radius:20px;background:var(--pink);font-size:16px;padding:16px 20px}.prolist{background:#fff;font-size:16px;padding:18px 20px}.chip{border-color:var(--ink)}.sum span{border:0;background:var(--sand);font-size:14px}.note,.est,.need ul{font-size:14px}
+.nav-step{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;margin:36px 0 0;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));background:var(--chalk);border-top:2px solid var(--ink)}.nav-step .stepno{flex:1;text-align:center;color:var(--mu);font-size:15px;font-weight:600}
+.langbtn{border:0;background:var(--ink);color:var(--chalk);min-height:46px;padding:0 20px;font-weight:600;font-size:15px}.hero{padding-bottom:clamp(36px,4vw,56px)}.hero .sub{font-size:18px;color:inherit;margin:16px 0 22px}.toast{background:var(--ink);color:var(--chalk);border:0}.prog button[aria-current=step]::before,.prog button.done::before{background:var(--ink)}
+.after{height:clamp(48px,6vw,88px)}
+</style></head><body>
+<!-- nav:start prompts --><header class="nav"><a class="mark" href="/" aria-label="yoursocialdost, home">yoursocialdost<i></i></a><nav id="nav" aria-label="Main"><a href="/#packages">Packages</a><a href="/whatsapp-business-api">WhatsApp API</a><a href="/blog">Blog</a><a href="/book">Book a call</a><a href="/login" data-acct>Log in</a></nav><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20"><path d="M2 6h16M2 14h16"/></svg></button><a class="mine" href="/cart">My list <b id="count">0</b></a></header><!-- nav:end -->
+<section class="band hero"><div class="in"><div>
 <h1 data-i18n="h1">Explainer <span>video</span> prompts</h1>
 <p class="sub" data-i18n="sub">Five quick steps. Paste the prompt into a new Claude chat and get an MP4 plus thumbnail back.</p>
+<button class="langbtn" id="uilang">हिंदी</button></div><div class="stand"><a class="box" href="/#p-prompts" aria-label="Explainer prompt library: see the package" style="--bg:#0D0D0B;--on:#CCFF00"><span class="f"><img src="/3d/img/box/prompts-s.webp" alt=""><strong>Explainer prompt library</strong></span><span class="l"></span><span class="r"></span><span class="t"></span><span class="o"><img src="/3d/img/box/prompts.webp" width="660" height="660" alt=""></span></a></div></div></section>
+<main class="wrap">
+<a class="upbar" id="upbar">Free edition: 4 of 16 styles. <b>Unlock all 16 for ₹499, lifetime</b></a>
+<div class="kick" hidden></div>
 
 <ol class="prog" id="prog"></ol>
 
-<section class="pane" data-pane="0"><h2 data-i18n="p0">01 · STYLE</h2>
+<section class="pane" data-pane="0"><h2 data-i18n="p0">1. Style</h2>
 <div class="saved" id="saved1"></div>
 <div class="styles" id="styles"></div><canvas id="big" width="640" height="360" aria-label="Live preview of the selected style"></canvas><div class="info" id="info"></div></section>
 
-<section class="pane" data-pane="1" hidden><h2 data-i18n="p1">02 · STORY</h2>
+<section class="pane" data-pane="1" hidden><h2 data-i18n="p1">2. Story</h2>
 <div id="g-story0"></div>
 <div class="row" id="row-topicin"><label class="t" for="topic" data-i18n="topic">TOPIC (NO SCRIPT? CLAUDE WRITES ONE FROM THIS)</label><input id="topic" type="text" placeholder="e.g. Why do we dream?"></div>
 <div class="row" id="row-niche"><label class="t" for="niche" data-i18n="niche">YOUR NICHE (VIDIQ FINDS TRENDING TOPICS IN IT)</label><input id="niche" type="text" placeholder="e.g. space and science in Hindi"></div>
@@ -116,13 +135,13 @@ a.logo.ysd .ysd2::after{content:"";display:inline-block;width:.24em;height:.24em
 <div class="row"><span class="t" data-i18n="xlrow">EXTRA LANGUAGE VERSIONS</span><div class="seg" id="t-lang"></div></div>
 <div class="row"><label class="t" for="script" data-i18n="script">YOUR SCRIPT (OPTIONAL, YOU CAN PASTE IT IN CLAUDE INSTEAD)</label><textarea id="script" rows="6" placeholder="Paste the narration script…"></textarea></div></section>
 
-<section class="pane" data-pane="2" hidden><h2 data-i18n="p2">03 · SOUND</h2>
+<section class="pane" data-pane="2" hidden><h2 data-i18n="p2">3. Sound</h2>
 <div id="g-sound"></div>
 <div class="row"><span class="t" data-i18n="msrow">MUSIC &amp; EFFECTS</span><div class="seg" id="t-sound"></div></div>
 <div id="g-sound2"></div>
 <div class="row" id="row-ccap"><label class="t" for="ccap" data-i18n="ccap">ASK ME BEFORE SPENDING MORE THAN (ELEVENLABS CREDITS, OPTIONAL)</label><input id="ccap" type="text" inputmode="numeric" placeholder="e.g. 5000"></div></section>
 
-<section class="pane" data-pane="3" hidden><h2 data-i18n="p3">04 · LOOK &amp; EXTRAS</h2>
+<section class="pane" data-pane="3" hidden><h2 data-i18n="p3">4. Look and extras</h2>
 <div id="g-look"></div>
 <div class="row" id="row-ctatext"><label class="t" for="ctatext" data-i18n="ctatext">CALL-TO-ACTION DETAIL (WHATSAPP NUMBER, WEBSITE OR HANDLE)</label><input id="ctatext" type="text" placeholder="e.g. yoursocialdost.in"></div>
 <div class="row"><span class="t" data-i18n="exrow">EXTRAS</span><div class="seg" id="tg"></div></div>
@@ -138,7 +157,7 @@ a.logo.ysd .ysd2::after{content:"";display:inline-block;width:.24em;height:.24em
 <button class="btn2" id="savekit" data-i18n="savekit">Save as client kit</button><p class="note" id="kmsg"></p></div>
 <p class="prolist">YSD Pro adds 12 more styles, client brand kits, extra language versions, Shorts, vidIQ title checks, posting, AI images and clips, and removes the credit line. <a class="salesl">Unlock Pro · ₹499 lifetime</a></p></section>
 
-<section class="pane" data-pane="4" hidden><h2 data-i18n="p4">05 · COPY</h2>
+<section class="pane" data-pane="4" hidden><h2 data-i18n="p4">5. Copy</h2>
 <div class="sum" id="sum"></div>
 <div class="need" id="need"></div>
 <p class="est" id="est"></p>
@@ -150,9 +169,16 @@ a.logo.ysd .ysd2::after{content:"";display:inline-block;width:.24em;height:.24em
 <div class="codebox"><label class="t" for="codein" data-i18n="code">SETUP CODE · SHARE WITH A TEAMMATE OR CLIENT</label><div class="saverow"><button class="btn2" id="copycode" data-i18n="copycode">Copy my code</button></div><div class="saverow" style="margin-top:8px"><input id="codein" type="text" placeholder="Paste a YSD setup code"><button class="btn2" id="loadcode" data-i18n="loadcode">Load</button></div><p class="note" id="cmsg"></p></div></section>
 
 <div class="toast" id="toast" hidden></div>
-<div class="foot"><span>Made by <b>Your Social Dost</b></span><span><a href="/" style="color:inherit">yoursocialdost.in</a> · <a href="https://instagram.com/yoursocialdost" style="color:inherit">@yoursocialdost</a></span></div>
-<div class="nav"><button class="btn2" id="back">Back</button><span class="stepno" id="stepno"></span><button class="btn1" id="next">Next</button></div>
-</div>
+<div class="nav-step"><button class="btn2" id="back">Back</button><span class="stepno" id="stepno"></span><button class="btn1" id="next">Next</button></div>
+<div class="after"></div>
+</main>
+<!-- footer:start --><footer><div class="in">
+  <div><a class="mark" href="/">yoursocialdost<i></i></a><p>AI and ads marketing for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai. Nalasopara East, Palghar, Maharashtra 401209.</p></div>
+  <div><h3>Talk to us</h3><a href="https://wa.me/919767242478">+91 97672 42478</a><a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a><a href="https://instagram.com/yoursocialdost">@yoursocialdost</a><a href="/book">Book a call</a></div>
+  <div><h3>Services</h3><a href="/whatsapp-business-api">WhatsApp Business API</a><a href="/whatsapp-marketing-agency">WhatsApp marketing</a><a href="/instagram-comment-to-dm">Comment to DM</a><a href="/real-estate-digital-marketing">For real estate</a><a href="/digital-marketing-agency-vasai-virar">Vasai-Virar</a></div>
+  <div><h3>More</h3><a href="/login" data-acct>Log in</a><a href="/#packages">All packages</a><a href="/tickdost">TickDost</a><a href="/prompts">Free prompts</a><a href="/blog">Blog</a><a href="/story">Field notes</a></div>
+  <div><h3>Policies</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></div>
+</div></footer><!-- footer:end -->
 <script>
 const FREE=['kin','wb','chalk','nb'],SALES='/#p-prompts',LOCK=['xen','xhi','xhg','plan','score','shorts','post','aiimg','aivid','series','ysdc'];
 const ST=[

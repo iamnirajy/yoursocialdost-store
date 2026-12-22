@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the service landing pages (one per search topic) from the content below.
 
-Prices come from PRODUCTS in store.html, so the pages always match the store.
+Prices come from PRODUCTS in 3d/data.js, so the pages always match the home page.
 Run after editing this file or PRODUCTS:  python3 scripts/build_pages.py
 Then run scripts/seo_sync.py to refresh the sitemap and llms.txt.
 """
@@ -9,21 +9,24 @@ import html
 import json
 import pathlib
 import re
-import subprocess
-import urllib.parse
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://www.yoursocialdost.in/"
-WA = "919767242478"
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from shell import HEAD, ROOT, SITE, end, footer, load_data, nav, stand, wa_link
+
 PRIVATE_PRICES = {"tickdost"}  # pre-launch: no public price
+# Each page opens on one of the brand colours, with its own packages on the counter: slug -> (colour, box ids)
+LOOK = {
+    "whatsapp-business-api": ("night", ["tickdost"]),
+    "whatsapp-marketing-agency": ("pink", ["wafunnel", "tickdost"]),
+    "digital-marketing-agency-vasai-virar": ("", ["meta", "google"]),
+    "real-estate-digital-marketing": ("", ["meta", "landing"]),
+    "instagram-comment-to-dm": ("pink", ["igdm", "reels"]),
+}
 
 
 def load_products():
-    src = (ROOT / "store.html").read_text(encoding="utf-8")
-    lit = re.search(r"\bconst PRODUCTS = (\[.*?\n\]);", src, re.S).group(1)
-    out = subprocess.run(["node", "-e", f"process.stdout.write(JSON.stringify({lit}))"],
-                         capture_output=True, text=True, check=True).stdout
-    return {p["id"]: p for p in json.loads(out)}
+    return {p["id"]: p for p in load_data()[0]}
 
 
 def rupees(n):
@@ -32,10 +35,6 @@ def rupees(n):
         head, tail = s[:-3], s[-3:]
         s = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", head) + "," + tail
     return "₹" + s
-
-
-def wa_link(text):
-    return f"https://wa.me/{WA}?text=" + urllib.parse.quote(text)
 
 
 e = html.escape
@@ -262,16 +261,12 @@ NAV = [(p["slug"], p["nav"]) for p in PAGES]
 def price_card(p, wa_text):
     pts = "".join(f"<li>{e(x)}</li>" for x in p["pts"])
     if p["id"] in PRIVATE_PRICES:
-        amt = '<div class="amt">Early access</div><div class="plans">Ask on WhatsApp for early-access pricing</div>'
-        btn = f'<a class="btn wa" href="{wa_link("Hi Your Social Dost, I want early access to TickDost.")}" rel="noopener">Ask on WhatsApp</a>'
+        amt = '<p class="ask"><b>Early access.</b> We share the price on WhatsApp.</p>'
+        btn = f'<a class="btn" href="{wa_link("Hi Your Social Dost, I want early access to TickDost.")}" rel="noopener">Ask on WhatsApp</a>'
     else:
-        low = min(pl[1] for pl in p["plans"])
-        unit = f"<small>{e(p['unit'])}</small>" if p.get("unit") else ""
-        mrp = f"<s>{rupees(p['mrp'])}</s>" if p.get("mrp") else ""
-        plans = " · ".join(f"{e(n)} {rupees(v)}" for n, v in p["plans"])
-        amt = f'<div class="amt"><small>from </small>{rupees(low)}{unit}{mrp}</div><div class="plans">{plans}</div>'
-        btn = f'<a class="btn pri" href="/#p-{e(p["id"])}">See it in the store →</a>'
-    return (f'<article class="price"><span class="cat">{e(p["cat"])}</span><h3>{e(p["name"])}</h3>'
+        amt = "<dl>" + "".join(f"<div><dt>{e(n)}</dt><dd>{rupees(v)}</dd></div>" for n, v in p["plans"]) + "</dl>"
+        btn = f'<a class="btn" href="/#p-{e(p["id"])}">Open the box</a>'
+    return (f'<article class="price"><div class="top"><h3>{e(p["name"])}</h3><img src="/3d/img/box/{p["id"]}.webp" width="660" height="660" alt="" loading="lazy"></div>'
             f'<p>{e(p["desc"])}</p><ul>{pts}</ul>{amt}{btn}</article>')
 
 
@@ -281,16 +276,16 @@ def block_html(b, products, page):
     t = b["type"]
     if t == "prose":
         body = "".join(f"<p>{e(x)}</p>" for x in b["paras"])
-        return f'<div class="prose">{h2}{body}</div>'
+        return f'<div class="prose">{h2}<div>{body}</div></div>'
     if t == "cards":
-        items = "".join(f'<div class="card"><h3>{e(a)}</h3><p>{e(c)}</p></div>' for a, c in b["items"])
+        items = "".join(f'<div><h3>{e(a)}</h3><p>{e(c)}</p></div>' for a, c in b["items"])
         return f'{h2}{intro}<div class="cards">{items}</div>'
     if t == "steps":
         items = "".join(f"<li><b>{e(a)}</b><span>{e(c)}</span></li>" for a, c in b["items"])
         return f'{h2}{intro}<ol class="steps">{items}</ol>'
     if t == "pricing":
         cards = "".join(price_card(products[i], page["wa"]) for i in b["ids"] if i in products)
-        note = f'<p class="note">{e(b["note"])}</p>' if b.get("note") else ""
+        note = f'<p class="fine">{e(b["note"])}</p>' if b.get("note") else ""
         return f'{h2}{intro}<div class="prices">{cards}</div>{note}'
     raise ValueError(t)
 
@@ -333,35 +328,14 @@ def jsonld(page, products):
     return '<script type="application/ld+json">' + body.replace("</", "<\\/") + "</script>"
 
 
-def header_html(current=""):
-    """Top bar. `current` is the path of the page being built, e.g. "blog"."""
-    nav = "".join(f'<a href="/{s}"{" aria-current=\'page\'" if s == current else ""}>{e(n)}</a>'
-                  for s, n in NAV + [("blog", "Blog")])
-    return (f'<header><div class="bar"><a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a>'
-            f'<nav aria-label="Services">{nav}</nav>'
-            f'<a class="btn pri" href="/book">Free 15-min call</a></div></header>')
-
-
-def footer_html():
-    services = "".join(f'<p><a href="/{s}">{e(BY_SLUG[s]["crumb"])}</a></p>' for s, _ in NAV)
-    return f"""<footer class="band"><div class="wrap">
-<div class="fgrid">
-<div><a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a><p style="margin-top:14px;max-width:30em">AI + ads digital marketing agency for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai.</p></div>
-<div><h3>Contact</h3><p>WhatsApp: <a href="https://wa.me/{WA}">+91 97672 42478</a></p><p>Email: <a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a></p><p>Instagram: <a href="https://instagram.com/yoursocialdost">@yoursocialdost</a></p><p>Nalasopara East, Palghar, Maharashtra 401209 · working across India</p></div>
-<div><h3>Services</h3>{services}<p><a href="/blog">Blog</a></p><p><a href="/#catalog">All packages and prices</a></p></div>
-</div>
-<div class="legal">© <span id="yr">2026</span> Your Social Dost. Prices exclude ad spend and taxes where applicable. · <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/contact">Contact</a></div>
-</div></footer>
-<script>document.getElementById("yr").textContent=new Date().getFullYear()</script>"""
-
-
 def render(page, products):
     url = SITE + page["slug"]
     chips = "".join(f"<li>{e(c)}</li>" for c in page["chips"])
+    colour, boxes = LOOK[page["slug"]]
     blocks = ""
     for i, b in enumerate(page["blocks"]):
-        cls = "band soft" if i % 2 == 0 else "band"
-        blocks += f'<section class="{cls}"><div class="wrap">{block_html(b, products, page)}</div></section>\n'
+        cls = "band sandy" if b["type"] == "pricing" else "band white" if i % 2 else "band"
+        blocks += f'<section class="{cls}"><div class="in">{block_html(b, products, page)}</div></section>\n'
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in page["faq"])
     related = "".join(
         f'<a href="/{r}"><b>{e(BY_SLUG[r]["crumb"])}</b><span>{e(BY_SLUG[r]["desc"][:110].rsplit(" ", 1)[0])}…</span></a>'
@@ -389,31 +363,25 @@ def render(page, products):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}og.png">
-<meta name="theme-color" content="#0D0D0B">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600..800;1,8..60,500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/pages.css">
+{HEAD}
 {jsonld(page, products)}
 </head>
 <body>
-{header_html(page["slug"])}
-<main>
-<section class="band hero"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+{nav(page["slug"])}
+<main id="main">
+<section class="band hero {colour}"><div class="in"><div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>{e(page["crumb"])}</span></nav>
-<div class="eyebrow">{e(page["eyebrow"])}</div>
-<h1>{page["h1"]}</h1>
+<h1>{h1_text}</h1>
 <p class="lead">{e(page["lead"])}</p>
-<div class="cta"><a class="btn wa" href="{wa}" rel="noopener">Chat on WhatsApp</a><a class="btn" href="/book">Book a free 15-min call</a></div>
-<ul class="chips">{chips}</ul>
-</div></section>
-{blocks}<section class="band" id="faq"><div class="wrap faq"><h2>Frequently asked questions</h2>{faq}</div></section>
-<section class="band"><div class="wrap final"><div><h2>Let's get you more enquiries.</h2><p>Message us on WhatsApp or book a free 15-minute call. We'll tell you honestly where to start.</p></div><div class="cta"><a class="btn" href="{wa}" rel="noopener">Chat on WhatsApp</a><a class="btn" href="/book">Book a call</a></div></div></section>
-<section class="band"><div class="wrap"><h2>{"Read next" if page.get("posts") else "Related services"}</h2><div class="related">{related}</div></div></section>
+<div class="row"><a class="btn{" lime" if colour == "night" else ""}" href="{wa}" rel="noopener">Chat on WhatsApp</a><a class="btn line" href="/book">Book a free 15-min call</a></div>
+<ul class="ticks">{chips}</ul>
+</div>{stand(products, boxes)}</div></section>
+{blocks}<section class="band" id="faq"><div class="in faq"><h2>Questions people ask first</h2><div>{faq}</div></div></section>
+<section class="band white"><div class="in"><h2>{"Read next" if page.get("posts") else "Related services"}</h2><div class="related">{related}</div></div></section>
+{end(wa)}
 </main>
-{footer_html()}
+{footer()}
 </body>
 </html>
 """

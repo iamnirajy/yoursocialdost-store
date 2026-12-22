@@ -34,7 +34,7 @@ After changing `PRODUCTS`, `WORK` or `FAQ` in `index.html`, run:
 ### Blog
 
 `/blog` is `blog.html` and each post is `blog/<slug>.html`. The text lives in `scripts/blog_posts.py` (newest first) and
-`scripts/build_blog.py` builds the pages with `pages.css` + `blog.css`. To add a post: add it to `POSTS`, save a 1200x630
+`scripts/build_blog.py` builds the pages with `3d/site.css` + `blog.css`. To add a post: add it to `POSTS`, save a 1200x630
 cover as `blog/<slug>.jpg`, then run `python3 scripts/build_blog.py` and `python3 scripts/seo_sync.py`. Meta's WhatsApp
 rates are in `RATES` at the top of `blog_posts.py`; the table, examples and calculator all read from there, except the
 rates written in sentences, so search for the old number too.
@@ -45,21 +45,30 @@ rates written in sentences, so search for the old number too.
   It prices the cart from `catalog.json` (built from `PRODUCTS` by `seo_sync.py`), creates the Cashfree order,
   and marks a payment paid only after asking Cashfree's API; `pay_mark_paid` also checks the amount.
 - **Database:** `supabase-payments.sql` (tables `pay_orders`, `pay_links`, `biz_settings`, admin functions).
-- **Pages:** the cart's **Pay** button (`index.html` + `pay.js`), `/pay?l=…` for private links, `/paid` after
+- **Pages:** the cart's **Pay** button (`cart.html` + `pay.js`), `/pay?l=…` for private links, `/paid` after
   paying, `/receipt?o=…` printable receipt. `terms`, `refunds`, `contact` come from `scripts/build_legal.py`.
 - **Secrets** (Supabase → Edge Functions → Secrets): `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`,
   `CASHFREE_ENV` = `sandbox` or `production`.
-- The store's Pay button appears only when the function is configured **and** in `production`.
-  To test in sandbox, open the store with `?paytest` in the address.
+- The Pay button appears only when the function is configured **and** in `production`.
+  To test in sandbox, open `/cart?paytest`.
 - **Webhook** for Cashfree's dashboard: `https://kicfxjxauadhbeqaiqpx.supabase.co/functions/v1/pay/webhook`.
 - Owner emails for payments come from `email-alerts.gs` (paste the new version into Apps Script and redeploy).
 
 ## 3D home page
 
 - `index.html` is the 3D home page; its scripts, 3D library, fonts and pictures are in `3d/`.
-- `store.html` (`/store`) is the previous home page. It still runs login, the cart and online payment.
-  `/store#cart` opens the cart. Both pages share the same saved cart.
+- `cart.html` (`/cart`, `3d/cart.js`) is the list and checkout: online payment (`pay.js`) or WhatsApp. `/cart?paytest` shows test mode.
 - `login.html` (`/login`) is the customer login and account page. Email links return to `/`, which passes them
   on to `/login`, so the redirect address allowed in Supabase doesn't change. `/login?next=cart` returns to the cart.
-- Prices live in `PRODUCTS` in `store.html` and in `3d/data.js`. After changing them, run
-  `python3 scripts/seo_sync.py`, then `python3 scripts/home_sync.py`, which stops if they don't match.
+- **Prices, packages and answers live in one file: `3d/data.js`.** After changing them, or any page or post, run
+  `scripts/build_all.sh`. It rebuilds the service pages, blog, policies, `catalog.json` (what checkout charges),
+  `llms.txt`, `sitemap.xml` and the home page's search copy.
+- Every page except the home page uses `3d/site.css` and `3d/site.js`. The top bar and footer come from `scripts/shell.py`.
+
+## Customer packages
+
+- `supabase-packages.sql` adds `customer_packages`, a `price` on `td_access` and `pd_access`, `my_packages()` for the
+  customer and `admin_packages()` / `admin_app_set()` for the owner. **Run it before the new `/login` and `/admin` go live.**
+- `/login` shows each package's name, plan, price, end date and time left. Customers are matched by login email.
+- A package is added by itself when an order becomes Paid, In progress or Delivered. Packages paid outside the site are
+  added in `/admin` → Orders → Packages, where TickDost and PingDost plans, prices and end dates can be set too.

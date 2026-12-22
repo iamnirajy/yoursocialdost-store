@@ -6,20 +6,43 @@
 <title>Payment · Your Social Dost</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<!-- head:start -->
+<meta name="theme-color" content="#CCFF00">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/pay.css">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/3d/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/3d/site.css">
+<script src="/3d/site.js" defer></script>
+<!-- head:end -->
+<style>
+body{background:var(--lime)}.slip{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:end;max-width:1240px;margin:0 auto;padding:clamp(112px,11vw,150px) 0 0}.wrapx{padding:0 var(--gut)}
+.card{display:grid;gap:18px;padding:clamp(24px,3vw,38px);border-radius:28px;background:#fff}.card h1{font-size:clamp(30px,3vw,42px)}.amt{font:800 clamp(48px,5.4vw,72px)/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.card .btn{width:100%}.mute,.small,.foot{color:var(--mute)}.small{font-size:15px}.foot{padding:18px 0 48px;font-size:15px;color:var(--ink)}.foot a{margin-right:14px}
+.line2{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tick{width:68px;height:68px;border-radius:22px;background:var(--lime);display:grid;place-items:center}.tick.bad{background:var(--pink)}.tick.wait{background:var(--sand)}
+.test{background:var(--pink);border-radius:16px;padding:12px 16px;margin-bottom:14px;font-weight:600}.slip>img{width:min(100%,400px);margin:0 auto}
+@media(prefers-reduced-motion:no-preference){.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
+@media(max-width:860px){.slip{grid-template-columns:minmax(0,1fr)}.slip>img{width:190px}.foot{padding-bottom:0}}
+</style>
 <script src="/pay.js" defer></script>
 </head>
 <body>
-<main>
-<a class="logo ysd" href="/" aria-label="Your Social Dost home"><span class="ysd1">your social</span><span class="ysd2">dost</span></a>
+<!-- nav:start --><header class="nav"><a class="mark" href="/" aria-label="yoursocialdost, home">yoursocialdost<i></i></a><nav id="nav" aria-label="Main"><a href="/#packages">Packages</a><a href="/whatsapp-business-api">WhatsApp API</a><a href="/blog">Blog</a><a href="/book">Book a call</a><a href="/login" data-acct>Log in</a></nav><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20"><path d="M2 6h16M2 14h16"/></svg></button><a class="mine" href="/cart">My list <b id="count">0</b></a></header><!-- nav:end -->
+<main class="wrapx"><div class="slip"><div>
 <section class="card" id="card" aria-live="polite">
-  <div class="tick wait"><svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5F2EA" stroke-width="2.5" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg></div>
+  <div class="tick wait"><svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D0D0B" stroke-width="2.5" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg></div>
   <h1>Checking your payment…</h1>
-  <p class="mute" style="margin:0">This takes a few seconds. Please don't close this page.</p>
+  <p class="mute">This takes a few seconds. Please don't close this page.</p>
 </section>
 <p class="foot"><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></p>
-</main>
+</div><img id="bolu" src="/3d/img/bolu-text.webp" width="471" height="615" alt=""></div></main>
+<!-- footer:start --><footer><div class="in">
+  <div><a class="mark" href="/">yoursocialdost<i></i></a><p>AI and ads marketing for local businesses in Vasai, Virar, Nalasopara, Naigaon and Mumbai. Nalasopara East, Palghar, Maharashtra 401209.</p></div>
+  <div><h3>Talk to us</h3><a href="https://wa.me/919767242478">+91 97672 42478</a><a href="mailto:yoursocialdost@gmail.com">yoursocialdost@gmail.com</a><a href="https://instagram.com/yoursocialdost">@yoursocialdost</a><a href="/book">Book a call</a></div>
+  <div><h3>Services</h3><a href="/whatsapp-business-api">WhatsApp Business API</a><a href="/whatsapp-marketing-agency">WhatsApp marketing</a><a href="/instagram-comment-to-dm">Comment to DM</a><a href="/real-estate-digital-marketing">For real estate</a><a href="/digital-marketing-agency-vasai-virar">Vasai-Virar</a></div>
+  <div><h3>More</h3><a href="/login" data-acct>Log in</a><a href="/#packages">All packages</a><a href="/tickdost">TickDost</a><a href="/prompts">Free prompts</a><a href="/blog">Blog</a><a href="/story">Field notes</a></div>
+  <div><h3>Policies</h3><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></div>
+</div></footer><!-- footer:end -->
 <script>
 /* Cashfree sends the customer here after paying: /paid?o=<order id>.
    The server asks Cashfree for the real status; this page only shows it. */
@@ -31,39 +54,40 @@ const inr = n => "₹" + Number(n || 0).toLocaleString("en-IN");
 const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const TICK = `<div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0D0D0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>`;
 const CROSS = `<div class="tick bad"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0D0D0B" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>`;
-const CLOCK = `<div class="tick wait"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5F2EA" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>`;
+const CLOCK = `<div class="tick wait"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0D0D0B" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>`;
 
 function paid(d) {
+  Object.assign(document.getElementById("bolu"), { src: "/3d/img/bolu-cheer.webp", width: 613, height: 693 });
   if (d.kind === "store") { try { localStorage.setItem("ysd-cart2", "{}"); } catch (e) {} }
   const next = d.tickdost
-    ? `<p style="margin:0">TickDost is now on for <b>${esc(d.email)}</b>. Log in with that email to set up your workspace.</p>
+    ? `<p>TickDost is now on for <b>${esc(d.email)}</b>. Log in with that email to set up your workspace.</p>
        <a class="btn" href="/tickdost/login">Open TickDost</a>`
-    : `<p style="margin:0">We'll message you on WhatsApp within 1 working day to get started.</p>
+    : `<p>We'll message you on WhatsApp within 1 working day to get started.</p>
        <a class="btn wa" href="${waLink("Hi! I just paid on yoursocialdost.in. Receipt " + (d.receipt || o))}">Say hi on WhatsApp</a>`;
-  card.innerHTML = `${TICK}<div class="eyebrow">Payment received</div><h1>Thank you!</h1>
+  card.innerHTML = `${TICK}<h1>payment received. thank you.</h1>
     <div class="amt">${inr(d.amount)}</div>
-    <div class="row"><span class="mute">Receipt</span><b>${esc(d.receipt || "")}</b></div>
+    <div class="line2"><span class="mute">Receipt</span><b>${esc(d.receipt || "")}</b></div>
     ${next}
-    <a class="btn ghost" href="/receipt?o=${encodeURIComponent(o)}" target="_blank" rel="noopener">View or download receipt</a>
-    <p class="mute small" style="margin:0">Save the receipt link: it's how you can download it later.</p>`;
+    <a class="btn line" href="/receipt?o=${encodeURIComponent(o)}" target="_blank" rel="noopener">View or download receipt</a>
+    <p class="mute small"><a href="/login">Log in</a> with ${esc(d.email || "the email you paid with")} to see your package, its price and how long it runs.</p>`;
 }
 function failed(d) {
-  const retry = d.link ? `/pay?l=${encodeURIComponent(d.link)}` : "/";
+  const retry = d.link ? `/pay?l=${encodeURIComponent(d.link)}` : "/cart";
   card.innerHTML = `${CROSS}<h1>Payment didn't go through</h1>
-    <p class="mute" style="margin:0">No order was placed. If money left your account, your bank returns it automatically in 5 to 7 working days.</p>
-    <a class="btn" href="${retry}">${d.link ? "Try again" : "Back to your cart"}</a>
+    <p class="mute">No order was placed. If money left your account, your bank returns it automatically in 5 to 7 working days.</p>
+    <a class="btn" href="${retry}">${d.link ? "Try again" : "Back to your list"}</a>
     <a class="btn wa" href="${waLink("Hi! My payment didn't go through. Ref " + o)}">Pay on WhatsApp instead</a>`;
 }
 function waiting() {
   card.innerHTML = `${CLOCK}<h1>Waiting for your bank</h1>
-    <p class="mute" style="margin:0">We haven't got confirmation yet. This can take a minute with some UPI apps. Don't pay again.</p>
+    <p class="mute">We haven't got confirmation yet. This can take a minute with some UPI apps. Don't pay again.</p>
     <button class="btn" type="button" onclick="location.reload()">Check again</button>
     <a class="btn wa" href="${waLink("Hi! I paid but the page is still waiting. Ref " + o)}">Ask us on WhatsApp</a>`;
 }
 
 async function check() {
   if (!/^[A-Za-z0-9_-]{3,45}$/.test(o)) {
-    card.innerHTML = `${CROSS}<h1>Payment not found</h1><p class="mute" style="margin:0">This page needs the link Cashfree sent you back to.</p><a class="btn ghost" href="/">Back to the store</a>`;
+    card.innerHTML = `${CROSS}<h1>Payment not found</h1><p class="mute">This page needs the link Cashfree sent you back to.</p><a class="btn line" href="/">Back to the packages</a>`;
     return;
   }
   for (let i = 0; i < 8; i++) {
