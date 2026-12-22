@@ -194,7 +194,7 @@ def llms_txt(products, faq):
         "",
         "- Serves: Vasai, Virar, Nalasopara, Naigaon and Mumbai, and businesses anywhere in India over WhatsApp and video calls.",
         "- Typical clients: shops, clinics, real estate agents and builders, coaching classes, restaurants and service brands.",
-        "- How ordering works: add packages to the list on the website, then pay online or send the list on WhatsApp. "
+        "- How ordering works: add packages to the list on the website, then send the list on WhatsApp. Scope and price are confirmed before any payment. "
         "Customers log in at https://www.yoursocialdost.in/login to see their packages, prices and end dates. Ad spend is paid by the client directly to Meta or Google and is not included in package prices.",
         "- Languages: English and Hindi.",
         "",

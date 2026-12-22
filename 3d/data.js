@@ -22,7 +22,7 @@ export const PRODUCTS=[
 
 export const FAQ=[
   ['Is ad budget included in the price?','No. Package prices cover setup and management. Your ad spend goes directly to Meta or Google from your own ad account.'],
-  ['How do I pay?','Send your list on WhatsApp and we confirm the scope and price first. You can then pay online with UPI, cards or netbanking through Cashfree’s secure payment page, and you get a receipt by email.'],
+  ['How do I pay?','Send your list on WhatsApp and we confirm the scope and price first. We then share the payment details with you there. You pay nothing before that.'],
   ['Can I get a custom package?','Yes. Add the closest packages to your list and write what you need in the note. We’ll adjust the plan and price.'],
   ['Which businesses do you work with?','Mostly local businesses: shops, clinics, real estate, coaching, restaurants and service brands that want more enquiries.'],
   ['What about refunds and revisions?','Cancel within 48 hours of paying, before work starts, for a full refund. After that, the refund policy linked below applies. Revisions are listed in each package.'],

@@ -4,7 +4,7 @@
 
 - Serves: Vasai, Virar, Nalasopara, Naigaon and Mumbai, and businesses anywhere in India over WhatsApp and video calls.
 - Typical clients: shops, clinics, real estate agents and builders, coaching classes, restaurants and service brands.
-- How ordering works: add packages to the list on the website, then pay online or send the list on WhatsApp. Customers log in at https://www.yoursocialdost.in/login to see their packages, prices and end dates. Ad spend is paid by the client directly to Meta or Google and is not included in package prices.
+- How ordering works: add packages to the list on the website, then send the list on WhatsApp. Scope and price are confirmed before any payment. Customers log in at https://www.yoursocialdost.in/login to see their packages, prices and end dates. Ad spend is paid by the client directly to Meta or Google and is not included in package prices.
 - Languages: English and Hindi.
 
 ## Services and prices (INR)
@@ -59,7 +59,7 @@ No. Package prices cover setup and management. Your ad spend goes directly to Me
 
 ### How do I pay?
 
-Send your list on WhatsApp and we confirm the scope and price first. You can then pay online with UPI, cards or netbanking through Cashfree’s secure payment page, and you get a receipt by email.
+Send your list on WhatsApp and we confirm the scope and price first. We then share the payment details with you there. You pay nothing before that.
 
 ### Can I get a custom package?
 
