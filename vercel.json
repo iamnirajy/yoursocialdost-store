@@ -75,7 +75,7 @@
       ],
       "destination": "https://www.yoursocialdost.in/:path",
       "permanent": true
-    }
+    },{"source":"/chatgpt-business-offer","destination":"https://chatgpt.com/pricing/offers?promoCode=WTHH7YCT5WGTRD6H","permanent":false}
   ],
   "rewrites": [
     {
